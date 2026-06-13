@@ -1,0 +1,18 @@
+#pragma once
+#include "App.hpp"
+#include "Level.hpp"
+
+class MainApp : public App
+{
+public:
+    void OnCreate() override;
+    void OnUpdate(float fDeltaTime) override;
+    void OnDraw() override;
+
+private:
+    void               Movement(float fDeltaTime);
+    void               MoveAngle(float angle, float px);
+    std::vector<Level> m_Lvls;
+    Rectangle          m_Player = {150, 250, 40, 40};
+    Camera2D           camera   = {0};
+};
