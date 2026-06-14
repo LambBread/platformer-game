@@ -40,112 +40,55 @@ void MainApp::OnDraw()
 #define GOING_DOWN (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S))
 void MainApp::Movement(float fDeltaTime)
 {
-    constexpr int SPEED      = 150.0f;
-    constexpr int RIGHT_FLAG = 1 << 0;
-    constexpr int LEFT_FLAG  = 1 << 1;
-    constexpr int UP_FLAG    = 1 << 2;
-    constexpr int DOWN_FLAG  = 1 << 3;
-    int           flag       = 0;
-    if (GOING_RIGHT)
-    {
-        flag |= RIGHT_FLAG;
+    constexpr float SPEED      = 150.0f;
+    constexpr float GRAVITY = 700.0f;
+    constexpr float JUMP_SPEED = 400.0f;
+
+    //std::cout << velocity.y << '\n';
+    //std::cout << onGround << '\n';
+    if(GOING_LEFT) {
+        MoveAngle(M_PI, SPEED * fDeltaTime);
     }
-    if (GOING_LEFT)
+    if(GOING_RIGHT)
     {
-        flag |= LEFT_FLAG;
-    }
-    if (GOING_UP)
-    {
-        flag |= UP_FLAG;
-    }
-    if (GOING_DOWN)
-    {
-        flag |= DOWN_FLAG;
-    }
-    float mult = 0.25f;
-    // 0000
-    // 0011
-    // 1100
-    // 1111
-    // cancelled out movement
-    if (flag == 0 || flag == 3 || flag == 12 || flag == 15)
-    {
-        return;
-    }
-    // 0001
-    // 1101
-    // right
-    if (flag == 1 || flag == 13)
-    {
-        mult = 0.0f;
-    }
-    // 0010
-    // 1110
-    // left
-    if (flag == 2 || flag == 14)
-    {
-        mult = 1.0f;
+        MoveAngle(0, SPEED * fDeltaTime);
     }
 
-    // 0100
-    // 0111
-    // up
-    if (flag == 4 || flag == 7)
+    if(IsKeyDown(KEY_SPACE) && onGround)
     {
-        mult = 0.5f;
+        velocity.y = -JUMP_SPEED;
+        onGround = false;
     }
+    velocity.y += GRAVITY * fDeltaTime;
+    MoveAngle(M_PI * 1.5f, velocity.y * fDeltaTime);
 
-    // 1000
-    // 1011
-    // down
-    if (flag == 8 || flag == 11)
-    {
-        mult = 1.5f;
-    }
-
-    // 0101
-    // up-right
-    if (flag == 5)
-    {
-        mult = 0.25f;
-    }
-
-    // 0110
-    // up-left
-    if (flag == 6)
-    {
-        mult = 0.75f;
-    }
-
-    // 1001
-    // down-right
-    if (flag == 9)
-    {
-        mult = 1.75f;
-    }
-
-    // 1010
-    // down-left
-    if (flag == 10)
-    {
-        mult = 1.25f;
-    }
-
-    MoveAngle(M_PI * mult, SPEED * fDeltaTime);
 }
 
 void MainApp::MoveAngle(float angle, float px)
 {
     Vector2 lastPos = {m_Player.x, m_Player.y};
     m_Player.x += px * cosf(angle);
-    if (IsCollidingRecVec(m_Player, m_Lvls.at(0).GetMap()))
+    if (IsCollidingRecVec(m_Player, m_Lvls.at(level).GetMap()))
     {
         m_Player.x = lastPos.x;
+        if(canWallJump)
+        {
+            onGround = true;
+            canWallJump = false;
+        }
     }
     m_Player.y -= px * sinf(angle);
-    if (IsCollidingRecVec(m_Player, m_Lvls.at(0).GetMap()))
+    if (IsCollidingRecVec(m_Player, m_Lvls.at(level).GetMap()))
     {
         m_Player.y = lastPos.y;
+    
+        // if not hitting ceiling
+        if(velocity.y >= 0.0f)
+        {
+            velocity.y = 0.0f;
+            onGround = true;
+            canWallJump = true;
+        }
     }
 }
 RAYAPP_MAIN(MainApp, 800, 600, "Game")
