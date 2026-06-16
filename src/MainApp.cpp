@@ -9,6 +9,7 @@
 
 void MainApp::OnCreate()
 {
+    tileTex = LoadTexture("res/tile.png");
     m_Lvls.push_back(Level("res/level0.txt"));
     camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
     camera.target   = {m_Player.x + m_Player.width / 2.0f,
@@ -25,13 +26,25 @@ void MainApp::OnUpdate(float fDeltaTime)
 }
 void MainApp::OnDraw()
 {
-    ClearBackground(WHITE);
+    ClearBackground(DARKGRAY);
     BeginMode2D(camera);
     DrawRectangleRec(m_Player, BLUE);
     for (const auto& e : m_Lvls.at(0).GetMap())
     {
-        DrawRectangleRec(e.rect, BLACK);
+        //DrawRectangleRec(e.rect, BLACK);
+        if(e.type == '#')
+        {
+            DrawTexture(tileTex, e.rect.x, e.rect.y, WHITE);
+        }
+        else if(e.type == '@')
+        {
+            DrawRectangleRec(e.rect, RED);
+        }
     }
+}
+void MainApp::OnDestroy()
+{
+    UnloadTexture(tileTex);
 }
 
 #define GOING_RIGHT (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D))
@@ -54,9 +67,13 @@ void MainApp::Movement(float fDeltaTime)
         MoveAngle(0, SPEED * fDeltaTime);
     }
 
-    if(IsKeyDown(KEY_SPACE) && onGround)
+    if((IsKeyDown(KEY_SPACE) || GOING_UP) && onGround)
     {
         velocity.y = -JUMP_SPEED;
+        onGround = false;
+    }
+    if(velocity.y > 0.0f)
+    {
         onGround = false;
     }
     velocity.y += GRAVITY * fDeltaTime;
@@ -81,14 +98,14 @@ void MainApp::MoveAngle(float angle, float px)
     if (IsCollidingRecVec(m_Player, m_Lvls.at(level).GetMap()))
     {
         m_Player.y = lastPos.y;
-    
+
         // if not hitting ceiling
         if(velocity.y >= 0.0f)
         {
-            velocity.y = 0.0f;
             onGround = true;
             canWallJump = true;
         }
+        velocity.y = 0.0f;
     }
 }
 RAYAPP_MAIN(MainApp, 800, 600, "Game")

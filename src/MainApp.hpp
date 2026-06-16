@@ -8,6 +8,7 @@ public:
     void OnCreate() override;
     void OnUpdate(float fDeltaTime) override;
     void OnDraw() override;
+    void OnDestroy() override;
 
 private:
     void               Movement(float fDeltaTime);
@@ -19,4 +20,5 @@ private:
     bool canWallJump = true;
     int level = 0;
     Vector2 velocity = {0};
+    Texture2D tileTex;
 };

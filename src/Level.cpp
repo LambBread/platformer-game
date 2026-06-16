@@ -17,14 +17,14 @@ Level::Level(const std::string& path)
     {
         for (size_t col = 0; col < line.length(); ++col)
         {
-            if (line.at(col) == '#')
+            if (line.at(col) == '#' || line.at(col) == '@')
             {
                 Rectangle rect;
                 rect.x      = static_cast<float>(col * CELL_SIZE);
                 rect.y      = static_cast<float>(row * CELL_SIZE);
                 rect.width  = static_cast<float>(CELL_SIZE);
                 rect.height = static_cast<float>(CELL_SIZE);
-                map.push_back(Tile{'#', rect});
+                map.push_back(Tile{line.at(col), rect});
             }
         }
         ++row;
