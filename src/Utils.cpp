@@ -1,10 +1,12 @@
 #include "Utils.hpp"
 
-bool IsCollidingRecVec(Rectangle x, const std::vector<Tile>& rects)
+bool IsCollidingRecVec(Rectangle                x,
+                       const std::vector<Tile>& rects,
+                       char                     expected)
 {
     for (const auto& e : rects)
     {
-        if (CheckCollisionRecs(x, e.rect))
+        if (CheckCollisionRecs(x, e.rect) && e.type == expected)
         {
             return true;
         }

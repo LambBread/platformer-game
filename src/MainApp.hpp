@@ -14,11 +14,11 @@ private:
     void               Movement(float fDeltaTime);
     void               MoveAngle(float angle, float px);
     std::vector<Level> m_Lvls;
-    Rectangle          m_Player = {150, 250, 40, 40};
-    Camera2D           camera   = {0};
-    bool onGround = false;
-    bool canWallJump = true;
-    int level = 0;
-    Vector2 velocity = {0};
-    Texture2D tileTex;
+    Rectangle          m_Player    = {150, 250, 40, 40};
+    Camera2D           camera      = {0};
+    bool               onGround    = false;
+    bool               canWallJump = true;
+    int                level       = 0;
+    Vector2            velocity    = {0};
+    Texture2D          tileTex;
 };
