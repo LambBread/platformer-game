@@ -10,6 +10,7 @@
 void MainApp::OnCreate()
 {
     tileTex = LoadTexture("res/tile.png");
+    coinTex = LoadTexture("res/coin.png");
     m_Lvls.push_back(Level("res/level0.txt"));
     m_Lvls.push_back(Level("res/level1.txt"));
     m_Lvls.push_back(Level("res/level2.txt"));
@@ -42,6 +43,10 @@ void MainApp::OnDraw()
         {
             DrawRectangleRec(e.rect, RED);
         }
+        else if(e.type == 'c')
+        {
+            DrawTexture(coinTex, e.rect.x, e.rect.y, WHITE);
+        }
     }
     EndMode2D();
     DrawFPS(0, 0);
@@ -49,6 +54,7 @@ void MainApp::OnDraw()
 void MainApp::OnDestroy()
 {
     UnloadTexture(tileTex);
+    UnloadTexture(coinTex);
 }
 
 #define GOING_RIGHT (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D))
@@ -60,16 +66,22 @@ void MainApp::Movement(float fDeltaTime)
     constexpr float SPEED      = 150.0f;
     constexpr float GRAVITY    = 700.0f;
     constexpr float JUMP_SPEED = 400.0f;
+    constexpr float VELOCITY_MAX = 2000.0f;
+    constexpr float FRICTION = 6.0f;
+    constexpr int MIN_COINS = 5;
 
     // std::cout << velocity.y << '\n';
-    // std::cout << onGround << '\n';
+    //std::cout << onGround << '\n';
+    //std::cout << canWallJump << onGround << '\n';
     if (GOING_LEFT)
     {
-        MoveAngle(M_PI, SPEED * fDeltaTime);
+        //MoveAngle(M_PI, SPEED * fDeltaTime);
+        velocity.x = -SPEED;
     }
     if (GOING_RIGHT)
     {
-        MoveAngle(0, SPEED * fDeltaTime);
+        //MoveAngle(0, SPEED * fDeltaTime);
+        velocity.x = SPEED;
     }
 
     if ((IsKeyDown(KEY_SPACE) || GOING_UP) && onGround)
@@ -81,21 +93,32 @@ void MainApp::Movement(float fDeltaTime)
     {
         onGround = false;
     }
-    if (velocity.y > 2000.0f)
+    if (velocity.y > VELOCITY_MAX)
     {
         m_Player.x = 150;
         m_Player.y = 250;
         velocity.y = 0;
     }
     if (IsCollidingRecVec(m_Player, m_Lvls.at(level).GetMap(), '@') &&
-        level < m_Lvls.size() - 1)
+        level < m_Lvls.size() - 1 && coins >= MIN_COINS)
     {
         ++level;
         m_Player.x = 150;
         m_Player.y = 250;
     }
+    for(auto& tile : m_Lvls.at(level).GetMap())
+    {
+        if(tile.type == 'c' && CheckCollisionRecs(m_Player, tile.rect))
+        {
+            tile.type = ' ';
+            ++coins;
+        }
+    }
+
     velocity.y += GRAVITY * fDeltaTime;
+    velocity.x *= (1 - FRICTION * fDeltaTime);
     MoveAngle(M_PI * 1.5f, velocity.y * fDeltaTime);
+    MoveAngle(0, velocity.x * fDeltaTime);
 }
 
 void MainApp::MoveAngle(float angle, float px)
@@ -105,7 +128,7 @@ void MainApp::MoveAngle(float angle, float px)
     if (IsCollidingRecVec(m_Player, m_Lvls.at(level).GetMap(), '#'))
     {
         m_Player.x = lastPos.x;
-        if (canWallJump)
+        if (canWallJump && !onGround)
         {
             onGround    = true;
             canWallJump = false;
@@ -124,5 +147,6 @@ void MainApp::MoveAngle(float angle, float px)
         }
         velocity.y = 0.0f;
     }
+
 }
 RAYAPP_MAIN(MainApp, 800, 600, "Game")
