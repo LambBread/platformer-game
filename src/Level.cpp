@@ -18,7 +18,7 @@ Level::Level(const std::string& path)
         for (size_t col = 0; col < line.length(); ++col)
         {
             char block = line.at(col);
-            if (block == '#' || block == '@' || block == 'c')
+            if (block != ' ')
             {
                 Rectangle rect;
                 rect.x      = static_cast<float>(col * CELL_SIZE);

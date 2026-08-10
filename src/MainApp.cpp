@@ -9,8 +9,15 @@
 
 void MainApp::OnCreate()
 {
-    tileTex = LoadTexture("res/tile.png");
-    coinTex = LoadTexture("res/coin.png");
+    //tileTex = LoadTexture("res/tile.png");
+    //coinTex = LoadTexture("res/coin.png");
+    //nextTex = LoadTexture("res/next.png");
+    m_Textures.push_back(LoadTexture("res/tile.png"));
+    m_Textures.push_back(LoadTexture("res/coin.png"));
+    m_Textures.push_back(LoadTexture("res/next.png"));
+    m_Textures.push_back(LoadTexture("res/prev.png"));
+    m_Textures.push_back(LoadTexture("res/home.png"));
+
     m_Lvls.push_back(Level("res/level0.txt"));
     m_Lvls.push_back(Level("res/level1.txt"));
     m_Lvls.push_back(Level("res/level2.txt"));
@@ -19,10 +26,12 @@ void MainApp::OnCreate()
                        m_Player.y + m_Player.height / 2.0f};
     camera.rotation = 0.0f;
     camera.zoom     = 2.0f;
+    GoHome();
     SetTargetFPS(75);
 }
 void MainApp::OnUpdate(float fDeltaTime)
 {
+    //std::cout << coins << '\n';
     Movement(fDeltaTime);
     camera.target = {m_Player.x + m_Player.width / 2.0f,
                      m_Player.y + m_Player.height / 2.0f};
@@ -37,15 +46,20 @@ void MainApp::OnDraw()
         // DrawRectangleRec(e.rect, BLACK);
         if (e.type == '#')
         {
-            DrawTexture(tileTex, e.rect.x, e.rect.y, WHITE);
+            DrawTexture(m_Textures.at(0), e.rect.x, e.rect.y, WHITE);
         }
         else if (e.type == '@')
         {
-            DrawRectangleRec(e.rect, RED);
+            //DrawRectangleRec(e.rect, RED);
+            DrawTexture(m_Textures.at(2), e.rect.x, e.rect.y, WHITE);
         }
         else if(e.type == 'c')
         {
-            DrawTexture(coinTex, e.rect.x, e.rect.y, WHITE);
+            DrawTexture(m_Textures.at(1), e.rect.x, e.rect.y, WHITE);
+        }
+        else if(e.type == 'h')
+        {
+            DrawTexture(m_Textures.at(4), e.rect.x, e.rect.y, WHITE);
         }
     }
     EndMode2D();
@@ -53,8 +67,25 @@ void MainApp::OnDraw()
 }
 void MainApp::OnDestroy()
 {
-    UnloadTexture(tileTex);
-    UnloadTexture(coinTex);
+    //UnloadTexture(tileTex);
+    //UnloadTexture(coinTex);
+    //UnloadTexture(nextTex);
+    for(auto& tex : m_Textures)
+    {
+        UnloadTexture(tex);
+    }
+}
+
+void MainApp::GoHome()
+{
+    for(const auto& e : m_Lvls.at(level).GetMap())
+    {
+        if(e.type == 'h')
+        {
+            m_Player.x = e.rect.x;
+            m_Player.y = e.rect.y;
+        }
+    }
 }
 
 #define GOING_RIGHT (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D))
@@ -95,6 +126,7 @@ void MainApp::Movement(float fDeltaTime)
     }
     if (velocity.y > VELOCITY_MAX)
     {
+        GoHome();
         m_Player.x = 150;
         m_Player.y = 250;
         velocity.y = 0;
@@ -102,7 +134,9 @@ void MainApp::Movement(float fDeltaTime)
     if (IsCollidingRecVec(m_Player, m_Lvls.at(level).GetMap(), '@') &&
         level < m_Lvls.size() - 1 && coins >= MIN_COINS)
     {
+        GoHome();
         ++level;
+        coins = 0;
         m_Player.x = 150;
         m_Player.y = 250;
     }
