@@ -10,12 +10,12 @@ pkgs.mkShell {
   ];
 
   buildInputs = with pkgs; [
-    xorg.libX11
-    xorg.libX11.dev
-    xorg.libXcursor
-    xorg.libXrandr
-    xorg.libXinerama
-    xorg.libXi
+    libx11
+    libx11.dev
+    libxcursor
+    libxrandr
+    libxinerama
+    libxi
     libGL
   ];
 

@@ -32,6 +32,29 @@ Level::Level(const std::string& path)
     }
 }
 
+bool Level::TouchingSolid(const Rectangle& rect)
+{
+    for(const auto& e: map)
+    {
+        if(CheckCollisionRecs(rect, e.rect) && (e.type == '#' || e.type == '!'))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+bool Level::Touching(const Rectangle& rect, char type)
+{
+    for(const auto& e: map)
+    {
+        if(CheckCollisionRecs(rect, e.rect) && (e.type == type))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 std::vector<Tile>& Level::GetMap()
 {
     return map;

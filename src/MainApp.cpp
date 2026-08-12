@@ -1,9 +1,28 @@
 #include "MainApp.hpp"
 
 #include <cmath>
+#include <algorithm>
 #include <iostream>
 
 #include "Utils.hpp"
+
+constexpr int TYPICAL_WIDTH = 667;
+constexpr int TYPICAL_HEIGHT = 500;
+
+static float ZoomFactor()
+{
+    int width = GetScreenWidth();
+    int height = GetScreenHeight();
+    if (width <= 0 || height <= 0) {
+        return 1.0f;
+    }
+
+    double scaleX = static_cast<float>(width) / static_cast<float>(TYPICAL_WIDTH);
+    double scaleY = static_cast<float>(height) / static_cast<float>(TYPICAL_HEIGHT);
+
+    return (width == TYPICAL_WIDTH && height == TYPICAL_HEIGHT) ? 1.0f
+        : (std::max(scaleX, scaleY) * 0.75f);
+}
 
 // plan: multi-level platformer?
 
@@ -17,17 +36,19 @@ void MainApp::OnCreate()
     m_Textures.push_back(LoadTexture("res/next.png"));
     m_Textures.push_back(LoadTexture("res/prev.png"));
     m_Textures.push_back(LoadTexture("res/home.png"));
+    m_Textures.push_back(LoadTexture("res/tile_cracked.png"));
 
     m_Lvls.push_back(Level("res/level0.txt"));
     m_Lvls.push_back(Level("res/level1.txt"));
     m_Lvls.push_back(Level("res/level2.txt"));
+    m_Lvls.push_back(Level("res/level3.txt"));
     camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
     camera.target   = {m_Player.x + m_Player.width / 2.0f,
                        m_Player.y + m_Player.height / 2.0f};
     camera.rotation = 0.0f;
     camera.zoom     = 2.0f;
     GoHome();
-    SetTargetFPS(75);
+    SetTargetFPS(120);
 }
 void MainApp::OnUpdate(float fDeltaTime)
 {
@@ -39,6 +60,7 @@ void MainApp::OnUpdate(float fDeltaTime)
 void MainApp::OnDraw()
 {
     ClearBackground(DARKGRAY);
+    camera.zoom     = 2.0f * ZoomFactor();
     BeginMode2D(camera);
     DrawRectangleRec(m_Player, BLUE);
     for (const auto& e : m_Lvls.at(level).GetMap())
@@ -61,9 +83,22 @@ void MainApp::OnDraw()
         {
             DrawTexture(m_Textures.at(4), e.rect.x, e.rect.y, WHITE);
         }
+        else if(e.type == 'p')
+        {
+            DrawTexture(m_Textures.at(3), e.rect.x, e.rect.y, WHITE);
+        }
+        else if(e.type == '!')
+        {
+            DrawTexture(m_Textures.at(5), e.rect.x, e.rect.y, WHITE);
+        }
     }
     EndMode2D();
     DrawFPS(0, 0);
+    DrawText(ToString(coins).c_str(), 0, 40, 30, BLACK);
+    DrawText(ToString(GetScreenWidth()).c_str(), 0, 80, 30, BLACK);
+
+    DrawText(ToString(GetScreenHeight()).c_str(), 0, 120, 30, BLACK);
+    DrawText(ToString(camera.zoom).c_str(), 0, 150, 30, BLACK);
 }
 void MainApp::OnDestroy()
 {
@@ -88,6 +123,18 @@ void MainApp::GoHome()
     }
 }
 
+void MainApp::ClearTileTouching(char tile, const std::function<void()>& func)
+{
+    for(auto& e : m_Lvls.at(level).GetMap())
+    {
+        if(e.type == tile && CheckCollisionRecs(m_Player, e.rect))
+        {
+            e.type = ' ';
+            func();
+        }
+    }
+}
+
 #define GOING_RIGHT (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D))
 #define GOING_LEFT (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A))
 #define GOING_UP (IsKeyDown(KEY_UP) || IsKeyDown(KEY_W))
@@ -98,7 +145,7 @@ void MainApp::Movement(float fDeltaTime)
     constexpr float GRAVITY    = 700.0f;
     constexpr float JUMP_SPEED = 400.0f;
     constexpr float VELOCITY_MAX = 2000.0f;
-    constexpr float FRICTION = 6.0f;
+    constexpr float FRICTION = 4.0f;
     constexpr int MIN_COINS = 5;
 
     // std::cout << velocity.y << '\n';
@@ -127,27 +174,38 @@ void MainApp::Movement(float fDeltaTime)
     if (velocity.y > VELOCITY_MAX)
     {
         GoHome();
-        m_Player.x = 150;
-        m_Player.y = 250;
+        //m_Player.x = 150;
+        //m_Player.y = 250;
         velocity.y = 0;
     }
-    if (IsCollidingRecVec(m_Player, m_Lvls.at(level).GetMap(), '@') &&
-        level < m_Lvls.size() - 1 && coins >= MIN_COINS)
+    // if colliding and there exists next level, and got enough coins or returning from backtracking
+    if (m_Lvls.at(level).Touching(m_Player, '@') &&
+        level < m_Lvls.size() - 1 && (coins >= MIN_COINS || level < greatestLevel))
     {
-        GoHome();
         ++level;
-        coins = 0;
-        m_Player.x = 150;
-        m_Player.y = 250;
-    }
-    for(auto& tile : m_Lvls.at(level).GetMap())
-    {
-        if(tile.type == 'c' && CheckCollisionRecs(m_Player, tile.rect))
+        greatestLevel = level;
+        GoHome();
+        if(level >= greatestLevel)
         {
-            tile.type = ' ';
-            ++coins;
+            coins = 0;
         }
+        //m_Player.x = 150;
+        //m_Player.y = 250;
     }
+    if(m_Lvls.at(level).Touching(m_Player, 'p') && level > 0)
+    {
+        --level;
+        GoHome();
+    }
+    ClearTileTouching('c', [&](){++coins;});
+    //for(auto& tile : m_Lvls.at(level).GetMap())
+    //{
+    //    if(tile.type == 'c' && CheckCollisionRecs(m_Player, tile.rect))
+    //    {
+    //        tile.type = ' ';
+    //        ++coins;
+    //    }
+    //}
 
     velocity.y += GRAVITY * fDeltaTime;
     velocity.x *= (1 - FRICTION * fDeltaTime);
@@ -157,10 +215,15 @@ void MainApp::Movement(float fDeltaTime)
 
 void MainApp::MoveAngle(float angle, float px)
 {
+    constexpr float SMASH_SPEED = 20.0f;
     Vector2 lastPos = {m_Player.x, m_Player.y};
     m_Player.x += px * cosf(angle);
-    if (IsCollidingRecVec(m_Player, m_Lvls.at(level).GetMap(), '#'))
+    if (m_Lvls.at(level).TouchingSolid(m_Player))
     {
+        if(velocity.x >= SMASH_SPEED)
+        {
+            ClearTileTouching('!', [](){});
+        }
         m_Player.x = lastPos.x;
         if (canWallJump && !onGround)
         {
@@ -169,8 +232,12 @@ void MainApp::MoveAngle(float angle, float px)
         }
     }
     m_Player.y -= px * sinf(angle);
-    if (IsCollidingRecVec(m_Player, m_Lvls.at(level).GetMap(), '#'))
+    if (m_Lvls.at(level).TouchingSolid(m_Player))
     {
+        if(velocity.y >= SMASH_SPEED)
+        {
+            ClearTileTouching('!', [](){});
+        }
         m_Player.y = lastPos.y;
 
         // if not hitting ceiling
@@ -183,4 +250,4 @@ void MainApp::MoveAngle(float angle, float px)
     }
 
 }
-RAYAPP_MAIN(MainApp, 800, 600, "Game")
+RAYAPP_MAIN(MainApp, TYPICAL_WIDTH, TYPICAL_HEIGHT, "Game")

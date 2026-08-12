@@ -14,6 +14,8 @@ class Level
 public:
     Level(const std::string& path);
     std::vector<Tile>& GetMap();
+    bool TouchingSolid(const Rectangle& rect);
+    bool Touching(const Rectangle& rect, char type);
 
 private:
     std::vector<Tile>    map;
