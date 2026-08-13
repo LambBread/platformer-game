@@ -27,6 +27,10 @@ Level::Level(const std::string& path)
                 rect.height = static_cast<float>(CELL_SIZE);
                 map.push_back(Tile{block, rect});
             }
+            if(block == 'c')
+            {
+                ++numCoins;
+            }
         }
         ++row;
     }

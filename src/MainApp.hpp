@@ -21,8 +21,8 @@ private:
     Camera2D           camera      = {0};
     bool               onGround    = false;
     bool              canWallJump = true;
-    int                level       = 0;
-    int greatestLevel = 0;
+    int                level       = 4;
+    int greatestLevel = 4;
     int coins = 0;
     Vector2            velocity    = {0};
         std::vector<Texture2D> m_Textures;

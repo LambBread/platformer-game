@@ -20,7 +20,7 @@ static float ZoomFactor()
     double scaleX = static_cast<float>(width) / static_cast<float>(TYPICAL_WIDTH);
     double scaleY = static_cast<float>(height) / static_cast<float>(TYPICAL_HEIGHT);
 
-    return (width == TYPICAL_WIDTH && height == TYPICAL_HEIGHT) ? 1.0f
+    return (width <= TYPICAL_WIDTH && height <= TYPICAL_HEIGHT) ? 1.0f
         : (std::max(scaleX, scaleY) * 0.75f);
 }
 
@@ -42,6 +42,8 @@ void MainApp::OnCreate()
     m_Lvls.push_back(Level("res/level1.txt"));
     m_Lvls.push_back(Level("res/level2.txt"));
     m_Lvls.push_back(Level("res/level3.txt"));
+    m_Lvls.push_back(Level("res/level4.txt"));
+    m_Lvls.push_back(Level("res/level5.txt"));
     camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
     camera.target   = {m_Player.x + m_Player.width / 2.0f,
                        m_Player.y + m_Player.height / 2.0f};
@@ -54,6 +56,10 @@ void MainApp::OnUpdate(float fDeltaTime)
 {
     //std::cout << coins << '\n';
     Movement(fDeltaTime);
+    if(IsKeyDown(KEY_R))
+    {
+        GoHome();
+    }
     camera.target = {m_Player.x + m_Player.width / 2.0f,
                      m_Player.y + m_Player.height / 2.0f};
 }
@@ -94,7 +100,7 @@ void MainApp::OnDraw()
     }
     EndMode2D();
     DrawFPS(0, 0);
-    DrawText(ToString(coins).c_str(), 0, 40, 30, BLACK);
+    DrawText((ToString(coins) + std::string("/") + ToString(m_Lvls.at(level).numCoins)).c_str(), 0, 40, 30, BLACK);
     DrawText(ToString(GetScreenWidth()).c_str(), 0, 80, 30, BLACK);
 
     DrawText(ToString(GetScreenHeight()).c_str(), 0, 120, 30, BLACK);
@@ -141,12 +147,12 @@ void MainApp::ClearTileTouching(char tile, const std::function<void()>& func)
 #define GOING_DOWN (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S))
 void MainApp::Movement(float fDeltaTime)
 {
-    constexpr float SPEED      = 150.0f;
+    constexpr float SPEED      = 1000.0f;
     constexpr float GRAVITY    = 700.0f;
     constexpr float JUMP_SPEED = 400.0f;
     constexpr float VELOCITY_MAX = 2000.0f;
-    constexpr float FRICTION = 4.0f;
-    constexpr int MIN_COINS = 5;
+    constexpr float FRICTION = 6.5f;
+    //constexpr int MIN_COINS = 5;
 
     // std::cout << velocity.y << '\n';
     //std::cout << onGround << '\n';
@@ -154,12 +160,12 @@ void MainApp::Movement(float fDeltaTime)
     if (GOING_LEFT)
     {
         //MoveAngle(M_PI, SPEED * fDeltaTime);
-        velocity.x = -SPEED;
+        velocity.x += -SPEED * fDeltaTime;
     }
     if (GOING_RIGHT)
     {
         //MoveAngle(0, SPEED * fDeltaTime);
-        velocity.x = SPEED;
+        velocity.x += SPEED * fDeltaTime;
     }
 
     if ((IsKeyDown(KEY_SPACE) || GOING_UP) && onGround)
@@ -180,7 +186,7 @@ void MainApp::Movement(float fDeltaTime)
     }
     // if colliding and there exists next level, and got enough coins or returning from backtracking
     if (m_Lvls.at(level).Touching(m_Player, '@') &&
-        level < m_Lvls.size() - 1 && (coins >= MIN_COINS || level < greatestLevel))
+        level < m_Lvls.size() - 1 && (coins >= m_Lvls.at(level).numCoins || level < greatestLevel))
     {
         ++level;
         greatestLevel = level;
@@ -215,14 +221,16 @@ void MainApp::Movement(float fDeltaTime)
 
 void MainApp::MoveAngle(float angle, float px)
 {
-    constexpr float SMASH_SPEED = 20.0f;
+    constexpr float SMASH_SPEED = 40.0f;
     Vector2 lastPos = {m_Player.x, m_Player.y};
     m_Player.x += px * cosf(angle);
     if (m_Lvls.at(level).TouchingSolid(m_Player))
     {
-        if(velocity.x >= SMASH_SPEED)
+        if(velocity.x >= SMASH_SPEED || velocity.x <= -SMASH_SPEED)
         {
-            ClearTileTouching('!', [](){});
+            ClearTileTouching('!', [&](){
+                    velocity.x = 0.0f;
+                    });
         }
         m_Player.x = lastPos.x;
         if (canWallJump && !onGround)
@@ -234,9 +242,11 @@ void MainApp::MoveAngle(float angle, float px)
     m_Player.y -= px * sinf(angle);
     if (m_Lvls.at(level).TouchingSolid(m_Player))
     {
-        if(velocity.y >= SMASH_SPEED)
+        if(velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)
         {
-            ClearTileTouching('!', [](){});
+            ClearTileTouching('!', [&](){
+                        velocity.y = 0.0f;
+                    });
         }
         m_Player.y = lastPos.y;
 
