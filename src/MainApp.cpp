@@ -1,49 +1,50 @@
 #include "MainApp.hpp"
 
-#include <cmath>
 #include <algorithm>
+#include <cmath>
 #include <iostream>
 
 #include "Utils.hpp"
 
-constexpr int TYPICAL_WIDTH = 667;
+constexpr int TYPICAL_WIDTH  = 667;
 constexpr int TYPICAL_HEIGHT = 500;
 
 static float ZoomFactor()
 {
-    int width = GetScreenWidth();
+    int width  = GetScreenWidth();
     int height = GetScreenHeight();
-    if (width <= 0 || height <= 0) {
+    if (width <= 0 || height <= 0)
+    {
         return 1.0f;
     }
 
-    double scaleX = static_cast<float>(width) / static_cast<float>(TYPICAL_WIDTH);
-    double scaleY = static_cast<float>(height) / static_cast<float>(TYPICAL_HEIGHT);
+    double scaleX =
+            static_cast<float>(width) / static_cast<float>(TYPICAL_WIDTH);
+    double scaleY =
+            static_cast<float>(height) / static_cast<float>(TYPICAL_HEIGHT);
 
-    return (width <= TYPICAL_WIDTH && height <= TYPICAL_HEIGHT) ? 1.0f
-        : (std::max(scaleX, scaleY) * 0.75f);
+    return (width <= TYPICAL_WIDTH && height <= TYPICAL_HEIGHT)
+                   ? 1.0f
+                   : (std::max(scaleX, scaleY) * 0.75f);
 }
 
 // plan: multi-level platformer?
 
 void MainApp::OnCreate()
 {
-    //tileTex = LoadTexture("res/tile.png");
-    //coinTex = LoadTexture("res/coin.png");
-    //nextTex = LoadTexture("res/next.png");
-    m_Textures.push_back(LoadTexture("res/tile.png"));
-    m_Textures.push_back(LoadTexture("res/coin.png"));
-    m_Textures.push_back(LoadTexture("res/next.png"));
-    m_Textures.push_back(LoadTexture("res/prev.png"));
-    m_Textures.push_back(LoadTexture("res/home.png"));
-    m_Textures.push_back(LoadTexture("res/tile_cracked.png"));
+    m_Textures.push_back(LoadTexture("res/spr/tile.png"));
+    m_Textures.push_back(LoadTexture("res/spr/coin.png"));
+    m_Textures.push_back(LoadTexture("res/spr/next.png"));
+    m_Textures.push_back(LoadTexture("res/spr/prev.png"));
+    m_Textures.push_back(LoadTexture("res/spr/home.png"));
+    m_Textures.push_back(LoadTexture("res/spr/tile_cracked.png"));
 
-    m_Lvls.push_back(Level("res/level0.txt"));
-    m_Lvls.push_back(Level("res/level1.txt"));
-    m_Lvls.push_back(Level("res/level2.txt"));
-    m_Lvls.push_back(Level("res/level3.txt"));
-    m_Lvls.push_back(Level("res/level4.txt"));
-    m_Lvls.push_back(Level("res/level5.txt"));
+    m_Lvls.push_back(Level("res/levels/level0.txt"));
+    m_Lvls.push_back(Level("res/levels/level1.txt"));
+    m_Lvls.push_back(Level("res/levels/level2.txt"));
+    m_Lvls.push_back(Level("res/levels/level3.txt"));
+    m_Lvls.push_back(Level("res/levels/level4.txt"));
+    m_Lvls.push_back(Level("res/levels/level5.txt"));
     camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
     camera.target   = {m_Player.x + m_Player.width / 2.0f,
                        m_Player.y + m_Player.height / 2.0f};
@@ -54,9 +55,8 @@ void MainApp::OnCreate()
 }
 void MainApp::OnUpdate(float fDeltaTime)
 {
-    //std::cout << coins << '\n';
     Movement(fDeltaTime);
-    if(IsKeyDown(KEY_R))
+    if (IsKeyDown(KEY_R))
     {
         GoHome();
     }
@@ -66,41 +66,45 @@ void MainApp::OnUpdate(float fDeltaTime)
 void MainApp::OnDraw()
 {
     ClearBackground(DARKGRAY);
-    camera.zoom     = 2.0f * ZoomFactor();
+    camera.zoom = 2.0f * ZoomFactor();
     BeginMode2D(camera);
     DrawRectangleRec(m_Player, BLUE);
     for (const auto& e : m_Lvls.at(level).GetMap())
     {
-        // DrawRectangleRec(e.rect, BLACK);
         if (e.type == '#')
         {
             DrawTexture(m_Textures.at(0), e.rect.x, e.rect.y, WHITE);
         }
         else if (e.type == '@')
         {
-            //DrawRectangleRec(e.rect, RED);
             DrawTexture(m_Textures.at(2), e.rect.x, e.rect.y, WHITE);
         }
-        else if(e.type == 'c')
+        else if (e.type == 'c')
         {
             DrawTexture(m_Textures.at(1), e.rect.x, e.rect.y, WHITE);
         }
-        else if(e.type == 'h')
+        else if (e.type == 'h')
         {
             DrawTexture(m_Textures.at(4), e.rect.x, e.rect.y, WHITE);
         }
-        else if(e.type == 'p')
+        else if (e.type == 'p')
         {
             DrawTexture(m_Textures.at(3), e.rect.x, e.rect.y, WHITE);
         }
-        else if(e.type == '!')
+        else if (e.type == '!')
         {
             DrawTexture(m_Textures.at(5), e.rect.x, e.rect.y, WHITE);
         }
     }
     EndMode2D();
     DrawFPS(0, 0);
-    DrawText((ToString(coins) + std::string("/") + ToString(m_Lvls.at(level).numCoins)).c_str(), 0, 40, 30, BLACK);
+    DrawText((ToString(coins) + std::string("/") +
+              ToString(m_Lvls.at(level).numCoins))
+                     .c_str(),
+             0,
+             40,
+             30,
+             BLACK);
     DrawText(ToString(GetScreenWidth()).c_str(), 0, 80, 30, BLACK);
 
     DrawText(ToString(GetScreenHeight()).c_str(), 0, 120, 30, BLACK);
@@ -108,10 +112,7 @@ void MainApp::OnDraw()
 }
 void MainApp::OnDestroy()
 {
-    //UnloadTexture(tileTex);
-    //UnloadTexture(coinTex);
-    //UnloadTexture(nextTex);
-    for(auto& tex : m_Textures)
+    for (auto& tex : m_Textures)
     {
         UnloadTexture(tex);
     }
@@ -119,9 +120,9 @@ void MainApp::OnDestroy()
 
 void MainApp::GoHome()
 {
-    for(const auto& e : m_Lvls.at(level).GetMap())
+    for (const auto& e : m_Lvls.at(level).GetMap())
     {
-        if(e.type == 'h')
+        if (e.type == 'h')
         {
             m_Player.x = e.rect.x;
             m_Player.y = e.rect.y;
@@ -131,9 +132,9 @@ void MainApp::GoHome()
 
 void MainApp::ClearTileTouching(char tile, const std::function<void()>& func)
 {
-    for(auto& e : m_Lvls.at(level).GetMap())
+    for (auto& e : m_Lvls.at(level).GetMap())
     {
-        if(e.type == tile && CheckCollisionRecs(m_Player, e.rect))
+        if (e.type == tile && CheckCollisionRecs(m_Player, e.rect))
         {
             e.type = ' ';
             func();
@@ -147,24 +148,12 @@ void MainApp::ClearTileTouching(char tile, const std::function<void()>& func)
 #define GOING_DOWN (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S))
 void MainApp::Movement(float fDeltaTime)
 {
-    constexpr float SPEED      = 1000.0f;
-    constexpr float GRAVITY    = 700.0f;
-    constexpr float JUMP_SPEED = 400.0f;
-    constexpr float VELOCITY_MAX = 2000.0f;
-    constexpr float FRICTION = 6.5f;
-    //constexpr int MIN_COINS = 5;
-
-    // std::cout << velocity.y << '\n';
-    //std::cout << onGround << '\n';
-    //std::cout << canWallJump << onGround << '\n';
     if (GOING_LEFT)
     {
-        //MoveAngle(M_PI, SPEED * fDeltaTime);
         velocity.x += -SPEED * fDeltaTime;
     }
     if (GOING_RIGHT)
     {
-        //MoveAngle(0, SPEED * fDeltaTime);
         velocity.x += SPEED * fDeltaTime;
     }
 
@@ -180,38 +169,27 @@ void MainApp::Movement(float fDeltaTime)
     if (velocity.y > VELOCITY_MAX)
     {
         GoHome();
-        //m_Player.x = 150;
-        //m_Player.y = 250;
         velocity.y = 0;
     }
-    // if colliding and there exists next level, and got enough coins or returning from backtracking
-    if (m_Lvls.at(level).Touching(m_Player, '@') &&
-        level < m_Lvls.size() - 1 && (coins >= m_Lvls.at(level).numCoins || level < greatestLevel))
+    // if colliding and there exists next level, and got enough coins or
+    // returning from backtracking
+    if (m_Lvls.at(level).Touching(m_Player, '@') && level < m_Lvls.size() - 1 &&
+        (coins >= m_Lvls.at(level).numCoins || level < greatestLevel))
     {
         ++level;
         greatestLevel = level;
         GoHome();
-        if(level >= greatestLevel)
+        if (level >= greatestLevel)
         {
             coins = 0;
         }
-        //m_Player.x = 150;
-        //m_Player.y = 250;
     }
-    if(m_Lvls.at(level).Touching(m_Player, 'p') && level > 0)
+    if (m_Lvls.at(level).Touching(m_Player, 'p') && level > 0)
     {
         --level;
         GoHome();
     }
-    ClearTileTouching('c', [&](){++coins;});
-    //for(auto& tile : m_Lvls.at(level).GetMap())
-    //{
-    //    if(tile.type == 'c' && CheckCollisionRecs(m_Player, tile.rect))
-    //    {
-    //        tile.type = ' ';
-    //        ++coins;
-    //    }
-    //}
+    ClearTileTouching('c', [&]() { ++coins; });
 
     velocity.y += GRAVITY * fDeltaTime;
     velocity.x *= (1 - FRICTION * fDeltaTime);
@@ -221,16 +199,13 @@ void MainApp::Movement(float fDeltaTime)
 
 void MainApp::MoveAngle(float angle, float px)
 {
-    constexpr float SMASH_SPEED = 40.0f;
     Vector2 lastPos = {m_Player.x, m_Player.y};
     m_Player.x += px * cosf(angle);
     if (m_Lvls.at(level).TouchingSolid(m_Player))
     {
-        if(velocity.x >= SMASH_SPEED || velocity.x <= -SMASH_SPEED)
+        if (velocity.x >= SMASH_SPEED || velocity.x <= -SMASH_SPEED)
         {
-            ClearTileTouching('!', [&](){
-                    velocity.x = 0.0f;
-                    });
+            ClearTileTouching('!', [&]() { velocity.x = 0.0f; });
         }
         m_Player.x = lastPos.x;
         if (canWallJump && !onGround)
@@ -242,11 +217,9 @@ void MainApp::MoveAngle(float angle, float px)
     m_Player.y -= px * sinf(angle);
     if (m_Lvls.at(level).TouchingSolid(m_Player))
     {
-        if(velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)
+        if (velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)
         {
-            ClearTileTouching('!', [&](){
-                        velocity.y = 0.0f;
-                    });
+            ClearTileTouching('!', [&]() { velocity.y = 0.0f; });
         }
         m_Player.y = lastPos.y;
 
@@ -258,6 +231,5 @@ void MainApp::MoveAngle(float angle, float px)
         }
         velocity.y = 0.0f;
     }
-
 }
 RAYAPP_MAIN(MainApp, TYPICAL_WIDTH, TYPICAL_HEIGHT, "Game")

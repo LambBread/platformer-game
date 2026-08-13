@@ -27,7 +27,7 @@ Level::Level(const std::string& path)
                 rect.height = static_cast<float>(CELL_SIZE);
                 map.push_back(Tile{block, rect});
             }
-            if(block == 'c')
+            if (block == 'c')
             {
                 ++numCoins;
             }
@@ -38,9 +38,10 @@ Level::Level(const std::string& path)
 
 bool Level::TouchingSolid(const Rectangle& rect)
 {
-    for(const auto& e: map)
+    for (const auto& e : map)
     {
-        if(CheckCollisionRecs(rect, e.rect) && (e.type == '#' || e.type == '!'))
+        if (CheckCollisionRecs(rect, e.rect) &&
+            (e.type == '#' || e.type == '!'))
         {
             return true;
         }
@@ -49,9 +50,9 @@ bool Level::TouchingSolid(const Rectangle& rect)
 }
 bool Level::Touching(const Rectangle& rect, char type)
 {
-    for(const auto& e: map)
+    for (const auto& e : map)
     {
-        if(CheckCollisionRecs(rect, e.rect) && (e.type == type))
+        if (CheckCollisionRecs(rect, e.rect) && (e.type == type))
         {
             return true;
         }
