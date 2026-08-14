@@ -39,12 +39,17 @@ void MainApp::OnCreate()
     m_Textures.push_back(LoadTexture("res/spr/home.png"));
     m_Textures.push_back(LoadTexture("res/spr/tile_cracked.png"));
 
-    m_Lvls.push_back(Level("res/levels/level0.txt"));
+    /*m_Lvls.push_back(Level("res/levels/level0.txt"));
     m_Lvls.push_back(Level("res/levels/level1.txt"));
     m_Lvls.push_back(Level("res/levels/level2.txt"));
     m_Lvls.push_back(Level("res/levels/level3.txt"));
     m_Lvls.push_back(Level("res/levels/level4.txt"));
-    m_Lvls.push_back(Level("res/levels/level5.txt"));
+    m_Lvls.push_back(Level("res/levels/level5.txt"));*/
+    for(int i = 0; i < NUM_LEVELS; ++i)
+    {
+        m_Lvls.push_back(Level(std::string("res/levels/level") + ToString(i) + ".txt"));
+        coins.push_back(0);
+    }
     camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
     camera.target   = {m_Player.x + m_Player.width / 2.0f,
                        m_Player.y + m_Player.height / 2.0f};
@@ -98,7 +103,7 @@ void MainApp::OnDraw()
     }
     EndMode2D();
     DrawFPS(0, 0);
-    DrawText((ToString(coins) + std::string("/") +
+    DrawText((ToString(coins.at(level)) + std::string("/") +
               ToString(m_Lvls.at(level).numCoins))
                      .c_str(),
              0,
@@ -174,22 +179,24 @@ void MainApp::Movement(float fDeltaTime)
     // if colliding and there exists next level, and got enough coins or
     // returning from backtracking
     if (m_Lvls.at(level).Touching(m_Player, '@') && level < m_Lvls.size() - 1 &&
-        (coins >= m_Lvls.at(level).numCoins || level < greatestLevel))
+        (coins.at(level) >= m_Lvls.at(level).numCoins))
     {
         ++level;
-        greatestLevel = level;
+        //greatestLevel = level;
         GoHome();
-        if (level >= greatestLevel)
-        {
-            coins = 0;
-        }
+        //if (level >= greatestLevel)
+        //{
+        //    coins = 0;
+        //}
+        //std::cout << greatestLevel << ' ' << level << '\n';
     }
     if (m_Lvls.at(level).Touching(m_Player, 'p') && level > 0)
     {
         --level;
         GoHome();
+        //std::cout << greatestLevel << ' ' << level << '\n';
     }
-    ClearTileTouching('c', [&]() { ++coins; });
+    ClearTileTouching('c', [&]() { ++coins.at(level); });
 
     velocity.y += GRAVITY * fDeltaTime;
     velocity.x *= (1 - FRICTION * fDeltaTime);
