@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <unordered_map>
 #include <iostream>
 
 #include "Utils.hpp"
@@ -38,6 +39,8 @@ void MainApp::OnCreate()
     m_Textures.push_back(LoadTexture("res/spr/prev.png"));
     m_Textures.push_back(LoadTexture("res/spr/home.png"));
     m_Textures.push_back(LoadTexture("res/spr/tile_cracked.png"));
+    m_Textures.push_back(LoadTexture("res/spr/tile_left.png"));
+    m_Textures.push_back(LoadTexture("res/spr/tile_right.png"));
 
     /*m_Lvls.push_back(Level("res/levels/level0.txt"));
     m_Lvls.push_back(Level("res/levels/level1.txt"));
@@ -47,7 +50,7 @@ void MainApp::OnCreate()
     m_Lvls.push_back(Level("res/levels/level5.txt"));*/
     for(int i = 0; i < NUM_LEVELS; ++i)
     {
-        m_Lvls.push_back(Level(std::string("res/levels/level") + ToString(i) + ".txt"));
+        m_Lvls.emplace_back(std::string("res/levels/level") + ToString(i) + ".txt");
         coins.push_back(0);
     }
     camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
@@ -65,6 +68,12 @@ void MainApp::OnUpdate(float fDeltaTime)
     {
         GoHome();
     }
+    if(IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL))
+    {
+        m_Lvls.at(level) = Level(std::string("res/levels/level") + ToString(level) + ".txt");
+        GoHome();
+        coins.at(level) = 0;
+    }
     camera.target = {m_Player.x + m_Player.width / 2.0f,
                      m_Player.y + m_Player.height / 2.0f};
 }
@@ -74,9 +83,20 @@ void MainApp::OnDraw()
     camera.zoom = 2.0f * ZoomFactor();
     BeginMode2D(camera);
     DrawRectangleRec(m_Player, BLUE);
+    std::unordered_map<char, int> tileMap = 
+    {
+        {'#', 0},
+        {'@', 2},
+        {'c', 1},
+        {'h', 4},
+        {'p', 3},
+        {'!', 5},
+        {'<', 6},
+        {'>', 7}
+    };
     for (const auto& e : m_Lvls.at(level).GetMap())
     {
-        if (e.type == '#')
+        /*if (e.type == '#')
         {
             DrawTexture(m_Textures.at(0), e.rect.x, e.rect.y, WHITE);
         }
@@ -99,6 +119,13 @@ void MainApp::OnDraw()
         else if (e.type == '!')
         {
             DrawTexture(m_Textures.at(5), e.rect.x, e.rect.y, WHITE);
+        }*/
+        for(const auto& [key, value] : tileMap)
+        {
+            if(e.type == key)
+            {
+                DrawTexture(m_Textures.at(value), e.rect.x, e.rect.y, WHITE);
+            }
         }
     }
     EndMode2D();
@@ -213,6 +240,14 @@ void MainApp::MoveAngle(float angle, float px)
         if (velocity.x >= SMASH_SPEED || velocity.x <= -SMASH_SPEED)
         {
             ClearTileTouching('!', [&]() { velocity.x = 0.0f; });
+        }
+        if (velocity.x >= SMASH_SPEED)
+        {
+            ClearTileTouching('>', [&]() { velocity.x = 0.0f; });
+        }
+        if (velocity.x <= -SMASH_SPEED)
+        {
+            ClearTileTouching('<', [&]() { velocity.x = 0.0f; });
         }
         m_Player.x = lastPos.x;
         if (canWallJump && !onGround)
