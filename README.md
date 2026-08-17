@@ -1,5 +1,12 @@
 # Game
 
-Very WIP. Uses [raylib](https://github.com/raysan5/raylib).
+A WIP platformer game written in C++ using [raylib](https://github.com/raysan5/raylib).
 
-TODO: get a name, publish to github
+Controls:
+
+- `R` - go to start of level
+- `Ctrl+R` - reset level
+- arrow keys, `WASD` - move, jump
+- space - jump
+
+TODO: get a name, add license and make public

@@ -41,6 +41,7 @@ void MainApp::OnCreate()
     m_Textures.push_back(LoadTexture("res/spr/tile_cracked.png"));
     m_Textures.push_back(LoadTexture("res/spr/tile_left.png"));
     m_Textures.push_back(LoadTexture("res/spr/tile_right.png"));
+    m_Textures.push_back(LoadTexture("res/spr/shock.png"));
 
     /*m_Lvls.push_back(Level("res/levels/level0.txt"));
     m_Lvls.push_back(Level("res/levels/level1.txt"));
@@ -86,13 +87,14 @@ void MainApp::OnDraw()
     std::unordered_map<char, int> tileMap = 
     {
         {'#', 0},
-        {'@', 2},
         {'c', 1},
-        {'h', 4},
+        {'@', 2},
         {'p', 3},
+        {'h', 4},
         {'!', 5},
         {'<', 6},
-        {'>', 7}
+        {'>', 7},
+        {'x', 8}
     };
     for (const auto& e : m_Lvls.at(level).GetMap())
     {
@@ -224,6 +226,10 @@ void MainApp::Movement(float fDeltaTime)
         //std::cout << greatestLevel << ' ' << level << '\n';
     }
     ClearTileTouching('c', [&]() { ++coins.at(level); });
+    if(m_Lvls.at(level).Touching(m_Player, 'x'))
+    {
+        GoHome();
+    }
 
     velocity.y += GRAVITY * fDeltaTime;
     velocity.x *= (1 - FRICTION * fDeltaTime);
