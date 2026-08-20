@@ -42,6 +42,8 @@ void MainApp::OnCreate()
     m_Textures.push_back(LoadTexture("res/spr/tile_left.png"));
     m_Textures.push_back(LoadTexture("res/spr/tile_right.png"));
     m_Textures.push_back(LoadTexture("res/spr/shock.png"));
+    m_Textures.push_back(LoadTexture("res/spr/tile_down.png"));
+    m_Textures.push_back(LoadTexture("res/spr/tile_up.png"));
 
     /*m_Lvls.push_back(Level("res/levels/level0.txt"));
     m_Lvls.push_back(Level("res/levels/level1.txt"));
@@ -94,7 +96,9 @@ void MainApp::OnDraw()
         {'!', 5},
         {'<', 6},
         {'>', 7},
-        {'x', 8}
+        {'x', 8},
+        {'v', 9},
+        {'^', 10}
     };
     for (const auto& e : m_Lvls.at(level).GetMap())
     {
@@ -268,6 +272,14 @@ void MainApp::MoveAngle(float angle, float px)
         if (velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)
         {
             ClearTileTouching('!', [&]() { velocity.y = 0.0f; });
+        }
+        if (velocity.y >= SMASH_SPEED)
+        {
+            ClearTileTouching('v', [&]() { velocity.y = 0.0f; });
+        }
+        if (velocity.y <= -SMASH_SPEED)
+        {
+            ClearTileTouching('^', [&]() { velocity.y = 0.0f; });
         }
         m_Player.y = lastPos.y;
 
