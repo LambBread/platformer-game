@@ -6,6 +6,15 @@
 #include <iostream>
 
 #include "Utils.hpp"
+#define GAME_GAMEPAD_IS_DOWN(x) (IsGamepadAvailable(0) ? IsGamepadButtonDown(0, x) : false)
+#define GAME_GAMEPAD_GET_MOVEMENT(x, cond) (IsGamepadAvailable(0) ? GetGamepadAxisMovement(0, x) cond : false)
+#define GOING_RIGHT (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D) || \
+        GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_X, > 0.2))
+#define GOING_LEFT (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A) || \
+        GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_X, < -0.2))
+#define GOING_UP (IsKeyDown(KEY_UP) || IsKeyDown(KEY_W))
+#define GOING_DOWN (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S) || \
+        (GAME_GAMEPAD_GET_MOVEMENT(AMEPAD_AXIS_LEFT_Y, > 0.2))
 
 constexpr int TYPICAL_WIDTH  = 667;
 constexpr int TYPICAL_HEIGHT = 500;
@@ -45,12 +54,6 @@ void MainApp::OnCreate()
     m_Textures.push_back(LoadTexture("res/spr/tile_down.png"));
     m_Textures.push_back(LoadTexture("res/spr/tile_up.png"));
 
-    /*m_Lvls.push_back(Level("res/levels/level0.txt"));
-    m_Lvls.push_back(Level("res/levels/level1.txt"));
-    m_Lvls.push_back(Level("res/levels/level2.txt"));
-    m_Lvls.push_back(Level("res/levels/level3.txt"));
-    m_Lvls.push_back(Level("res/levels/level4.txt"));
-    m_Lvls.push_back(Level("res/levels/level5.txt"));*/
     for(int i = 0; i < NUM_LEVELS; ++i)
     {
         m_Lvls.emplace_back(std::string("res/levels/level") + ToString(i) + ".txt");
@@ -67,11 +70,11 @@ void MainApp::OnCreate()
 void MainApp::OnUpdate(float fDeltaTime)
 {
     Movement(fDeltaTime);
-    if (IsKeyDown(KEY_R))
+    if (IsKeyDown(KEY_R) || GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_RIGHT_FACE_UP))
     {
         GoHome();
     }
-    if(IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL))
+    if((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) || GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
     {
         m_Lvls.at(level) = Level(std::string("res/levels/level") + ToString(level) + ".txt");
         GoHome();
@@ -102,30 +105,6 @@ void MainApp::OnDraw()
     };
     for (const auto& e : m_Lvls.at(level).GetMap())
     {
-        /*if (e.type == '#')
-        {
-            DrawTexture(m_Textures.at(0), e.rect.x, e.rect.y, WHITE);
-        }
-        else if (e.type == '@')
-        {
-            DrawTexture(m_Textures.at(2), e.rect.x, e.rect.y, WHITE);
-        }
-        else if (e.type == 'c')
-        {
-            DrawTexture(m_Textures.at(1), e.rect.x, e.rect.y, WHITE);
-        }
-        else if (e.type == 'h')
-        {
-            DrawTexture(m_Textures.at(4), e.rect.x, e.rect.y, WHITE);
-        }
-        else if (e.type == 'p')
-        {
-            DrawTexture(m_Textures.at(3), e.rect.x, e.rect.y, WHITE);
-        }
-        else if (e.type == '!')
-        {
-            DrawTexture(m_Textures.at(5), e.rect.x, e.rect.y, WHITE);
-        }*/
         for(const auto& [key, value] : tileMap)
         {
             if(e.type == key)
@@ -143,10 +122,10 @@ void MainApp::OnDraw()
              40,
              30,
              BLACK);
-    DrawText(ToString(GetScreenWidth()).c_str(), 0, 80, 30, BLACK);
+    //DrawText(ToString(GetScreenWidth()).c_str(), 0, 80, 30, BLACK);
 
-    DrawText(ToString(GetScreenHeight()).c_str(), 0, 120, 30, BLACK);
-    DrawText(ToString(camera.zoom).c_str(), 0, 150, 30, BLACK);
+    //DrawText(ToString(GetScreenHeight()).c_str(), 0, 120, 30, BLACK);
+    //DrawText(ToString(camera.zoom).c_str(), 0, 150, 30, BLACK);
 }
 void MainApp::OnDestroy()
 {
@@ -180,10 +159,6 @@ void MainApp::ClearTileTouching(char tile, const std::function<void()>& func)
     }
 }
 
-#define GOING_RIGHT (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D))
-#define GOING_LEFT (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A))
-#define GOING_UP (IsKeyDown(KEY_UP) || IsKeyDown(KEY_W))
-#define GOING_DOWN (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S))
 void MainApp::Movement(float fDeltaTime)
 {
     if (GOING_LEFT)
@@ -195,7 +170,8 @@ void MainApp::Movement(float fDeltaTime)
         velocity.x += SPEED * fDeltaTime;
     }
 
-    if ((IsKeyDown(KEY_SPACE) || GOING_UP) && onGround)
+    if ((IsKeyDown(KEY_SPACE) || GOING_UP || GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_RIGHT_FACE_DOWN))
+                && onGround)
     {
         velocity.y = -JUMP_SPEED;
         onGround   = false;
