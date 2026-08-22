@@ -14,7 +14,7 @@
         GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_X, < -0.2))
 #define GOING_UP (IsKeyDown(KEY_UP) || IsKeyDown(KEY_W))
 #define GOING_DOWN (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S) || \
-        (GAME_GAMEPAD_GET_MOVEMENT(AMEPAD_AXIS_LEFT_Y, > 0.2))
+        GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.2))
 
 constexpr int TYPICAL_WIDTH  = 667;
 constexpr int TYPICAL_HEIGHT = 500;
@@ -53,6 +53,7 @@ void MainApp::OnCreate()
     m_Textures.push_back(LoadTexture("res/spr/shock.png"));
     m_Textures.push_back(LoadTexture("res/spr/tile_down.png"));
     m_Textures.push_back(LoadTexture("res/spr/tile_up.png"));
+    m_Textures.push_back(LoadTexture("res/spr/ladder.png"));
 
     for(int i = 0; i < NUM_LEVELS; ++i)
     {
@@ -101,7 +102,8 @@ void MainApp::OnDraw()
         {'>', 7},
         {'x', 8},
         {'v', 9},
-        {'^', 10}
+        {'^', 10},
+        {'l', 11}
     };
     for (const auto& e : m_Lvls.at(level).GetMap())
     {
@@ -170,6 +172,11 @@ void MainApp::Movement(float fDeltaTime)
         velocity.x += SPEED * fDeltaTime;
     }
 
+    if(GOING_DOWN && m_Lvls.at(level).Touching(m_Player, 'l'))
+    {
+        velocity.y = JUMP_SPEED;
+    }
+
     if ((IsKeyDown(KEY_SPACE) || GOING_UP || GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_RIGHT_FACE_DOWN))
                 && onGround)
     {
@@ -180,6 +187,10 @@ void MainApp::Movement(float fDeltaTime)
     {
         onGround = false;
     }
+        if(m_Lvls.at(level).Touching(m_Player, 'l'))
+        {
+            onGround = true;
+        }
     if (velocity.y > VELOCITY_MAX)
     {
         GoHome();
@@ -191,19 +202,12 @@ void MainApp::Movement(float fDeltaTime)
         (coins.at(level) >= m_Lvls.at(level).numCoins))
     {
         ++level;
-        //greatestLevel = level;
         GoHome();
-        //if (level >= greatestLevel)
-        //{
-        //    coins = 0;
-        //}
-        //std::cout << greatestLevel << ' ' << level << '\n';
     }
     if (m_Lvls.at(level).Touching(m_Player, 'p') && level > 0)
     {
         --level;
         GoHome();
-        //std::cout << greatestLevel << ' ' << level << '\n';
     }
     ClearTileTouching('c', [&]() { ++coins.at(level); });
     if(m_Lvls.at(level).Touching(m_Player, 'x'))
@@ -211,7 +215,14 @@ void MainApp::Movement(float fDeltaTime)
         GoHome();
     }
 
-    velocity.y += GRAVITY * fDeltaTime;
+    if(!m_Lvls.at(level).Touching(m_Player, 'l'))
+    {
+        velocity.y += GRAVITY * fDeltaTime;
+    }
+    else
+    {
+        velocity.y *= (1 - 5 * fDeltaTime);
+    }
     velocity.x *= (1 - FRICTION * fDeltaTime);
     MoveAngle(M_PI * 1.5f, velocity.y * fDeltaTime);
     MoveAngle(0, velocity.x * fDeltaTime);

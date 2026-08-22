@@ -22,7 +22,7 @@ private:
     Camera2D               camera        = {0};
     bool                   onGround      = false;
     bool                   canWallJump   = true;
-    int                    level         = 8;
+    int                    level         = 9;
     //int                    greatestLevel = 0;
     std::vector<int>                    coins;
     Vector2                velocity      = {0};
@@ -33,5 +33,5 @@ private:
     static constexpr float VELOCITY_MAX = 2000.0f;
     static constexpr float FRICTION     = 6.0f;
     static constexpr float SMASH_SPEED  = 100.0f;
-    static constexpr int NUM_LEVELS =  9;
+    static constexpr int NUM_LEVELS =  10;
 };
