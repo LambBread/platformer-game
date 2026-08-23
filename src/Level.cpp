@@ -41,8 +41,8 @@ bool Level::TouchingSolid(const Rectangle& rect)
     for (const auto& e : map)
     {
         if (CheckCollisionRecs(rect, e.rect) &&
-            (e.type == '#' || e.type == '!' || e.type == '<' || 
-             e.type == '>' || e.type == '^' || e.type == 'v'))
+            (e.type == '#' || e.type == '!' || e.type == '<' || e.type == '>' ||
+             e.type == '^' || e.type == 'v'))
         {
             return true;
         }

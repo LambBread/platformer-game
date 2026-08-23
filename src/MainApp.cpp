@@ -2,19 +2,24 @@
 
 #include <algorithm>
 #include <cmath>
-#include <unordered_map>
 #include <iostream>
+#include <unordered_map>
 
 #include "Utils.hpp"
-#define GAME_GAMEPAD_IS_DOWN(x) (IsGamepadAvailable(0) ? IsGamepadButtonDown(0, x) : false)
-#define GAME_GAMEPAD_GET_MOVEMENT(x, cond) (IsGamepadAvailable(0) ? GetGamepadAxisMovement(0, x) cond : false)
-#define GOING_RIGHT (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D) || \
-        GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_X, > 0.2))
-#define GOING_LEFT (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A) || \
-        GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_X, < -0.2))
+#define GAME_GAMEPAD_IS_DOWN(x)                                                \
+    (IsGamepadAvailable(0) ? IsGamepadButtonDown(0, x) : false)
+#define GAME_GAMEPAD_GET_MOVEMENT(x, cond)                                     \
+    (IsGamepadAvailable(0) ? GetGamepadAxisMovement(0, x) cond : false)
+#define GOING_RIGHT                                                            \
+    (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D) ||                               \
+     GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_X, > 0.2))
+#define GOING_LEFT                                                             \
+    (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A) ||                                \
+     GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_X, < -0.2))
 #define GOING_UP (IsKeyDown(KEY_UP) || IsKeyDown(KEY_W))
-#define GOING_DOWN (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S) || \
-        GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.2))
+#define GOING_DOWN                                                             \
+    (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S) ||                                \
+     GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.2))
 
 constexpr int TYPICAL_WIDTH  = 667;
 constexpr int TYPICAL_HEIGHT = 500;
@@ -54,10 +59,12 @@ void MainApp::OnCreate()
     m_Textures.push_back(LoadTexture("res/spr/tile_down.png"));
     m_Textures.push_back(LoadTexture("res/spr/tile_up.png"));
     m_Textures.push_back(LoadTexture("res/spr/ladder.png"));
+    m_Textures.push_back(LoadTexture("res/spr/key_ladder.png"));
 
-    for(int i = 0; i < NUM_LEVELS; ++i)
+    for (int i = 0; i < NUM_LEVELS; ++i)
     {
-        m_Lvls.emplace_back(std::string("res/levels/level") + ToString(i) + ".txt");
+        m_Lvls.emplace_back(std::string("res/levels/level") + ToString(i) +
+                            ".txt");
         coins.push_back(0);
     }
     camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
@@ -75,9 +82,11 @@ void MainApp::OnUpdate(float fDeltaTime)
     {
         GoHome();
     }
-    if((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) || GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
+    if ((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) ||
+        GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
     {
-        m_Lvls.at(level) = Level(std::string("res/levels/level") + ToString(level) + ".txt");
+        m_Lvls.at(level) = Level(std::string("res/levels/level") +
+                                 ToString(level) + ".txt");
         GoHome();
         coins.at(level) = 0;
     }
@@ -90,26 +99,24 @@ void MainApp::OnDraw()
     camera.zoom = 2.0f * ZoomFactor();
     BeginMode2D(camera);
     DrawRectangleRec(m_Player, BLUE);
-    std::unordered_map<char, int> tileMap = 
-    {
-        {'#', 0},
-        {'c', 1},
-        {'@', 2},
-        {'p', 3},
-        {'h', 4},
-        {'!', 5},
-        {'<', 6},
-        {'>', 7},
-        {'x', 8},
-        {'v', 9},
-        {'^', 10},
-        {'l', 11}
-    };
+    std::unordered_map<char, int> tileMap = {{'#', 0},
+                                             {'c', 1},
+                                             {'@', 2},
+                                             {'p', 3},
+                                             {'h', 4},
+                                             {'!', 5},
+                                             {'<', 6},
+                                             {'>', 7},
+                                             {'x', 8},
+                                             {'v', 9},
+                                             {'^', 10},
+                                             {'l', 11},
+                                             {'L', 12}};
     for (const auto& e : m_Lvls.at(level).GetMap())
     {
-        for(const auto& [key, value] : tileMap)
+        for (const auto& [key, value] : tileMap)
         {
-            if(e.type == key)
+            if (e.type == key)
             {
                 DrawTexture(m_Textures.at(value), e.rect.x, e.rect.y, WHITE);
             }
@@ -124,10 +131,10 @@ void MainApp::OnDraw()
              40,
              30,
              BLACK);
-    //DrawText(ToString(GetScreenWidth()).c_str(), 0, 80, 30, BLACK);
+    // DrawText(ToString(GetScreenWidth()).c_str(), 0, 80, 30, BLACK);
 
-    //DrawText(ToString(GetScreenHeight()).c_str(), 0, 120, 30, BLACK);
-    //DrawText(ToString(camera.zoom).c_str(), 0, 150, 30, BLACK);
+    // DrawText(ToString(GetScreenHeight()).c_str(), 0, 120, 30, BLACK);
+    // DrawText(ToString(camera.zoom).c_str(), 0, 150, 30, BLACK);
 }
 void MainApp::OnDestroy()
 {
@@ -149,11 +156,11 @@ void MainApp::GoHome()
     }
 }
 
-void MainApp::ClearTileTouching(char tile, const std::function<void()>& func)
+void MainApp::ClearTileTouching(char tile, const std::function<void()>& func, bool condition)
 {
     for (auto& e : m_Lvls.at(level).GetMap())
     {
-        if (e.type == tile && CheckCollisionRecs(m_Player, e.rect))
+        if (e.type == tile && CheckCollisionRecs(m_Player, e.rect) && condition)
         {
             e.type = ' ';
             func();
@@ -172,13 +179,14 @@ void MainApp::Movement(float fDeltaTime)
         velocity.x += SPEED * fDeltaTime;
     }
 
-    if(GOING_DOWN && m_Lvls.at(level).Touching(m_Player, 'l'))
+    if (GOING_DOWN && m_Lvls.at(level).Touching(m_Player, 'l') && hasLadderKey)
     {
         velocity.y = JUMP_SPEED;
     }
 
-    if ((IsKeyDown(KEY_SPACE) || GOING_UP || GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_RIGHT_FACE_DOWN))
-                && onGround)
+    if ((IsKeyDown(KEY_SPACE) || GOING_UP ||
+         GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_RIGHT_FACE_DOWN)) &&
+        onGround)
     {
         velocity.y = -JUMP_SPEED;
         onGround   = false;
@@ -187,10 +195,10 @@ void MainApp::Movement(float fDeltaTime)
     {
         onGround = false;
     }
-        if(m_Lvls.at(level).Touching(m_Player, 'l'))
-        {
-            onGround = true;
-        }
+    if (m_Lvls.at(level).Touching(m_Player, 'l') && hasLadderKey)
+    {
+        onGround = true;
+    }
     if (velocity.y > VELOCITY_MAX)
     {
         GoHome();
@@ -210,12 +218,13 @@ void MainApp::Movement(float fDeltaTime)
         GoHome();
     }
     ClearTileTouching('c', [&]() { ++coins.at(level); });
-    if(m_Lvls.at(level).Touching(m_Player, 'x'))
+    ClearTileTouching('L', [&]() { hasLadderKey = true;}, coins.at(level) >= m_Lvls.at(level).numCoins);
+    if (m_Lvls.at(level).Touching(m_Player, 'x'))
     {
         GoHome();
     }
 
-    if(!m_Lvls.at(level).Touching(m_Player, 'l'))
+    if (!m_Lvls.at(level).Touching(m_Player, 'l') || !hasLadderKey)
     {
         velocity.y += GRAVITY * fDeltaTime;
     }
