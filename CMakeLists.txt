@@ -4,14 +4,16 @@ option(GAMETHING_FORMAT "Add clang-format support" ON)
 if(EMSCRIPTEN)
 	set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s USE_GLFW=3 -s ASSERTIONS=1 -s WASM=1 -s ASYNCIFY -s GL_ENABLE_GET_PROC_ADDRESS=1 --preload-file ${CMAKE_SOURCE_DIR}/res@/res -sNO_DISABLE_EXCEPTION_CATCHING")
         set(CMAKE_EXECUTABLE_SUFFIX ".html")
+    include(FetchContent)
+    FetchContent_Declare(
+    	raylib
+    	GIT_REPOSITORY https://github.com/raysan5/raylib.git
+    	GIT_TAG 6.0
+    )
+    FetchContent_MakeAvailable(raylib)
+else()
+    find_package(raylib REQUIRED)
 endif()
-include(FetchContent)
-FetchContent_Declare(
-	raylib
-	GIT_REPOSITORY https://github.com/raysan5/raylib.git
-	GIT_TAG 6.0
-)
-FetchContent_MakeAvailable(raylib)
 file(GLOB GAME_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp")
 add_executable(GameThing "${GAME_SRCS}")
 target_link_libraries(GameThing raylib)

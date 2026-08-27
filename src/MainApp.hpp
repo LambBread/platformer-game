@@ -26,12 +26,12 @@ private:
     bool                   onGround     = false;
     bool                   canWallJump  = true;
     bool                   hasLadderKey = false;
-    int                    level        = 9;
+    int                    level        = 0;
     static constexpr float SPEED        = 1000.0f;
     static constexpr float GRAVITY      = 700.0f;
     static constexpr float JUMP_SPEED   = 400.0f;
     static constexpr float VELOCITY_MAX = 2000.0f;
     static constexpr float FRICTION     = 6.0f;
     static constexpr float SMASH_SPEED  = 100.0f;
-    static constexpr int   NUM_LEVELS   = 10;
+    static constexpr int   NUM_LEVELS   = 11;
 };

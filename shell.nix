@@ -17,6 +17,7 @@ pkgs.mkShell {
     libxinerama
     libxi
     libGL
+    raylib
   ];
 
   shellHook = ''

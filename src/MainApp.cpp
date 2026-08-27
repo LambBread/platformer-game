@@ -60,6 +60,8 @@ void MainApp::OnCreate()
     m_Textures.push_back(LoadTexture("res/spr/tile_up.png"));
     m_Textures.push_back(LoadTexture("res/spr/ladder.png"));
     m_Textures.push_back(LoadTexture("res/spr/key_ladder.png"));
+    m_Textures.push_back(LoadTexture("res/spr/next_area.png"));
+    m_Textures.push_back(LoadTexture("res/spr/prev_area.png"));
 
     for (int i = 0; i < NUM_LEVELS; ++i)
     {
@@ -111,7 +113,8 @@ void MainApp::OnDraw()
                                              {'v', 9},
                                              {'^', 10},
                                              {'l', 11},
-                                             {'L', 12}};
+                                             {'L', 12},
+                                             {'$', 13}, {'%', 14}};
     for (const auto& e : m_Lvls.at(level).GetMap())
     {
         for (const auto& [key, value] : tileMap)
@@ -125,12 +128,14 @@ void MainApp::OnDraw()
     EndMode2D();
     DrawFPS(0, 0);
     DrawText((ToString(coins.at(level)) + std::string("/") +
-              ToString(m_Lvls.at(level).numCoins))
+              ToString(m_Lvls.at(level).numCoins) + " coins")
                      .c_str(),
              0,
              40,
              30,
              BLACK);
+    DrawText((std::string("Level ") + ToString(level + 1)).c_str(),  0, 70, 30, BLACK);
+
     // DrawText(ToString(GetScreenWidth()).c_str(), 0, 80, 30, BLACK);
 
     // DrawText(ToString(GetScreenHeight()).c_str(), 0, 120, 30, BLACK);
@@ -210,6 +215,16 @@ void MainApp::Movement(float fDeltaTime)
         (coins.at(level) >= m_Lvls.at(level).numCoins))
     {
         ++level;
+        GoHome();
+    }
+    if(m_Lvls.at(level).Touching(m_Player, '$') && level < m_Lvls.size() - 10)
+    {
+        level += 10;
+        GoHome();
+    }
+    if(m_Lvls.at(level).Touching(m_Player, '%') && level >= 10 && (coins.at(level) >= m_Lvls.at(level).numCoins))
+    {
+        level -= 10;
         GoHome();
     }
     if (m_Lvls.at(level).Touching(m_Player, 'p') && level > 0)
