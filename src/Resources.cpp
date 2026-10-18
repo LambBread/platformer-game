@@ -1,0 +1,106 @@
+#include "Resources.hpp"
+
+#include <unordered_map>
+
+#include "Utils.hpp"
+
+void Resources::OnCreate()
+{
+
+    m_Texs.push_back(LoadTexture("res/spr/tile.png"));
+    m_Texs.push_back(LoadTexture("res/spr/coin.png"));
+    m_Texs.push_back(LoadTexture("res/spr/next.png"));
+    m_Texs.push_back(LoadTexture("res/spr/prev.png"));
+    m_Texs.push_back(LoadTexture("res/spr/home.png"));
+    m_Texs.push_back(LoadTexture("res/spr/tile_cracked.png"));
+    m_Texs.push_back(LoadTexture("res/spr/tile_left.png"));
+    m_Texs.push_back(LoadTexture("res/spr/tile_right.png"));
+    m_Texs.push_back(LoadTexture("res/spr/shock.png"));
+    m_Texs.push_back(LoadTexture("res/spr/tile_down.png"));
+    m_Texs.push_back(LoadTexture("res/spr/tile_up.png"));
+    m_Texs.push_back(LoadTexture("res/spr/ladder.png"));
+    m_Texs.push_back(LoadTexture("res/spr/key_ladder.png"));
+    m_Texs.push_back(LoadTexture("res/spr/next_area.png"));
+    m_Texs.push_back(LoadTexture("res/spr/prev_area.png"));
+
+    for (int i = 0; i < NUM_LEVELS; ++i)
+    {
+        m_Lvls.emplace_back(std::string("res/levels/level") + ToString(i) +
+                            ".txt");
+        coins.push_back(0);
+    }
+}
+
+void Resources::OnDraw()
+{
+    std::unordered_map<char, int> tileMap = {{'#', 0},
+                                             {'c', 1},
+                                             {'@', 2},
+                                             {'p', 3},
+                                             {'h', 4},
+                                             {'!', 5},
+                                             {'<', 6},
+                                             {'>', 7},
+                                             {'x', 8},
+                                             {'v', 9},
+                                             {'^', 10},
+                                             {'l', 11},
+                                             {'L', 12},
+                                             {'$', 13},
+                                             {'%', 14}};
+    for (const auto& e : m_Lvls.at(level).GetMap())
+    {
+        for (const auto& [key, value] : tileMap)
+        {
+            if (e.type == key)
+            {
+                DrawTexture(m_Texs.at(value), e.rect.x, e.rect.y, WHITE);
+            }
+        }
+    }
+}
+
+void Resources::OnUpdate(float)
+{
+    // ctrl+r or "Select" button
+    if ((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) ||
+        GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
+    {
+        GetLevel() = Level(std::string("res/levels/level") + ToString(level) +
+                           ".txt");
+        GetCoins() = 0;
+    }
+}
+
+void Resources::OnDestroy()
+{
+    for (auto& tex : m_Texs)
+    {
+        UnloadTexture(tex);
+    }
+}
+
+Level& Resources::GetLevel()
+{
+    return m_Lvls.at(level);
+}
+
+int& Resources::CurrentLevel()
+{
+    return level;
+}
+
+int& Resources::GetCoins()
+{
+    return coins.at(level);
+}
+
+int Resources::NumLevels()
+{
+    return m_Lvls.size();
+}
+
+int Resources::NumCoins()
+{
+    return GetLevel().numCoins;
+}
