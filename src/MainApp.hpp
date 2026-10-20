@@ -28,7 +28,7 @@ private:
     Vector2                    velocity     = {0};
     bool                       onGround     = false;
     bool                       canWallJump  = true;
-    bool                       hasLadderKey = false;
+    bool                       hasLadderKey = true;
     // int                    level        = 0;
     static constexpr float SPEED        = 1000.0f;
     static constexpr float GRAVITY      = 700.0f;

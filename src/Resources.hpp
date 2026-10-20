@@ -20,7 +20,7 @@ public:
 
 private:
     static constexpr int   NUM_LEVELS = 11;
-    int                    level      = 0;
+    int                    level      = 10;
     std::vector<int>       coins;
     std::vector<Level>     m_Lvls;
     std::vector<Texture2D> m_Texs;
