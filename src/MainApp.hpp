@@ -1,10 +1,8 @@
 #pragma once
-#include <functional>
-#include <memory>
-
 #include "App.hpp"
 #include "Level.hpp"
 #include "Resources.hpp"
+#include "pch.hpp"
 
 class MainApp : public App
 {

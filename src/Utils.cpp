@@ -1,5 +1,7 @@
 #include "Utils.hpp"
 
+#include "pch.hpp"
+
 bool IsCollidingRecVec(Rectangle                x,
                        const std::vector<Tile>& rects,
                        char                     expected)

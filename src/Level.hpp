@@ -1,7 +1,5 @@
 #pragma once
-#include <raylib.h>
-#include <string>
-#include <vector>
+#include "pch.hpp"
 
 struct Tile
 {

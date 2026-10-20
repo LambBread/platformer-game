@@ -1,14 +1,7 @@
 #include "MainApp.hpp"
 
-#include <algorithm>
-#include <cmath>
-#include <iostream>
-#include <unordered_map>
-#ifndef __EMSCRIPTEN__
-#    include <filesystem>
-#endif
-
 #include "Utils.hpp"
+#include "pch.hpp"
 
 constexpr int TYPICAL_WIDTH  = 667;
 constexpr int TYPICAL_HEIGHT = 500;

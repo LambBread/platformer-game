@@ -1,8 +1,7 @@
 #include "Resources.hpp"
 
-#include <unordered_map>
-
 #include "Utils.hpp"
+#include "pch.hpp"
 
 void Resources::OnCreate()
 {

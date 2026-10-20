@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.16)
 project(GameThing VERSION 0.1.1)
 option(GAMETHING_FORMAT "Add clang-format support" ON)
 if(EMSCRIPTEN)
@@ -19,6 +19,7 @@ endif()
 file(GLOB GAME_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp")
 add_executable(GameThing "${GAME_SRCS}")
 target_link_libraries(GameThing raylib)
+target_precompile_headers(GameThing PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/pch.hpp")
 
 install(TARGETS GameThing
     RUNTIME DESTINATION bin

@@ -1,10 +1,8 @@
 #pragma once
 
-#include <raylib.h>
-#include <vector>
-
 #include "Layer.hpp"
 #include "Level.hpp"
+#include "pch.hpp"
 
 class Resources : public Layer
 {

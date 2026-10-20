@@ -1,10 +1,6 @@
 #pragma once
-#include <memory>
-#include <raylib.h>
-#include <string>
-#include <vector>
-
 #include "Layer.hpp"
+#include "pch.hpp"
 class App : public Layer
 {
 public:
@@ -12,7 +8,6 @@ public:
     void Run(int width, int height, const std::string& title);
 
 protected:
-    std::vector<std::unique_ptr<Layer>> m_Layers;
     App() = default;
 };
 #define RAYAPP_MAIN(mainapp, width, height, title)                             \
