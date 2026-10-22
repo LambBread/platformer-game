@@ -17,7 +17,7 @@
                 pkgs = import nixpkgs { inherit system; };
                 gameThing = pkgs.stdenv.mkDerivation {
                     pname = "game-thing";
-                    version = "0.1.1";
+                    version = "0.1.3";
                     src = ./.;
                     nativeBuildInputs = with pkgs; [
                         cmake
@@ -49,6 +49,7 @@
                         clang-tools
                         gdb
                         emscripten
+                        python3
                     ];
                     shellHook = ''
                         echo "Raylib development environment loaded!"

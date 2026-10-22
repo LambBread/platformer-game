@@ -2,6 +2,7 @@
 #include "App.hpp"
 #include "Level.hpp"
 #include "Resources.hpp"
+#include "Textbox.hpp"
 #include "pch.hpp"
 
 class MainApp : public App
@@ -23,6 +24,7 @@ private:
     // std::vector<Texture2D> m_Textures;
     // std::vector<int>       coins;
     std::unique_ptr<Resources> resources    = std::make_unique<Resources>();
+    std::unique_ptr<Textbox>   textbox      = std::make_unique<Textbox>();
     Rectangle                  m_Player     = {150, 250, 40, 40};
     Camera2D                   camera       = {0};
     Vector2                    velocity     = {0};

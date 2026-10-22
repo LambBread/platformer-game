@@ -43,15 +43,21 @@ void MainApp::OnUpdate(float fDeltaTime)
 {
     Movement(fDeltaTime);
 
-    // r or triangle
-    if (IsKeyDown(KEY_R) ||
-        GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_RIGHT_FACE_UP) ||
+    // r or "Start" button
+    if (IsKeyDown(KEY_R) || GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
         GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
     {
         GoHome();
     }
 
+    if (IsKeyPressed(KEY_Z) && !textbox->waitingForConfirmation)
+    {
+        textbox->stringPrinted = "I'm a banana\nI'm a banana";
+        textbox->Enable();
+    }
+
     resources->OnUpdate(fDeltaTime);
+    textbox->OnUpdate(fDeltaTime);
 
     camera.target = {m_Player.x + m_Player.width / 2.0f,
                      m_Player.y + m_Player.height / 2.0f};
@@ -64,6 +70,7 @@ void MainApp::OnDraw()
     DrawRectangleRec(m_Player, BLUE);
     resources->OnDraw();
     EndMode2D();
+    textbox->OnDraw();
     DrawFPS(0, 0);
     DrawText((ToString(resources->GetCoins()) + std::string("/") +
               ToString(resources->NumCoins()) + " coins")
@@ -91,6 +98,8 @@ void MainApp::OnDestroy()
 
 void MainApp::GoHome()
 {
+    velocity.x = 0;
+    velocity.y = 0;
     for (const auto& e : resources->GetLevel().GetMap())
     {
         if (e.type == 'h')
@@ -130,6 +139,12 @@ void MainApp::Movement(float fDeltaTime)
         hasLadderKey)
     {
         velocity.y = JUMP_SPEED;
+    }
+
+    if ((GOING_UP || GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.2)) &&
+        resources->GetLevel().Touching(m_Player, 'l') && hasLadderKey)
+    {
+        velocity.y = -JUMP_SPEED;
     }
 
     if ((IsKeyDown(KEY_SPACE) || GOING_UP ||
