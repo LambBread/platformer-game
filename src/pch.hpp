@@ -14,4 +14,5 @@
 #ifndef __EMSCRIPTEN__
 #    include <filesystem>
 #endif
+#include <lipsum.hpp>
 #include <raylib.h>

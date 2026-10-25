@@ -1,0 +1,150 @@
+#include "Player.hpp"
+
+#include "Utils.hpp"
+#include "pch.hpp"
+
+void Player::OnCreate()
+{
+    GoHome();
+}
+
+void Player::OnUpdate(float fDeltaTime)
+{
+    Entity::OnUpdate(fDeltaTime);
+    if (IsKeyDown(KEY_R) || GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
+        GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
+    {
+        GoHome();
+    }
+}
+
+void Player::OnMaxSpeed()
+{
+    GoHome();
+}
+
+void Player::SmashLogicHoriz()
+{
+    if (velocity.x >= SMASH_SPEED || velocity.x <= -SMASH_SPEED)
+    {
+        ClearTileTouching('!', [&]() { velocity.x = 0.0f; });
+    }
+    if (velocity.x >= SMASH_SPEED)
+    {
+        ClearTileTouching('>', [&]() { velocity.x = 0.0f; });
+    }
+    if (velocity.x <= -SMASH_SPEED)
+    {
+        ClearTileTouching('<', [&]() { velocity.x = 0.0f; });
+    }
+}
+
+void Player::SmashLogicVerti()
+{
+    if (velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)
+    {
+        ClearTileTouching('!', [&]() { velocity.y = 0.0f; });
+    }
+    if (velocity.y >= SMASH_SPEED)
+    {
+        ClearTileTouching('v', [&]() { velocity.y = 0.0f; });
+    }
+    if (velocity.y <= -SMASH_SPEED)
+    {
+        ClearTileTouching('^', [&]() { velocity.y = 0.0f; });
+    }
+}
+
+void Player::MovementControls(float fDeltaTime)
+{
+    if (GOING_LEFT)
+    {
+        velocity.x += -SPEED * fDeltaTime;
+    }
+    if (GOING_RIGHT)
+    {
+        velocity.x += SPEED * fDeltaTime;
+    }
+
+    if (GOING_DOWN && resources->GetLevel().Touching(hitbox, 'l') &&
+        hasLadderKey)
+    {
+        velocity.y = JUMP_SPEED;
+    }
+
+    if ((GOING_UP || GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.2)) &&
+        resources->GetLevel().Touching(hitbox, 'l') && hasLadderKey)
+    {
+        velocity.y = -JUMP_SPEED;
+    }
+
+    if ((IsKeyDown(KEY_SPACE) || GOING_UP ||
+         GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_RIGHT_FACE_DOWN)) &&
+        onGround)
+    {
+        velocity.y = -JUMP_SPEED;
+        onGround   = false;
+    }
+
+    // if colliding and there exists next level, and got enough coins or
+    // returning from backtracking
+    if (resources->GetLevel().Touching(hitbox, '@') &&
+        resources->CurrentLevel() < resources->NumLevels() - 1 &&
+        (resources->GetCoins() >= resources->NumCoins()))
+    {
+        ++(resources->CurrentLevel());
+        GoHome();
+    }
+    if (resources->GetLevel().Touching(hitbox, '$') &&
+        resources->CurrentLevel() < resources->NumLevels() - 10)
+    {
+        resources->CurrentLevel() += 10;
+        GoHome();
+    }
+    if (resources->GetLevel().Touching(hitbox, '%') &&
+        resources->CurrentLevel() >= 10 &&
+        (resources->GetCoins() >= resources->NumCoins()))
+    {
+        resources->CurrentLevel() -= 10;
+        GoHome();
+    }
+    if (resources->GetLevel().Touching(hitbox, 'p') &&
+        resources->CurrentLevel() > 0)
+    {
+        --(resources->CurrentLevel());
+        GoHome();
+    }
+    ClearTileTouching('c', [&]() { ++(resources->GetCoins()); });
+    ClearTileTouching(
+            'L',
+            [&]() { hasLadderKey = true; },
+            resources->GetCoins() >= resources->NumCoins());
+}
+
+void Player::ClearTileTouching(char                         tile,
+                               const std::function<void()>& func,
+                               bool                         condition)
+{
+    for (auto& e : resources->GetLevel().GetMap())
+    {
+        if (e.type == tile && CheckCollisionRecs(hitbox, e.rect) && condition)
+        {
+            e.type = ' ';
+            func();
+        }
+    }
+}
+
+void Player::GoHome()
+{
+    velocity.x = 0.0f;
+    velocity.y = 0.0f;
+    for (const auto& e : resources->GetLevel().GetMap())
+    {
+        if (e.type == 'h')
+        {
+            hitbox.x = e.rect.x;
+            hitbox.y = e.rect.y;
+        }
+    }
+}

@@ -14,8 +14,10 @@ public:
     std::string stringPrinted = "Hello world\nHello world\nHello world";
 
 private:
-    float                  timer = 0.0f;
-    std::string            displayed;
-    int                    idx      = -1;
-    static constexpr float INTERVAL = 0.07f;
+    std::vector<std::string> printedLines;
+    float                    timer = 0.0f;
+    std::string              displayed;
+    int                      idx      = -1;
+    int                      lineIdx  = 0;
+    static constexpr float   INTERVAL = 0.07f;
 };

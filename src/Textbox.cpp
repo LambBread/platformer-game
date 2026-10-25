@@ -13,6 +13,25 @@ void Textbox::OnEnable()
     idx                    = -1;
     displayed              = "";
     waitingForConfirmation = false;
+    printedLines.clear();
+    int         numNewlines = 0;
+    std::string line;
+
+    for (const auto& letter : stringPrinted)
+    {
+        line.push_back(letter);
+        if (letter == '\n')
+        {
+            ++numNewlines;
+        }
+        if (numNewlines >= 3)
+        {
+            printedLines.push_back(line);
+            line.clear();
+            numNewlines = 0;
+        }
+    }
+    printedLines.push_back(line);
 }
 void Textbox::OnDisable()
 {
@@ -35,7 +54,18 @@ void Textbox::OnUpdate(float fDeltaTime)
 
     if (IsKeyDown(KEY_Z) && waitingForConfirmation)
     {
-        Disable();
+        if (lineIdx + 1 < printedLines.size())
+        {
+            ++lineIdx;
+            waitingForConfirmation = false;
+            idx                    = -1;
+            displayed              = "";
+        }
+        else
+        {
+            Disable();
+            lineIdx = 0;
+        }
     }
 
     timer += fDeltaTime;
@@ -43,9 +73,9 @@ void Textbox::OnUpdate(float fDeltaTime)
     {
         timer = 0.0f;
         ++idx;
-        if (idx < stringPrinted.size())
+        if (idx < printedLines.at(lineIdx).size())
         {
-            displayed.push_back(stringPrinted.at(idx));
+            displayed.push_back(printedLines.at(lineIdx).at(idx));
         }
         else
         {
