@@ -1,5 +1,6 @@
 #include "Entity.hpp"
 
+#include "Resources.hpp"
 #include "pch.hpp"
 
 void Entity::OnCreate()

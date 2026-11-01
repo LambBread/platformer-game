@@ -25,13 +25,23 @@ void Resources::OnCreate()
     for (int i = 0; i < NUM_LEVELS; ++i)
     {
         m_Lvls.emplace_back(std::string("res/levels/level") + ToString(i) +
-                            ".txt");
+                                    ".txt",
+                            std::string("res/text/level") + ToString(i) +
+                                    ".txt");
         coins.push_back(0);
+        for (auto& npc : m_Lvls.back().npcs)
+        {
+            npc->resources = this;
+        }
     }
 }
 
 void Resources::OnDraw()
 {
+    for (auto& npc : GetLevel().npcs)
+    {
+        npc->OnDraw();
+    }
     std::unordered_map<char, int> tileMap = {{'#', 0},
                                              {'c', 1},
                                              {'@', 2},
@@ -55,12 +65,20 @@ void Resources::OnDraw()
             {
                 DrawTexture(m_Texs.at(value), e.rect.x, e.rect.y, WHITE);
             }
+            // if(e.type == 'i')
+            //{
+            //     DrawRectangleRec(e.rect, WHITE);
+            // }
         }
     }
 }
 
-void Resources::OnUpdate(float)
+void Resources::OnUpdate(float fDeltaTime)
 {
+    for (auto& npc : GetLevel().npcs)
+    {
+        npc->OnUpdate(fDeltaTime);
+    }
     // ctrl+r or "Select" button
     if ((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) ||
         GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))

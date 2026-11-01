@@ -1,5 +1,6 @@
 #pragma once
 #include "Entity.hpp"
+#include "Textbox.hpp"
 #include "pch.hpp"
 
 class Player : public Entity
@@ -7,6 +8,8 @@ class Player : public Entity
 public:
     void OnCreate() override;
     void OnUpdate(float fDeltaTime) override;
+
+    Textbox* textbox;
 
 private:
     void                   OnMaxSpeed() override;

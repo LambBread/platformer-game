@@ -37,6 +37,7 @@ void MainApp::OnCreate()
     camera.zoom     = 2.0f;
     resources->OnCreate();
     player->resources = resources.get();
+    player->textbox   = textbox.get();
     player->OnCreate();
     generator.change_setting("wordFmt", 2, 5);
     generator.change_setting("fragFmt", 1, 1);
@@ -47,12 +48,12 @@ void MainApp::OnUpdate(float fDeltaTime)
 {
     player->OnUpdate(fDeltaTime);
 
-    if (IsKeyPressed(KEY_Z) && !textbox->waitingForConfirmation)
-    {
-        textbox->stringPrinted =
-                generator.fmt_list(lpsm::ORDERED, lpsm::MARKDOWN);
-        textbox->Enable();
-    }
+    // if (IsKeyPressed(KEY_Z) && !textbox->waitingForConfirmation)
+    //{
+    //     textbox->stringPrinted =
+    //             generator.fmt_list(lpsm::ORDERED, lpsm::MARKDOWN);
+    //     textbox->Enable();
+    // }
 
     resources->OnUpdate(fDeltaTime);
     textbox->OnUpdate(fDeltaTime);

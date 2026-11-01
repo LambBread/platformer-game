@@ -1,5 +1,6 @@
 #include "Player.hpp"
 
+#include "Resources.hpp"
 #include "Utils.hpp"
 #include "pch.hpp"
 
@@ -114,6 +115,17 @@ void Player::MovementControls(float fDeltaTime)
         --(resources->CurrentLevel());
         GoHome();
     }
+    if (IsKeyPressed(KEY_Z) && !textbox->waitingForConfirmation &&
+        resources->GetLevel().Touching(hitbox, 'i'))
+    {
+        auto* ptr = resources->GetLevel().LocateTouching(hitbox, 'i');
+        if (ptr != nullptr)
+        {
+            textbox->stringPrinted =
+                    resources->GetLevel().GetDialog(ptr->status);
+            textbox->Enable();
+        }
+    }
     ClearTileTouching('c', [&]() { ++(resources->GetCoins()); });
     ClearTileTouching(
             'L',
@@ -145,6 +157,7 @@ void Player::GoHome()
         {
             hitbox.x = e.rect.x;
             hitbox.y = e.rect.y;
+            std::cout << hitbox.x << " " << hitbox.y << '\n';
         }
     }
 }

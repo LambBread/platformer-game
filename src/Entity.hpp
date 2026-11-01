@@ -1,8 +1,9 @@
 #pragma once
 #include "Layer.hpp"
-#include "Resources.hpp"
+// #include "Resources.hpp"
 #include "pch.hpp"
 
+class Resources;
 class Entity : public Layer
 {
 public:
@@ -24,7 +25,7 @@ protected:
     virtual void           MovementControls(float fDeltaTime) = 0;
     void                   Movement(float fDeltaTime);
     void                   MoveAngle(float angle, float px);
-    Rectangle              hitbox       = {150, 200, 40, 40};
+    Rectangle              hitbox       = {100, 700, 40, 40};
     Vector2                velocity     = {0};
     bool                   hasLadderKey = true;
     bool                   onGround     = false;

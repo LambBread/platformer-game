@@ -7,8 +7,11 @@
 #include <functional>
 #include <iostream>
 #include <memory>
+#include <ranges>
 #include <sstream>
 #include <string>
+#include <string_view>
+// #include <optional>
 #include <unordered_map>
 #include <vector>
 #ifndef __EMSCRIPTEN__

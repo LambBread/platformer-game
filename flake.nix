@@ -20,7 +20,7 @@
                 pkgs = import nixpkgs { inherit system; };
                 gameThing = pkgs.stdenv.mkDerivation {
                     pname = "game-thing";
-                    version = "0.1.4";
+                    version = "0.1.5";
                     src = ./.;
                     nativeBuildInputs = with pkgs; [
                         cmake
