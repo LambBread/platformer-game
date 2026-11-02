@@ -5,7 +5,7 @@
 
 void Resources::OnCreate()
 {
-
+    gen.seed(std::random_device{}());
     m_Texs.push_back(LoadTexture("res/spr/tile.png"));
     m_Texs.push_back(LoadTexture("res/spr/coin.png"));
     m_Texs.push_back(LoadTexture("res/spr/next.png"));
@@ -21,6 +21,9 @@ void Resources::OnCreate()
     m_Texs.push_back(LoadTexture("res/spr/key_ladder.png"));
     m_Texs.push_back(LoadTexture("res/spr/next_area.png"));
     m_Texs.push_back(LoadTexture("res/spr/prev_area.png"));
+    m_Texs.push_back(LoadTexture("res/spr/player.png"));
+    m_Texs.push_back(LoadTexture("res/spr/mrcube.png"));
+    m_Texs.push_back(LoadTexture("res/spr/mscube.png"));
 
     for (int i = 0; i < NUM_LEVELS; ++i)
     {
@@ -32,6 +35,7 @@ void Resources::OnCreate()
         for (auto& npc : m_Lvls.back().npcs)
         {
             npc->resources = this;
+            npc->OnCreate();
         }
     }
 }
@@ -46,7 +50,6 @@ void Resources::OnDraw()
                                              {'c', 1},
                                              {'@', 2},
                                              {'p', 3},
-                                             {'h', 4},
                                              {'!', 5},
                                              {'<', 6},
                                              {'>', 7},
@@ -63,7 +66,7 @@ void Resources::OnDraw()
         {
             if (e.type == key)
             {
-                DrawTexture(m_Texs.at(value), e.rect.x, e.rect.y, WHITE);
+                DrawTextureV(m_Texs.at(value), {e.rect.x, e.rect.y}, WHITE);
             }
             // if(e.type == 'i')
             //{
@@ -83,9 +86,19 @@ void Resources::OnUpdate(float fDeltaTime)
     if ((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) ||
         GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
     {
-        GetLevel() = Level(std::string("res/levels/level") + ToString(level) +
-                           ".txt");
+        GetLevel() =
+                Level(std::string("res/levels/level") + ToString(level) +
+                              ".txt",
+                      std::string("res/text/level") + ToString(level) + ".txt");
         GetCoins() = 0;
+        for (auto& lvl : m_Lvls)
+        {
+            for (auto& npc : lvl.npcs)
+            {
+                npc->resources = this;
+                npc->OnCreate();
+            }
+        }
     }
 }
 
@@ -120,4 +133,9 @@ int Resources::NumLevels()
 int Resources::NumCoins()
 {
     return GetLevel().numCoins;
+}
+
+Texture2D* Resources::GetTexture(int idx)
+{
+    return &(m_Texs.at(idx));
 }

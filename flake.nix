@@ -3,16 +3,15 @@
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
         flake-utils.url = "github:numtide/flake-utils";
-        lipsum-cpp.url = "github:LambBread/lipsum-cpp";
-        lipsum-cpp.inputs.nixpkgs.follows = "nixpkgs";
+        # lipsum-cpp.url = "github:LambBread/lipsum-cpp";
+        # lipsum-cpp.inputs.nixpkgs.follows = "nixpkgs";
     };
 
     outputs =
         {
             self,
             nixpkgs,
-            flake-utils,
-            lipsum-cpp
+            flake-utils
         }:
         flake-utils.lib.eachDefaultSystem (
             system:
@@ -20,7 +19,7 @@
                 pkgs = import nixpkgs { inherit system; };
                 gameThing = pkgs.stdenv.mkDerivation {
                     pname = "game-thing";
-                    version = "0.1.5";
+                    version = "0.1.6";
                     src = ./.;
                     nativeBuildInputs = with pkgs; [
                         cmake
@@ -41,7 +40,7 @@
                         libxi
                         libGL
                         raylib
-                        lipsum-cpp.packages.${system}.default
+                        #lipsum-cpp.packages.${system}.default
                     ];
                 };
             in

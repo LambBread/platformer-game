@@ -6,8 +6,11 @@ class NPC : public Entity
 {
 public:
     NPC() = default;
+    void OnCreate() override;
+    void OnDraw() override;
 
 private:
+    int         type = 17;
     inline void OnMaxSpeed() override
     {
     }

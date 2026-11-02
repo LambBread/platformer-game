@@ -6,6 +6,7 @@
 class Player : public Entity
 {
 public:
+    void OnDraw() override;
     void OnCreate() override;
     void OnUpdate(float fDeltaTime) override;
 

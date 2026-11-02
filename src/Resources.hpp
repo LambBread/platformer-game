@@ -12,11 +12,13 @@ public:
     void OnUpdate(float fDeltaTime) override;
     void OnDestroy() override;
 
-    Level& GetLevel();
-    int&   CurrentLevel();
-    int&   GetCoins();
-    int    NumLevels();
-    int    NumCoins();
+    Texture2D*   GetTexture(int idx);
+    Level&       GetLevel();
+    int&         CurrentLevel();
+    int&         GetCoins();
+    int          NumLevels();
+    int          NumCoins();
+    std::mt19937 gen;
 
 private:
     static constexpr int   NUM_LEVELS = 11;

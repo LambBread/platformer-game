@@ -39,9 +39,6 @@ void MainApp::OnCreate()
     player->resources = resources.get();
     player->textbox   = textbox.get();
     player->OnCreate();
-    generator.change_setting("wordFmt", 2, 5);
-    generator.change_setting("fragFmt", 1, 1);
-    generator.change_setting("point", 8, 12);
     SetTargetFPS(120);
 }
 void MainApp::OnUpdate(float fDeltaTime)

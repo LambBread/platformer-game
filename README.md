@@ -6,7 +6,6 @@ Controls:
 
 - `R` - go to start of level
 - `Ctrl+R` - reset level
+- `Z` - read dialogue
 - arrow keys, `WASD` - move, jump
 - space - jump
-
-TODO: get a name, add license and make public

@@ -9,6 +9,11 @@ void Player::OnCreate()
     GoHome();
 }
 
+void Player::OnDraw()
+{
+    DrawTextureV(*(resources->GetTexture(15)), {hitbox.x, hitbox.y}, WHITE);
+}
+
 void Player::OnUpdate(float fDeltaTime)
 {
     Entity::OnUpdate(fDeltaTime);
