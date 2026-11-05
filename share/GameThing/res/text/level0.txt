@@ -1,4 +1,15 @@
-This is a test. Test
-FooBar
+I seem to have lost my key...
+It must be somewhere in LEVEL 10.
+Now I can't go back to my house!
+I don't know how to climb ladders...
 
-Hello this is a test
+Press Z or Circle to interact with
+people!
+Wait, you already know that.
+
+If you get stuck, press R or Start!
+If you want to completely retry,
+press Ctrl+R or Select.
+
+To reach the next level, you must have
+all the coins in the level.

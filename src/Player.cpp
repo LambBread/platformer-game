@@ -115,12 +115,12 @@ void Player::MovementControls(float fDeltaTime)
         GoHome();
     }
     if (resources->GetLevel().Touching(hitbox, 'p') &&
-        resources->CurrentLevel() > 0)
+        resources->CurrentLevel() > 0 && GAME_PRESSING_Z)
     {
         --(resources->CurrentLevel());
         GoHome();
     }
-    if (IsKeyPressed(KEY_Z) && !textbox->waitingForConfirmation &&
+    if (GAME_PRESSING_Z && !textbox->waitingForConfirmation &&
         resources->GetLevel().Touching(hitbox, 'i'))
     {
         auto* ptr = resources->GetLevel().LocateTouching(hitbox, 'i');
@@ -162,7 +162,7 @@ void Player::GoHome()
         {
             hitbox.x = e.rect.x;
             hitbox.y = e.rect.y;
-            std::cout << hitbox.x << " " << hitbox.y << '\n';
+            // std::cout << hitbox.x << " " << hitbox.y << '\n';
         }
     }
 }

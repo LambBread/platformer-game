@@ -27,7 +27,7 @@ protected:
     void                   MoveAngle(float angle, float px);
     Rectangle              hitbox       = {100, 700, 40, 40};
     Vector2                velocity     = {0};
-    bool                   hasLadderKey = true;
+    bool                   hasLadderKey = false;
     bool                   onGround     = false;
     bool                   canWallJump  = true;
     static constexpr float GRAVITY      = 700.0f;

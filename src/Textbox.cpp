@@ -1,5 +1,6 @@
 #include "Textbox.hpp"
 
+#include "Utils.hpp"
 #include "pch.hpp"
 
 Textbox::Textbox()
@@ -52,7 +53,7 @@ void Textbox::OnUpdate(float fDeltaTime)
         return;
     }
 
-    if (IsKeyDown(KEY_Z) && waitingForConfirmation)
+    if (GAME_PRESSING_Z && waitingForConfirmation)
     {
         if (lineIdx + 1 < printedLines.size())
         {
