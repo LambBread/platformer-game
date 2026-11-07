@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
-project(GameThing VERSION 0.1.7)
-option(GAMETHING_FORMAT "Add clang-format support" ON)
+project(CubeDungeon VERSION 0.1.8)
+option(CD_FORMAT "Add clang-format support" ON)
 if(EMSCRIPTEN)
 	set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s USE_GLFW=3 -s ASSERTIONS=1 -s WASM=1 -s ASYNCIFY -s GL_ENABLE_GET_PROC_ADDRESS=1 --preload-file ${CMAKE_SOURCE_DIR}/share/GameThing/res@/res -sNO_DISABLE_EXCEPTION_CATCHING")
         set(CMAKE_EXECUTABLE_SUFFIX ".html")
@@ -23,13 +23,13 @@ else()
 endif()
 
 
-file(GLOB GAME_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp")
+file(GLOB CD_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp")
 set(CMAKE_CXX_STANDARD 20)
-add_executable(GameThing "${GAME_SRCS}")
-target_link_libraries(GameThing raylib)
-target_precompile_headers(GameThing PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/pch.hpp")
+add_executable(CubeDungeon "${CD_SRCS}")
+target_link_libraries(CubeDungeon raylib)
+target_precompile_headers(CubeDungeon PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/pch.hpp")
 
-install(TARGETS GameThing
+install(TARGETS CubeDungeon
     RUNTIME DESTINATION bin
     LIBRARY DESTINATION lib
     ARCHIVE DESTINATION lib
@@ -38,15 +38,15 @@ install(DIRECTORY "${CMAKE_SOURCE_DIR}/share/"
     DESTINATION share
 )
 
-if(GAMETHING_FORMAT)
+if(CD_FORMAT)
     # if formatting and clang format found
     find_program(CLANG_FORMAT_EXE NAMES clang-format)
     if(CLANG_FORMAT_EXE)
         # custom target running on sources
-        add_custom_target(format COMMAND ${CLANG_FORMAT_EXE} -i ${GAME_SRCS}
+        add_custom_target(cd-format COMMAND ${CLANG_FORMAT_EXE} -i ${CD_SRCS}
             COMMENT "Running clang-format on source files..."
             VERBATIM)
     else()
-        message(WARNING "GameThing ---- cannot find clang-format. Target 'format' will not be available.")
+        message(WARNING "CubeDungeon ---- cannot find clang-format. Target 'cd-format' will not be available.")
     endif()
 endif()

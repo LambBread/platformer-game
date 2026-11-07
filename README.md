@@ -1,6 +1,6 @@
-# Game
+# Cube Dungeon
 
-A WIP platformer game written in C++ using [raylib](https://github.com/raysan5/raylib).
+A platformer game written in C++ using [raylib](https://github.com/raysan5/raylib).
 
 Controls:
 

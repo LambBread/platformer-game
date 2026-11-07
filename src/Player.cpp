@@ -1,3 +1,19 @@
+/*
+    Copyright (c) 2026 LambBread
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
 #include "Player.hpp"
 
 #include "Resources.hpp"
@@ -17,8 +33,8 @@ void Player::OnDraw()
 void Player::OnUpdate(float fDeltaTime)
 {
     Entity::OnUpdate(fDeltaTime);
-    if (IsKeyDown(KEY_R) || GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
-        GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
+    if (IsKeyDown(KEY_R) || CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
+        CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
     {
         GoHome();
     }
@@ -78,14 +94,14 @@ void Player::MovementControls(float fDeltaTime)
         velocity.y = JUMP_SPEED;
     }
 
-    if ((GOING_UP || GAME_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.2)) &&
+    if ((GOING_UP || CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.2)) &&
         resources->GetLevel().Touching(hitbox, 'l') && hasLadderKey)
     {
         velocity.y = -JUMP_SPEED;
     }
 
     if ((IsKeyDown(KEY_SPACE) || GOING_UP ||
-         GAME_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_RIGHT_FACE_DOWN)) &&
+         CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_RIGHT_FACE_DOWN)) &&
         onGround)
     {
         velocity.y = -JUMP_SPEED;
@@ -115,12 +131,12 @@ void Player::MovementControls(float fDeltaTime)
         GoHome();
     }
     if (resources->GetLevel().Touching(hitbox, 'p') &&
-        resources->CurrentLevel() > 0 && GAME_PRESSING_Z)
+        resources->CurrentLevel() > 0 && CD_PRESSING_Z)
     {
         --(resources->CurrentLevel());
         GoHome();
     }
-    if (GAME_PRESSING_Z && !textbox->waitingForConfirmation &&
+    if (CD_PRESSING_Z && !textbox->waitingForConfirmation &&
         resources->GetLevel().Touching(hitbox, 'i'))
     {
         auto* ptr = resources->GetLevel().LocateTouching(hitbox, 'i');

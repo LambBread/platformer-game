@@ -1,5 +1,5 @@
 {
-    description = "A work in progress platformer game.";
+    description = "A platformer game written in raylib.";
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
         flake-utils.url = "github:numtide/flake-utils";
@@ -17,9 +17,9 @@
             system:
             let
                 pkgs = import nixpkgs { inherit system; };
-                gameThing = pkgs.stdenv.mkDerivation {
-                    pname = "game-thing";
-                    version = "0.1.7";
+                cubeDungeon = pkgs.stdenv.mkDerivation {
+                    pname = "cube-dungeon-platformer";
+                    version = "0.1.8";
                     src = ./.;
                     nativeBuildInputs = with pkgs; [
                         cmake
@@ -30,7 +30,7 @@
                     cmakeFlags = [
                         "-GNinja"
                         "-DCMAKE_BUILD_TYPE=Release"
-                        "-DGAMETHING_FORMAT=OFF"
+                        "-DCD_FORMAT=OFF"
                     ];
 
                     buildInputs = with pkgs; [
@@ -42,12 +42,24 @@
                         raylib
                         #lipsum-cpp.packages.${system}.default
                     ];
+
+                    meta = {
+                        description = "A platformer game written in raylib.";
+                        homepage = "https://github.com/LambBread/platformer-game";
+                        license = pkgs.lib.licenses.gpl3Plus;
+                        mainProgram = "CubeDungeon";
+                    };
                 };
             in
             {
-                packages.default = gameThing;
+                packages.default = cubeDungeon;
+                apps.default = flake-utils.lib.mkApp {
+                    drv = cubeDungeon;
+                    exePath = "/bin/CubeDungeon";
+                };
+
                 devShells.default = pkgs.mkShell {
-                    inputsFrom = [ gameThing ];
+                    inputsFrom = [ cubeDungeon ];
                     packages = with pkgs; [
                         clang-tools
                         gdb

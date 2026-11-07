@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Cube Dungeon
+Comment=A platformer game written in raylib.
+Exec=CubeDungeon
+Icon=CubeDungeon
+Terminal=false
+Categories=Game;
+StartupNotify=true

@@ -1,3 +1,19 @@
+/*
+    Copyright (c) 2026 LambBread
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
 #include "MainApp.hpp"
 
 #include "Utils.hpp"
@@ -96,13 +112,13 @@ int main(int argc, char** argv)
     {
         fs::path exePath = fs::absolute(argv[0]);
         fs::path exeDir  = exePath.parent_path();
-        exeDir /= "../share/GameThing";
+        exeDir /= "../share/CubeDungeon";
         fs::current_path(exeDir);
         // std::cout << "Executable Directory: " << exeDir << '\n';
     }
 #endif
     MainApp app;
-    app.Run(TYPICAL_WIDTH, TYPICAL_HEIGHT, "Game");
+    app.Run(TYPICAL_WIDTH, TYPICAL_HEIGHT, "Cube Dungeon");
     return 0;
 }
 // RAYAPP_MAIN(MainApp, TYPICAL_WIDTH, TYPICAL_HEIGHT, "Game")
