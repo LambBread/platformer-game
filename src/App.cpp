@@ -14,10 +14,6 @@
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-#include "App.hpp"
-
-#include <raylib.h>
-
 #include "pch.hpp"
 void App::Run(int width, int height, const std::string& title)
 {

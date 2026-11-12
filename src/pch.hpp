@@ -33,6 +33,13 @@
 #include <vector>
 #ifndef __EMSCRIPTEN__
 #    include <filesystem>
+#    ifndef __linux__
+#        error Cube Dungeon currently only supports Linux and Emscripten.
+#    endif
 #endif
 // #include <lipsum.hpp>
 #include <raylib.h>
+// clang-format off
+#include "Layer.hpp"
+#include "App.hpp"
+// clang-format on

@@ -55,48 +55,58 @@ void MainApp::OnCreate()
     player->resources = resources.get();
     player->textbox   = textbox.get();
     player->OnCreate();
+    mainMenu->OnCreate();
     SetTargetFPS(120);
 }
 void MainApp::OnUpdate(float fDeltaTime)
 {
-    player->OnUpdate(fDeltaTime);
+    if (!mainMenu->inMainMenu)
+    {
+        player->OnUpdate(fDeltaTime);
+        resources->OnUpdate(fDeltaTime);
+        textbox->OnUpdate(fDeltaTime);
 
-    // if (IsKeyPressed(KEY_Z) && !textbox->waitingForConfirmation)
-    //{
-    //     textbox->stringPrinted =
-    //             generator.fmt_list(lpsm::ORDERED, lpsm::MARKDOWN);
-    //     textbox->Enable();
-    // }
-
-    resources->OnUpdate(fDeltaTime);
-    textbox->OnUpdate(fDeltaTime);
-
-    camera.target = {player->GetHitbox().x + player->GetHitbox().width / 2.0f,
-                     player->GetHitbox().y + player->GetHitbox().height / 2.0f};
+        camera.target = {player->GetHitbox().x +
+                                 player->GetHitbox().width / 2.0f,
+                         player->GetHitbox().y +
+                                 player->GetHitbox().height / 2.0f};
+    }
+    else
+    {
+        mainMenu->OnUpdate(fDeltaTime);
+    }
 }
 void MainApp::OnDraw()
 {
     ClearBackground(DARKGRAY);
-    camera.zoom = 2.0f * ZoomFactor();
-    BeginMode2D(camera);
-    player->OnDraw();
-    resources->OnDraw();
-    EndMode2D();
-    textbox->OnDraw();
+    if (!mainMenu->inMainMenu)
+    {
+        camera.zoom = 2.0f * ZoomFactor();
+        BeginMode2D(camera);
+        player->OnDraw();
+        resources->OnDraw();
+        EndMode2D();
+        textbox->OnDraw();
+        DrawText((ToString(resources->GetCoins()) + std::string("/") +
+                  ToString(resources->NumCoins()) + " coins")
+                         .c_str(),
+                 0,
+                 40,
+                 30,
+                 BLACK);
+        DrawText((std::string("Level ") +
+                  ToString(resources->CurrentLevel() + 1))
+                         .c_str(),
+                 0,
+                 70,
+                 30,
+                 BLACK);
+    }
+    else
+    {
+        mainMenu->OnDraw();
+    }
     DrawFPS(0, 0);
-    DrawText((ToString(resources->GetCoins()) + std::string("/") +
-              ToString(resources->NumCoins()) + " coins")
-                     .c_str(),
-             0,
-             40,
-             30,
-             BLACK);
-    DrawText((std::string("Level ") + ToString(resources->CurrentLevel() + 1))
-                     .c_str(),
-             0,
-             70,
-             30,
-             BLACK);
 }
 void MainApp::OnDestroy()
 {
@@ -107,10 +117,11 @@ namespace fs = std::filesystem;
 
 int main(int argc, char** argv)
 {
+// TODO: Windows, macOS, BSD support
 #ifndef __EMSCRIPTEN__
     if (argc > 0)
     {
-        fs::path exePath = fs::absolute(argv[0]);
+        fs::path exePath = fs::canonical("/proc/self/exe");
         fs::path exeDir  = exePath.parent_path();
         exeDir /= "../share/CubeDungeon";
         fs::current_path(exeDir);

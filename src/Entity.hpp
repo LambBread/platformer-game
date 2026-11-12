@@ -15,7 +15,6 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #pragma once
-#include "Layer.hpp"
 // #include "Resources.hpp"
 #include "pch.hpp"
 
@@ -43,7 +42,7 @@ protected:
     void                   MoveAngle(float angle, float px);
     Rectangle              hitbox       = {100, 700, 40, 40};
     Vector2                velocity     = {0};
-    bool                   hasLadderKey = false;
+    bool                   hasLadderKey = true;
     bool                   onGround     = false;
     bool                   canWallJump  = true;
     static constexpr float GRAVITY      = 700.0f;

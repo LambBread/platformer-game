@@ -15,7 +15,6 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #pragma once
-#include "Layer.hpp"
 #include "pch.hpp"
 class App : public Layer
 {

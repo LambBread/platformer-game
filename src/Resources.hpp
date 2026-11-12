@@ -16,7 +16,6 @@
  */
 #pragma once
 
-#include "Layer.hpp"
 #include "Level.hpp"
 #include "pch.hpp"
 
@@ -37,8 +36,8 @@ public:
     std::mt19937 gen;
 
 private:
-    static constexpr int   NUM_LEVELS = 11;
-    int                    level      = 0;
+    static constexpr int   NUM_LEVELS = 12;
+    int                    level      = 11;
     std::vector<int>       coins;
     std::vector<Level>     m_Lvls;
     std::vector<Texture2D> m_Texs;

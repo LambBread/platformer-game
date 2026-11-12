@@ -15,8 +15,8 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #pragma once
-#include "App.hpp"
 #include "Level.hpp"
+#include "MainMenu.hpp"
 #include "Player.hpp"
 #include "Resources.hpp"
 #include "Textbox.hpp"
@@ -31,6 +31,7 @@ public:
     void OnDestroy() override;
 
 private:
+    std::unique_ptr<MainMenu>  mainMenu  = std::make_unique<MainMenu>();
     std::unique_ptr<Resources> resources = std::make_unique<Resources>();
     std::unique_ptr<Textbox>   textbox   = std::make_unique<Textbox>();
     std::unique_ptr<Player>    player    = std::make_unique<Player>();
