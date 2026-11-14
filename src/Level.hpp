@@ -16,13 +16,14 @@
  */
 #pragma once
 #include "NPC.hpp"
-#include "pch.hpp"
+#include "core/pch.hpp"
 
 struct Tile
 {
     char      type;
     Rectangle rect;
     int       status = -1;
+    float     timer  = 0.0f;
 };
 
 class Level

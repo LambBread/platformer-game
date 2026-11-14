@@ -17,7 +17,7 @@
 #include "NPC.hpp"
 
 #include "Resources.hpp"
-#include "pch.hpp"
+#include "core/pch.hpp"
 
 void NPC::OnCreate()
 {

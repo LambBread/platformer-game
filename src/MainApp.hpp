@@ -20,7 +20,7 @@
 #include "Player.hpp"
 #include "Resources.hpp"
 #include "Textbox.hpp"
-#include "pch.hpp"
+#include "core/pch.hpp"
 
 class MainApp : public App
 {

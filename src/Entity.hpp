@@ -16,7 +16,7 @@
  */
 #pragma once
 // #include "Resources.hpp"
-#include "pch.hpp"
+#include "core/pch.hpp"
 
 class Resources;
 class Entity : public Layer
@@ -45,7 +45,13 @@ protected:
     bool                   hasLadderKey = true;
     bool                   onGround     = false;
     bool                   canWallJump  = true;
+    bool                   isBlinking   = false;
     static constexpr float GRAVITY      = 700.0f;
     static constexpr float FRICTION     = 6.0f;
     static constexpr float VELOCITY_MAX = 2000.0f;
+
+private:
+    static constexpr float BLINK_WAIT = 5.0f;
+    static constexpr float BLINK_TIME = 0.08f;
+    float                  blinkTimer = 0.0f;
 };

@@ -16,7 +16,7 @@
  */
 #pragma once
 #include "Entity.hpp"
-#include "pch.hpp"
+#include "core/pch.hpp"
 
 class NPC : public Entity
 {

@@ -1,7 +1,23 @@
+/*
+    Copyright (c) 2026 LambBread
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
 #include "MainMenu.hpp"
 
-#include "Utils.hpp"
-#include "pch.hpp"
+#include "core/Utils.hpp"
+#include "core/pch.hpp"
 
 void MainMenu::OnCreate()
 {
@@ -32,21 +48,25 @@ void MainMenu::OnUpdate(float fDeltaTime)
 {
     constexpr float TIMER_INTERVAL = 0.25f;
     timer += fDeltaTime;
-    if (CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.95) &&
-        timer >= TIMER_INTERVAL)
+    if ((CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.95) &&
+         timer >= TIMER_INTERVAL) ||
+        IsKeyPressed(KEY_DOWN))
     {
-        timer = 0.0f;
+        timer      = 0.0f;
+        usingMouse = false;
         ++currentButtonHovered;
         if (currentButtonHovered >= 4)
         {
             currentButtonHovered = 1;
         }
     }
-    if (CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.95) &&
-        timer >= TIMER_INTERVAL)
+    if ((CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.95) &&
+         timer >= TIMER_INTERVAL) ||
+        IsKeyPressed(KEY_UP))
     {
         timer = 0.0f;
         --currentButtonHovered;
+        usingMouse = false;
         if (currentButtonHovered <= 0)
         {
             currentButtonHovered = 3;
@@ -58,6 +78,7 @@ void MainMenu::OnUpdate(float fDeltaTime)
         if (CheckCollisionPointRec(GetMousePosition(), playButton))
         {
             currentButtonHovered = 1;
+            usingMouse           = true;
         }
         if ((currentButtonHovered == 1 && CD_PRESSING_Z) ||
             (CheckCollisionPointRec(GetMousePosition(), playButton) &&
@@ -69,6 +90,7 @@ void MainMenu::OnUpdate(float fDeltaTime)
         if (CheckCollisionPointRec(GetMousePosition(), creditButton))
         {
             currentButtonHovered = 3;
+            usingMouse           = true;
         }
         if ((currentButtonHovered == 3 && CD_PRESSING_Z) ||
             (CheckCollisionPointRec(GetMousePosition(), creditButton) &&
@@ -81,6 +103,7 @@ void MainMenu::OnUpdate(float fDeltaTime)
         if (CheckCollisionPointRec(GetMousePosition(), controlsButton))
         {
             currentButtonHovered = 2;
+            usingMouse           = true;
         }
         if ((currentButtonHovered == 2 && CD_PRESSING_Z) ||
             (CheckCollisionPointRec(GetMousePosition(), controlsButton) &&
@@ -88,6 +111,14 @@ void MainMenu::OnUpdate(float fDeltaTime)
         {
             state  = 2;
             inMenu = true;
+        }
+
+        if (!CheckCollisionPointRec(GetMousePosition(), playButton) &&
+            !CheckCollisionPointRec(GetMousePosition(), creditButton) &&
+            !CheckCollisionPointRec(GetMousePosition(), controlsButton) &&
+            usingMouse)
+        {
+            currentButtonHovered = 0;
         }
     }
     else
@@ -202,6 +233,11 @@ with this program.  If not, see
         DrawText("Left-click/Z/Circle - Click", 20, 330, 30, BLACK);
         DrawText("Scroll wheel/Left joystick - Scroll", 20, 360, 30, BLACK);
         DrawText("Z/Circle - Close", 20, 390, 30, BLACK);
+        DrawText("Mouse/Left joystick/Arrow keys\n - Select button",
+                 20,
+                 420,
+                 30,
+                 BLACK);
         EndMode2D();
     }
 }

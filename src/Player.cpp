@@ -17,8 +17,8 @@
 #include "Player.hpp"
 
 #include "Resources.hpp"
-#include "Utils.hpp"
-#include "pch.hpp"
+#include "core/Utils.hpp"
+#include "core/pch.hpp"
 
 void Player::OnCreate()
 {
@@ -27,12 +27,33 @@ void Player::OnCreate()
 
 void Player::OnDraw()
 {
-    DrawTextureV(*(resources->GetTexture(15)), {hitbox.x, hitbox.y}, WHITE);
+    if (!isBlinking)
+    {
+        DrawTextureV(*(resources->GetTexture(15)), {hitbox.x, hitbox.y}, WHITE);
+    }
+    else
+    {
+        DrawTextureV(*(resources->GetTexture(18)), {hitbox.x, hitbox.y}, WHITE);
+    }
 }
 
 void Player::OnUpdate(float fDeltaTime)
 {
+    constexpr float SEMILADDER_TIME = 5.0f;
     Entity::OnUpdate(fDeltaTime);
+    for (auto& e : resources->GetLevel().GetMap())
+    {
+        if (e.type == 'K')
+        {
+            if (e.timer >= SEMILADDER_TIME)
+            {
+                e.timer = 0.0f;
+                e.type  = 'l';
+                continue;
+            }
+            e.timer += fDeltaTime;
+        }
+    }
     if (IsKeyDown(KEY_R) || CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
         CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
     {
@@ -49,15 +70,22 @@ void Player::SmashLogicHoriz()
 {
     if (velocity.x >= SMASH_SPEED || velocity.x <= -SMASH_SPEED)
     {
-        ClearTileTouching('!', [&]() { velocity.x = 0.0f; });
+        ClearTileTouching('!', [&](Tile&) { velocity.x = 0.0f; });
+        ClearTileTouching('k',
+                          [&](Tile& tile)
+                          {
+                              velocity.x = 0.0f;
+                              tile.timer = 0.0f;
+                              tile.type  = 'K';
+                          });
     }
     if (velocity.x >= SMASH_SPEED)
     {
-        ClearTileTouching('>', [&]() { velocity.x = 0.0f; });
+        ClearTileTouching('>', [&](Tile&) { velocity.x = 0.0f; });
     }
     if (velocity.x <= -SMASH_SPEED)
     {
-        ClearTileTouching('<', [&]() { velocity.x = 0.0f; });
+        ClearTileTouching('<', [&](Tile&) { velocity.x = 0.0f; });
     }
 }
 
@@ -65,15 +93,22 @@ void Player::SmashLogicVerti()
 {
     if (velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)
     {
-        ClearTileTouching('!', [&]() { velocity.y = 0.0f; });
+        ClearTileTouching('!', [&](Tile&) { velocity.y = 0.0f; });
+        ClearTileTouching('k',
+                          [&](Tile& tile)
+                          {
+                              velocity.y = 0.0f;
+                              tile.timer = 0.0f;
+                              tile.type  = 'K';
+                          });
     }
     if (velocity.y >= SMASH_SPEED)
     {
-        ClearTileTouching('v', [&]() { velocity.y = 0.0f; });
+        ClearTileTouching('v', [&](Tile&) { velocity.y = 0.0f; });
     }
     if (velocity.y <= -SMASH_SPEED)
     {
-        ClearTileTouching('^', [&]() { velocity.y = 0.0f; });
+        ClearTileTouching('^', [&](Tile&) { velocity.y = 0.0f; });
     }
 }
 
@@ -147,23 +182,23 @@ void Player::MovementControls(float fDeltaTime)
             textbox->Enable();
         }
     }
-    ClearTileTouching('c', [&]() { ++(resources->GetCoins()); });
+    ClearTileTouching('c', [&](Tile&) { ++(resources->GetCoins()); });
     ClearTileTouching(
             'L',
-            [&]() { hasLadderKey = true; },
+            [&](Tile&) { hasLadderKey = true; },
             resources->GetCoins() >= resources->NumCoins());
 }
 
-void Player::ClearTileTouching(char                         tile,
-                               const std::function<void()>& func,
-                               bool                         condition)
+void Player::ClearTileTouching(char                              tile,
+                               const std::function<void(Tile&)>& func,
+                               bool                              condition)
 {
     for (auto& e : resources->GetLevel().GetMap())
     {
         if (e.type == tile && CheckCollisionRecs(hitbox, e.rect) && condition)
         {
             e.type = ' ';
-            func();
+            func(e);
         }
     }
 }

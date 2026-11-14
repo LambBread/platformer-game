@@ -16,7 +16,7 @@
  */
 #include "Level.hpp"
 
-#include "pch.hpp"
+#include "core/pch.hpp"
 
 Level::Level(const std::string& path, const std::string& dialogPath)
 {
@@ -92,7 +92,7 @@ bool Level::TouchingSolid(const Rectangle& rect)
     {
         if (CheckCollisionRecs(rect, e.rect) &&
             (e.type == '#' || e.type == '!' || e.type == '<' || e.type == '>' ||
-             e.type == '^' || e.type == 'v'))
+             e.type == '^' || e.type == 'v' || e.type == 'k'))
         {
             return true;
         }

@@ -17,7 +17,7 @@
 #include "Entity.hpp"
 
 #include "Resources.hpp"
-#include "pch.hpp"
+#include "core/pch.hpp"
 
 void Entity::OnCreate()
 {
@@ -26,6 +26,17 @@ void Entity::OnCreate()
 void Entity::OnUpdate(float fDeltaTime)
 {
     Movement(fDeltaTime);
+    blinkTimer += fDeltaTime;
+    if (blinkTimer >= BLINK_WAIT && !isBlinking)
+    {
+        isBlinking = true;
+        blinkTimer = 0.0f;
+    }
+    if (blinkTimer >= BLINK_TIME && isBlinking)
+    {
+        isBlinking = false;
+        blinkTimer = 0.0f;
+    }
 }
 
 void Entity::OnDraw()

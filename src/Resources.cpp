@@ -16,8 +16,8 @@
  */
 #include "Resources.hpp"
 
-#include "Utils.hpp"
-#include "pch.hpp"
+#include "core/Utils.hpp"
+#include "core/pch.hpp"
 
 void Resources::OnCreate()
 {
@@ -40,6 +40,7 @@ void Resources::OnCreate()
     m_Texs.push_back(LoadTexture("res/spr/player.png"));
     m_Texs.push_back(LoadTexture("res/spr/mrcube.png"));
     m_Texs.push_back(LoadTexture("res/spr/mscube.png"));
+    m_Texs.push_back(LoadTexture("res/spr/playerblink.png"));
 
     for (int i = 0; i < NUM_LEVELS; ++i)
     {
@@ -75,7 +76,8 @@ void Resources::OnDraw()
                                              {'l', 11},
                                              {'L', 12},
                                              {'$', 13},
-                                             {'%', 14}};
+                                             {'%', 14},
+                                             {'k', 5}};
     for (const auto& e : m_Lvls.at(level).GetMap())
     {
         for (const auto& [key, value] : tileMap)

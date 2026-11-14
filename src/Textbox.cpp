@@ -16,8 +16,8 @@
  */
 #include "Textbox.hpp"
 
-#include "Utils.hpp"
-#include "pch.hpp"
+#include "core/Utils.hpp"
+#include "core/pch.hpp"
 
 Textbox::Textbox()
 {

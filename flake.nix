@@ -19,7 +19,7 @@
                 pkgs = import nixpkgs { inherit system; };
                 cubeDungeon = pkgs.stdenv.mkDerivation {
                     pname = "cube-dungeon-platformer";
-                    version = "0.1.9";
+                    version = "0.1.10";
                     src = ./.;
                     nativeBuildInputs = with pkgs; [
                         cmake
