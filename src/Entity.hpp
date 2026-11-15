@@ -40,6 +40,9 @@ protected:
     virtual void           MovementControls(float fDeltaTime) = 0;
     void                   Movement(float fDeltaTime);
     void                   MoveAngle(float angle, float px);
+    bool                   NearWall();
+    bool                   NearLedge();
+    bool                   AboveFloor();
     Rectangle              hitbox       = {100, 700, 40, 40};
     Vector2                velocity     = {0};
     bool                   hasLadderKey = true;
@@ -51,7 +54,8 @@ protected:
     static constexpr float VELOCITY_MAX = 2000.0f;
 
 private:
-    static constexpr float BLINK_WAIT = 5.0f;
-    static constexpr float BLINK_TIME = 0.08f;
-    float                  blinkTimer = 0.0f;
+    static constexpr float DISTANCE_CHECK = 5.0f;
+    static constexpr float BLINK_WAIT     = 5.0f;
+    static constexpr float BLINK_TIME     = 0.08f;
+    float                  blinkTimer     = 0.0f;
 };

@@ -16,7 +16,6 @@
  */
 #include "Resources.hpp"
 
-#include "core/Utils.hpp"
 #include "core/pch.hpp"
 
 void Resources::OnCreate()
@@ -49,6 +48,13 @@ void Resources::OnCreate()
                             std::string("res/text/level") + ToString(i) +
                                     ".txt");
         coins.push_back(0);
+        for (auto& enemy : m_Lvls.back().enemies)
+        {
+            enemy->resources = this;
+            enemy->player    = player;
+            enemy->OnCreate();
+            enemy->RandomPosition(&m_Lvls.back());
+        }
         for (auto& npc : m_Lvls.back().npcs)
         {
             npc->resources = this;
@@ -62,6 +68,13 @@ void Resources::OnDraw()
     for (auto& npc : GetLevel().npcs)
     {
         npc->OnDraw();
+    }
+    for (auto& enemy : GetLevel().enemies)
+    {
+        if (enemy->IsEnabled())
+        {
+            enemy->OnDraw();
+        }
     }
     std::unordered_map<char, int> tileMap = {{'#', 0},
                                              {'c', 1},
@@ -100,22 +113,33 @@ void Resources::OnUpdate(float fDeltaTime)
     {
         npc->OnUpdate(fDeltaTime);
     }
+    for (auto& enemy : GetLevel().enemies)
+    {
+        if (enemy->IsEnabled())
+        {
+            enemy->OnUpdate(fDeltaTime);
+        }
+    }
     // ctrl+r or "Select" button
     if ((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) ||
-        CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
+        CD_GAMEPAD_IS_PRESSED(GAMEPAD_BUTTON_MIDDLE_LEFT))
     {
         GetLevel() =
                 Level(std::string("res/levels/level") + ToString(level) +
                               ".txt",
                       std::string("res/text/level") + ToString(level) + ".txt");
         GetCoins() = 0;
-        for (auto& lvl : m_Lvls)
+        for (auto& npc : GetLevel().npcs)
         {
-            for (auto& npc : lvl.npcs)
-            {
-                npc->resources = this;
-                npc->OnCreate();
-            }
+            npc->resources = this;
+            npc->OnCreate();
+        }
+        for (auto& enemy : GetLevel().enemies)
+        {
+            enemy->player    = player;
+            enemy->resources = this;
+            enemy->OnCreate();
+            enemy->RandomPosition(&GetLevel());
         }
     }
 }

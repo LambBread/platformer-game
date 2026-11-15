@@ -17,7 +17,6 @@
 #include "Player.hpp"
 
 #include "Resources.hpp"
-#include "core/Utils.hpp"
 #include "core/pch.hpp"
 
 void Player::OnCreate()
@@ -41,6 +40,7 @@ void Player::OnUpdate(float fDeltaTime)
 {
     constexpr float SEMILADDER_TIME = 5.0f;
     Entity::OnUpdate(fDeltaTime);
+    // std::cout << NearLedge() << " " << NearWall() << "\n";
     for (auto& e : resources->GetLevel().GetMap())
     {
         if (e.type == 'K')

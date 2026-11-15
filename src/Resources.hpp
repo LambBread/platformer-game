@@ -33,11 +33,12 @@ public:
     int&         GetCoins();
     int          NumLevels();
     int          NumCoins();
+    Player*      player;
     std::mt19937 gen;
 
 private:
     static constexpr int   NUM_LEVELS = 14;
-    int                    level      = 13;
+    int                    level      = 0;
     std::vector<int>       coins;
     std::vector<Level>     m_Lvls;
     std::vector<Texture2D> m_Texs;

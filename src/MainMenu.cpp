@@ -16,7 +16,6 @@
  */
 #include "MainMenu.hpp"
 
-#include "core/Utils.hpp"
 #include "core/pch.hpp"
 
 void MainMenu::OnCreate()
@@ -159,6 +158,8 @@ void MainMenu::OnDraw()
 {
     constexpr int fontSize = 40;
     std::string   creator  = "By LambBread";
+    std::string   cdName   = "Cube Dungeon ";
+    cdName += CD_VERSION;
 #ifdef CD_CREATOR_REAL_NAME
     creator += " (";
     creator += CD_CREATOR_REAL_NAME;
@@ -183,7 +184,7 @@ void MainMenu::OnDraw()
     else if (state == 1)
     {
         BeginMode2D(camera);
-        DrawText("Cube Dungeon", 20, 30, 30, BLACK);
+        DrawText(cdName.c_str(), 20, 30, 30, BLACK);
         DrawText(creator.c_str(), 20, 90, 30, BLACK);
         DrawText("Uses raylib by raysan5,\nunder zlib license.",
                  20,

@@ -15,6 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #pragma once
+#include "Enemy.hpp"
 #include "NPC.hpp"
 #include "core/pch.hpp"
 
@@ -36,7 +37,12 @@ public:
     bool               Touching(const Rectangle& rect, char type);
     Tile*              LocateTouching(const Rectangle& rect, char type);
     int                numCoins = 0;
-    std::vector<std::unique_ptr<NPC>> npcs;
+    std::vector<std::unique_ptr<NPC>>   npcs;
+    std::vector<std::unique_ptr<Enemy>> enemies;
+    float                               minX = 9999.0f; // big number
+    float                               maxX = 0.0f;
+    float                               minY = 9999.0f;
+    float                               maxY = 0.0f;
 
 private:
     std::vector<std::string> dialog;

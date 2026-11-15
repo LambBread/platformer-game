@@ -15,9 +15,9 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #pragma once
-#include "../Level.hpp"
-#include "pch.hpp"
-
+#ifndef CD_VERSION
+#    define CD_VERSION "unknown"
+#endif
 #define CD_GAMEPAD_IS_DOWN(x)                                                  \
     (IsGamepadAvailable(0) ? IsGamepadButtonDown(0, x) : false)
 #define CD_GAMEPAD_IS_PRESSED(x)                                               \
@@ -46,6 +46,6 @@ template <typename T> std::string ToString(const T& x)
     return ss.str();
 }
 
-bool IsCollidingRecVec(Rectangle                x,
-                       const std::vector<Tile>& rects,
-                       char                     expected);
+// bool IsCollidingRecVec(Rectangle                x,
+//                        const std::vector<Tile>& rects,
+//                        char                     expected);

@@ -39,6 +39,56 @@ void Entity::OnUpdate(float fDeltaTime)
     }
 }
 
+bool Entity::NearWall()
+{
+    Rectangle newHit = hitbox;
+    newHit.x += DISTANCE_CHECK;
+    if (resources->GetLevel().TouchingSolid(newHit))
+    {
+        return true;
+    }
+    newHit.x -= 2 * DISTANCE_CHECK;
+    if (resources->GetLevel().TouchingSolid(newHit))
+    {
+        return true;
+    }
+    return false;
+}
+
+bool Entity::NearLedge()
+{
+    Rectangle newHit = hitbox;
+    newHit.x += DISTANCE_CHECK;
+    newHit.y += DISTANCE_CHECK;
+    if (!resources->GetLevel().TouchingSolid(newHit))
+    {
+        return true;
+    }
+    newHit.x -= 2 * DISTANCE_CHECK;
+    if (!resources->GetLevel().TouchingSolid(newHit))
+    {
+        return true;
+    }
+    return false;
+}
+
+bool Entity::AboveFloor()
+{
+    Rectangle     newHit    = hitbox;
+    constexpr int MAX_STEPS = 30;
+    int           i         = 0;
+    while (!resources->GetLevel().TouchingSolid(newHit) && i <= MAX_STEPS)
+    {
+        newHit.y += DISTANCE_CHECK;
+        ++i;
+    }
+    if (!resources->GetLevel().TouchingSolid(newHit))
+    {
+        return false;
+    }
+    return true;
+}
+
 void Entity::OnDraw()
 {
     DrawRectangleRec(hitbox, BLUE);
@@ -65,14 +115,6 @@ void Entity::Movement(float fDeltaTime)
     {
         OnMaxSpeed();
     }
-    // if (!resources->GetLevel().Touching(hitbox, 'l') || !hasLadderKey)
-    //{
-    //     velocity.y += GRAVITY * fDeltaTime;
-    // }
-    // else
-    //{
-    //     velocity.y *= (1 - 5 * fDeltaTime);
-    // }
     velocity.x *= (1 - FRICTION * fDeltaTime);
     MoveAngle(M_PI * 1.5f, velocity.y * fDeltaTime);
     MoveAngle(0, velocity.x * fDeltaTime);
@@ -86,18 +128,6 @@ void Entity::MoveAngle(float angle, float px)
     {
         // smashing logic
 
-        // if (velocity.x >= SMASH_SPEED || velocity.x <= -SMASH_SPEED)
-        //{
-        //     ClearTileTouching('!', [&]() { velocity.x = 0.0f; });
-        // }
-        // if (velocity.x >= SMASH_SPEED)
-        //{
-        //     ClearTileTouching('>', [&]() { velocity.x = 0.0f; });
-        // }
-        // if (velocity.x <= -SMASH_SPEED)
-        //{
-        //     ClearTileTouching('<', [&]() { velocity.x = 0.0f; });
-        // }
         SmashLogicHoriz();
 
         hitbox.x = lastPos.x;
@@ -112,18 +142,6 @@ void Entity::MoveAngle(float angle, float px)
     {
         // smashing logic
 
-        // if (velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)
-        //{
-        //     ClearTileTouching('!', [&]() { velocity.y = 0.0f; });
-        // }
-        // if (velocity.y >= SMASH_SPEED)
-        //{
-        //     ClearTileTouching('v', [&]() { velocity.y = 0.0f; });
-        // }
-        // if (velocity.y <= -SMASH_SPEED)
-        //{
-        //     ClearTileTouching('^', [&]() { velocity.y = 0.0f; });
-        // }
         SmashLogicVerti();
 
         hitbox.y = lastPos.y;

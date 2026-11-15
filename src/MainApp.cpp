@@ -16,7 +16,6 @@
  */
 #include "MainApp.hpp"
 
-#include "core/Utils.hpp"
 #include "core/pch.hpp"
 
 constexpr int TYPICAL_WIDTH  = 667;
@@ -51,6 +50,7 @@ void MainApp::OnCreate()
                        player->GetHitbox().y + player->GetHitbox().height / 2.0f};
     camera.rotation = 0.0f;
     camera.zoom     = 2.0f;
+    resources->player = player.get();
     resources->OnCreate();
     player->resources = resources.get();
     player->textbox   = textbox.get();

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(CubeDungeon VERSION 0.1.10)
+project(CubeDungeon VERSION 0.1.11)
 option(CD_FORMAT "Add clang-format support" ON)
 if(EMSCRIPTEN)
 	set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s USE_GLFW=3 -s ASSERTIONS=1 -s WASM=1 -s ASYNCIFY -s GL_ENABLE_GET_PROC_ADDRESS=1 --preload-file ${CMAKE_SOURCE_DIR}/share/GameThing/res@/res -sNO_DISABLE_EXCEPTION_CATCHING")
@@ -28,6 +28,7 @@ set(CMAKE_CXX_STANDARD 20)
 add_executable(CubeDungeon "${CD_SRCS}")
 target_link_libraries(CubeDungeon raylib)
 target_precompile_headers(CubeDungeon PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/core/pch.hpp")
+target_compile_definitions(CubeDungeon PRIVATE CD_VERSION="${CMAKE_PROJECT_VERSION}")
 
 install(TARGETS CubeDungeon
     RUNTIME DESTINATION bin
