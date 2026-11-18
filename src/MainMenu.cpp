@@ -229,7 +229,7 @@ with this program.  If not, see
         DrawText("Space/Cross - Jump", 20, 130, 30, BLACK);
         DrawText("Z/Circle - Interact", 20, 160, 30, BLACK);
         DrawText("R/Start - Go to beginning", 20, 190, 30, BLACK);
-        DrawText("Ctrl+R/Select - Restart", 20, 220, 30, BLACK);
+        DrawText("Ctrl+R/O/Select - Restart", 20, 220, 30, BLACK);
         DrawText("Main Menu:", 20, 260, 40, BLUE);
         DrawText("Left-click/Z/Circle - Click", 20, 330, 30, BLACK);
         DrawText("Scroll wheel/Left joystick - Scroll", 20, 360, 30, BLACK);

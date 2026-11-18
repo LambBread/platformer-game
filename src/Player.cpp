@@ -54,7 +54,7 @@ void Player::OnUpdate(float fDeltaTime)
             e.timer += fDeltaTime;
         }
     }
-    if (IsKeyDown(KEY_R) || CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
+    if (IsKeyDown(KEY_R) || IsKeyDown(KEY_O) || CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
         CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
     {
         GoHome();

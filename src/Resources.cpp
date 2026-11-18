@@ -122,7 +122,7 @@ void Resources::OnUpdate(float fDeltaTime)
     }
     // ctrl+r or "Select" button
     if ((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) ||
-        CD_GAMEPAD_IS_PRESSED(GAMEPAD_BUTTON_MIDDLE_LEFT))
+        CD_GAMEPAD_IS_PRESSED(GAMEPAD_BUTTON_MIDDLE_LEFT) || IsKeyDown(KEY_O))
     {
         GetLevel() =
                 Level(std::string("res/levels/level") + ToString(level) +
