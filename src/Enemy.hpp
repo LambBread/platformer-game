@@ -4,6 +4,15 @@
 
 class Player;
 class Level;
+enum class EnemyChoice
+{
+    Idle = 0,
+    Left = 1,
+    Right = 2,
+    Jump = 3,
+    JumpLeft = 4,
+    JumpRight = 5
+};
 class Enemy : public Entity
 {
 public:
@@ -13,25 +22,23 @@ public:
     void    OnDraw() override;
     void    RandomPosition(Level* lev);
     Player* player;
-
-private:
     inline void OnMaxSpeed() override
     {
-        // std::cout << "ded\n";
-        Disable();
+        dying = true;
     }
-    inline void SmashLogicHoriz() override
-    {
-    }
-    inline void SmashLogicVerti() override
-    {
-    }
-    int                    GetChoice();
+
+private:
+    void SmashLogicHoriz() override;
+    void SmashLogicVerti() override;
+    EnemyChoice                    GetChoice();
     void                   MovementControls(float fDeltaTime) override;
     float                  timer         = 0.0f;
-    int                    currentChoice = 0;
+    EnemyChoice                    currentChoice = EnemyChoice::Idle;
     float                  waitTime      = 0.2f;
+    float deathTimer = 0.0f;
+    bool dying = false;
     static constexpr float SMASH_SPEED   = 100.0f;
     static constexpr float JUMP_SPEED    = 400.0f;
-    static constexpr float SPEED         = 1000.0f;
+    static constexpr float DEATH_TIME = 0.3f;
+    float speed         = 1000.0f;
 };

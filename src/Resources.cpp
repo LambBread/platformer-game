@@ -53,7 +53,7 @@ void Resources::OnCreate()
             enemy->resources = this;
             enemy->player    = player;
             enemy->OnCreate();
-            enemy->RandomPosition(&m_Lvls.back());
+            //enemy->RandomPosition(&m_Lvls.back());
         }
         for (auto& npc : m_Lvls.back().npcs)
         {
@@ -139,7 +139,7 @@ void Resources::OnUpdate(float fDeltaTime)
             enemy->player    = player;
             enemy->resources = this;
             enemy->OnCreate();
-            enemy->RandomPosition(&GetLevel());
+            //enemy->RandomPosition(&GetLevel());
         }
     }
 }

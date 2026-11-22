@@ -33,6 +33,7 @@ public:
     int&         GetCoins();
     int          NumLevels();
     int          NumCoins();
+    bool debugMode = true;
     Player*      player;
     std::mt19937 gen;
 

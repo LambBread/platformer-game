@@ -35,9 +35,6 @@ private:
     void                   SmashLogicVerti() override;
     void                   MovementControls(float fDeltaTime) override;
     void                   GoHome();
-    void                   ClearTileTouching(char                              tile,
-                                             const std::function<void(Tile&)>& func,
-                                             bool                              condition = true);
     static constexpr float SMASH_SPEED = 100.0f;
     static constexpr float JUMP_SPEED  = 400.0f;
     static constexpr float SPEED       = 1000.0f;

@@ -19,6 +19,7 @@
 #include "core/pch.hpp"
 
 class Resources;
+struct Tile;
 class Entity : public Layer
 {
 public:
@@ -26,6 +27,7 @@ public:
     virtual void      OnCreate() override;
     virtual void      OnUpdate(float fDeltaTime) override;
     virtual void      OnDraw() override;
+    virtual void           OnMaxSpeed()                       = 0;
     inline Rectangle& GetHitbox()
     {
         return hitbox;
@@ -34,7 +36,6 @@ public:
 
 protected:
     Entity()                                                  = default;
-    virtual void           OnMaxSpeed()                       = 0;
     virtual void           SmashLogicHoriz()                  = 0;
     virtual void           SmashLogicVerti()                  = 0;
     virtual void           MovementControls(float fDeltaTime) = 0;
@@ -43,6 +44,13 @@ protected:
     bool                   NearWall();
     bool                   NearLedge();
     bool                   AboveFloor();
+    void                   ClearTileTouching(char                              tile,
+                                             const std::function<void(Tile&)>& func,
+                                             bool                              condition = true);
+    bool NearLeftWall();
+    bool NearRightWall();
+    bool NearLeftLedge();
+    bool NearRightLedge();
     Rectangle              hitbox       = {100, 700, 40, 40};
     Vector2                velocity     = {0};
     bool                   hasLadderKey = true;

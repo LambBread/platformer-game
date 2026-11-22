@@ -145,9 +145,8 @@ void Player::MovementControls(float fDeltaTime)
 
     // if colliding and there exists next level, and got enough coins or
     // returning from backtracking
-    if (resources->GetLevel().Touching(hitbox, '@') &&
-        resources->CurrentLevel() < resources->NumLevels() - 1 &&
-        (resources->GetCoins() >= resources->NumCoins()))
+    if (((resources->GetLevel().Touching(hitbox, '@') && (resources->GetCoins() >= resources->NumCoins())) || (IsKeyPressed(KEY_KP_ADD) && resources->debugMode)) &&
+        resources->CurrentLevel() < resources->NumLevels() - 1)
     {
         ++(resources->CurrentLevel());
         GoHome();
@@ -165,11 +164,16 @@ void Player::MovementControls(float fDeltaTime)
         resources->CurrentLevel() -= 10;
         GoHome();
     }
-    if (resources->GetLevel().Touching(hitbox, 'p') &&
-        resources->CurrentLevel() > 0 && CD_PRESSING_Z)
+    if (((resources->GetLevel().Touching(hitbox, 'p') && CD_PRESSING_Z) || (IsKeyPressed(KEY_KP_SUBTRACT) && resources->debugMode)) &&
+        resources->CurrentLevel() > 0)
     {
         --(resources->CurrentLevel());
         GoHome();
+    }
+    Enemy* touchingEnemy = resources->GetLevel().LocateEnemyTouching(hitbox); 
+    if(CD_PRESSING_Z && touchingEnemy != nullptr)
+    {
+        touchingEnemy->OnMaxSpeed();
     }
     if (CD_PRESSING_Z && !textbox->waitingForConfirmation &&
         resources->GetLevel().Touching(hitbox, 'i'))
@@ -189,19 +193,6 @@ void Player::MovementControls(float fDeltaTime)
             resources->GetCoins() >= resources->NumCoins());
 }
 
-void Player::ClearTileTouching(char                              tile,
-                               const std::function<void(Tile&)>& func,
-                               bool                              condition)
-{
-    for (auto& e : resources->GetLevel().GetMap())
-    {
-        if (e.type == tile && CheckCollisionRecs(hitbox, e.rect) && condition)
-        {
-            e.type = ' ';
-            func(e);
-        }
-    }
-}
 
 void Player::GoHome()
 {

@@ -101,6 +101,10 @@ void MainApp::OnDraw()
                  70,
                  30,
                  BLACK);
+        if(resources->debugMode)
+        {
+            DrawText("Debug Mode", 0, 100, 30, BLACK);
+        }
     }
     else
     {

@@ -3,13 +3,12 @@ It must be somewhere in LEVEL 10.
 Now I can't go back to my house!
 I don't know how to climb ladders...
 
-Press Z or Circle to interact with
-people!
+Press Z to interact with people!
 Wait, you already know that.
 
-If you get stuck, press R or Start!
+If you get stuck, press R!
 If you want to completely retry,
-press Ctrl+R or Select.
+press Ctrl+R or O.
 
 To reach the next level, you must have
 all the coins in the level.

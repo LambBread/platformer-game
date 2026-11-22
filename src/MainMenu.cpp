@@ -224,21 +224,20 @@ with this program.  If not, see
     else if (state == 2)
     {
         BeginMode2D(camera);
-        DrawText("Gameplay:", 20, 30, 40, BLUE);
-        DrawText("WASD/Arrow keys/left joystick - move", 20, 100, 30, BLACK);
-        DrawText("Space/Cross - Jump", 20, 130, 30, BLACK);
-        DrawText("Z/Circle - Interact", 20, 160, 30, BLACK);
-        DrawText("R/Start - Go to beginning", 20, 190, 30, BLACK);
-        DrawText("Ctrl+R/O/Select - Restart", 20, 220, 30, BLACK);
+        DrawText("Gameplay:", 20, 0, 40, BLUE);
+        DrawText(
+R"(WASD/Arrow keys/left joystick
+Space/Cross - Jump
+Z/Circle - Interact
+R/Start - Go to beginning
+Ctrl+R/O/Select - Restart)", 20, 70, 30, BLACK);
         DrawText("Main Menu:", 20, 260, 40, BLUE);
-        DrawText("Left-click/Z/Circle - Click", 20, 330, 30, BLACK);
-        DrawText("Scroll wheel/Left joystick - Scroll", 20, 360, 30, BLACK);
-        DrawText("Z/Circle - Close", 20, 390, 30, BLACK);
-        DrawText("Mouse/Left joystick/Arrow keys\n - Select button",
-                 20,
-                 420,
-                 30,
-                 BLACK);
+        DrawText(
+R"(Left-click/Z/Circle - Click
+Scroll wheel/Left joystick - Scroll
+Z/Circle - Close
+Mouse/Left joystick/Arrow keys
+- Select button)", 20, 330, 30, BLACK);
         EndMode2D();
     }
 }

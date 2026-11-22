@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include "Entity.hpp"
-
+#include "Level.hpp"
 #include "Resources.hpp"
 #include "core/pch.hpp"
 
@@ -41,35 +41,39 @@ void Entity::OnUpdate(float fDeltaTime)
 
 bool Entity::NearWall()
 {
+    return NearLeftWall() || NearRightWall();
+}
+bool Entity::NearLeftWall()
+{
+    Rectangle newHit = hitbox;
+    newHit.x -= DISTANCE_CHECK;
+    return resources->GetLevel().TouchingSolid(newHit);
+}
+bool Entity::NearRightWall()
+{
     Rectangle newHit = hitbox;
     newHit.x += DISTANCE_CHECK;
-    if (resources->GetLevel().TouchingSolid(newHit))
-    {
-        return true;
-    }
-    newHit.x -= 2 * DISTANCE_CHECK;
-    if (resources->GetLevel().TouchingSolid(newHit))
-    {
-        return true;
-    }
-    return false;
+    return resources->GetLevel().TouchingSolid(newHit);
+}
+bool Entity::NearLeftLedge()
+{
+    Rectangle newHit = hitbox;
+    newHit.y += DISTANCE_CHECK;
+    newHit.x -= DISTANCE_CHECK;
+    return (!resources->GetLevel().TouchingSolid(newHit)) && onGround;
+}
+
+bool Entity::NearRightLedge()
+{
+    Rectangle newHit = hitbox;
+    newHit.y += DISTANCE_CHECK;
+    newHit.x -= DISTANCE_CHECK;
+    return (!resources->GetLevel().TouchingSolid(newHit)) && onGround;
 }
 
 bool Entity::NearLedge()
 {
-    Rectangle newHit = hitbox;
-    newHit.x += DISTANCE_CHECK;
-    newHit.y += DISTANCE_CHECK;
-    if (!resources->GetLevel().TouchingSolid(newHit))
-    {
-        return true;
-    }
-    newHit.x -= 2 * DISTANCE_CHECK;
-    if (!resources->GetLevel().TouchingSolid(newHit))
-    {
-        return true;
-    }
-    return false;
+    return NearLeftLedge() || NearRightLedge();
 }
 
 bool Entity::AboveFloor()
@@ -87,6 +91,20 @@ bool Entity::AboveFloor()
         return false;
     }
     return true;
+}
+
+void Entity::ClearTileTouching(char                              tile,
+                               const std::function<void(Tile&)>& func,
+                               bool                              condition)
+{
+    for (auto& e : resources->GetLevel().GetMap())
+    {
+        if (e.type == tile && CheckCollisionRecs(hitbox, e.rect) && condition)
+        {
+            e.type = ' ';
+            func(e);
+        }
+    }
 }
 
 void Entity::OnDraw()
