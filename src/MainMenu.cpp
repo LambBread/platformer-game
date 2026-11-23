@@ -226,18 +226,26 @@ with this program.  If not, see
         BeginMode2D(camera);
         DrawText("Gameplay:", 20, 0, 40, BLUE);
         DrawText(
-R"(WASD/Arrow keys/left joystick
+                R"(WASD/Arrow keys/left joystick
 Space/Cross - Jump
 Z/Circle - Interact
 R/Start - Go to beginning
-Ctrl+R/O/Select - Restart)", 20, 70, 30, BLACK);
+Ctrl+R/O/Select - Restart)",
+                20,
+                70,
+                30,
+                BLACK);
         DrawText("Main Menu:", 20, 260, 40, BLUE);
         DrawText(
-R"(Left-click/Z/Circle - Click
+                R"(Left-click/Z/Circle - Click
 Scroll wheel/Left joystick - Scroll
 Z/Circle - Close
 Mouse/Left joystick/Arrow keys
-- Select button)", 20, 330, 30, BLACK);
+- Select button)",
+                20,
+                330,
+                30,
+                BLACK);
         EndMode2D();
     }
 }

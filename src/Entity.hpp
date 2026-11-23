@@ -27,7 +27,7 @@ public:
     virtual void      OnCreate() override;
     virtual void      OnUpdate(float fDeltaTime) override;
     virtual void      OnDraw() override;
-    virtual void           OnMaxSpeed()                       = 0;
+    virtual void      OnMaxSpeed() = 0;
     inline Rectangle& GetHitbox()
     {
         return hitbox;
@@ -47,13 +47,13 @@ protected:
     void                   ClearTileTouching(char                              tile,
                                              const std::function<void(Tile&)>& func,
                                              bool                              condition = true);
-    bool NearLeftWall();
-    bool NearRightWall();
-    bool NearLeftLedge();
-    bool NearRightLedge();
+    bool                   NearLeftWall();
+    bool                   NearRightWall();
+    bool                   NearLeftLedge();
+    bool                   NearRightLedge();
     Rectangle              hitbox       = {100, 700, 40, 40};
     Vector2                velocity     = {0};
-    bool                   hasLadderKey = true;
+    bool                   hasLadderKey = false;
     bool                   onGround     = false;
     bool                   canWallJump  = true;
     bool                   isBlinking   = false;

@@ -52,8 +52,9 @@ void MainApp::OnCreate()
     camera.zoom     = 2.0f;
     resources->player = player.get();
     resources->OnCreate();
-    player->resources = resources.get();
-    player->textbox   = textbox.get();
+    player->resources  = resources.get();
+    player->textbox    = textbox.get();
+    textbox->resources = resources.get();
     player->OnCreate();
     mainMenu->OnCreate();
     SetTargetFPS(120);
@@ -101,7 +102,7 @@ void MainApp::OnDraw()
                  70,
                  30,
                  BLACK);
-        if(resources->debugMode)
+        if (resources->debugMode)
         {
             DrawText("Debug Mode", 0, 100, 30, BLACK);
         }

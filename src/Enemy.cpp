@@ -71,8 +71,8 @@ void Enemy::SmashLogicHoriz()
 
 EnemyChoice Enemy::GetChoice()
 {
-    constexpr float DETECTION_RANGE = 75.0f;
-    constexpr float JUMP_DISTANCE   = 100.0f;
+    constexpr float DETECTION_RANGE = 110.0f;
+    constexpr float JUMP_DISTANCE   = 60.0f;
     float           distanceX       = player->GetHitbox().x - hitbox.x;
     float           absDistanceX    = std::abs(distanceX);
 
@@ -81,32 +81,32 @@ EnemyChoice Enemy::GetChoice()
         return EnemyChoice::Idle;
     }
 
-    bool playerIsRight    = (distanceX > 0);
+    bool playerIsRight = (distanceX > 0);
     bool isClosePlayer = (absDistanceX < JUMP_DISTANCE);
-    
-    bool blockedLeft = NearLeftWall() || NearLeftLedge();
+
+    bool blockedLeft  = NearLeftWall() || NearLeftLedge();
     bool blockedRight = NearRightWall() || NearRightLedge();
 
     bool wantLeft = playerIsRight;
-    if(blockedLeft && blockedRight)
+    if (blockedLeft && blockedRight)
     {
         return EnemyChoice::Jump;
     }
-    if(wantLeft && blockedLeft && !blockedRight)
+    if (wantLeft && blockedLeft && !blockedRight)
     {
         wantLeft = false;
     }
-    else if(!wantLeft && blockedRight && !blockedLeft)
+    else if (!wantLeft && blockedRight && !blockedLeft)
     {
         wantLeft = true;
     }
 
     bool shouldJump = isClosePlayer || (wantLeft ? blockedLeft : blockedRight);
 
-
     if (shouldJump)
     {
-        return playerIsRight ? EnemyChoice::JumpLeft : EnemyChoice::JumpRight; //jump away from player
+        return playerIsRight ? EnemyChoice::JumpLeft
+                             : EnemyChoice::JumpRight; // jump away from player
     }
     return playerIsRight ? EnemyChoice::Left : EnemyChoice::Right; // run away
 }
@@ -125,10 +125,10 @@ void Enemy::OnUpdate(float fDeltaTime)
     //{
     //     tempChoice = 2;
     // }
-    if(dying)
+    if (dying)
     {
         deathTimer += fDeltaTime;
-        if(deathTimer >= DEATH_TIME)
+        if (deathTimer >= DEATH_TIME)
         {
             Disable();
         }
@@ -145,20 +145,26 @@ void Enemy::OnUpdate(float fDeltaTime)
 
 void Enemy::OnDraw()
 {
-    DrawRectangleRec(hitbox, ColorAlpha(RED, 1.0f - (deathTimer / DEATH_TIME)));
+    DrawTextureV(*resources->GetTexture(19),
+                 {hitbox.x, hitbox.y},
+                 ColorAlpha(WHITE, 1.0f - (deathTimer / DEATH_TIME)));
 }
 
 void Enemy::MovementControls(float fDeltaTime)
 {
-    if (currentChoice == EnemyChoice::Left || currentChoice == EnemyChoice::JumpLeft)
+    if (currentChoice == EnemyChoice::Left ||
+        currentChoice == EnemyChoice::JumpLeft)
     {
         velocity.x += -speed * fDeltaTime;
     }
-    if (currentChoice == EnemyChoice::Right || currentChoice == EnemyChoice::JumpRight)
+    if (currentChoice == EnemyChoice::Right ||
+        currentChoice == EnemyChoice::JumpRight)
     {
         velocity.x += speed * fDeltaTime;
     }
-    if ((currentChoice == EnemyChoice::Jump || currentChoice == EnemyChoice::JumpLeft || currentChoice == EnemyChoice::JumpRight) &&
+    if ((currentChoice == EnemyChoice::Jump ||
+         currentChoice == EnemyChoice::JumpLeft ||
+         currentChoice == EnemyChoice::JumpRight) &&
         onGround)
     {
         velocity.y = -JUMP_SPEED;

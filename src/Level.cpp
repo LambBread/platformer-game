@@ -55,10 +55,10 @@ loadlev:
     std::string line;
     int         row            = 0;
     int         numInteractive = -1;
-    //for (int i = 0; i < 5; ++i)
+    // for (int i = 0; i < 5; ++i)
     //{
-    //    enemies.push_back(std::make_unique<Enemy>());
-    //}
+    //     enemies.push_back(std::make_unique<Enemy>());
+    // }
     while (std::getline(file, line))
     {
         for (size_t col = 0; col < line.length(); ++col)
@@ -101,7 +101,7 @@ loadlev:
                 npcs.back()->GetHitbox().x = map.back().rect.x;
                 npcs.back()->GetHitbox().y = map.back().rect.y;
             }
-            if(block == 'e')
+            if (block == 'e')
             {
                 enemies.push_back(std::make_unique<Enemy>());
                 enemies.back()->GetHitbox().x = map.back().rect.x;
@@ -154,9 +154,9 @@ Tile* Level::LocateTouching(const Rectangle& rect, char type)
 
 Enemy* Level::LocateEnemyTouching(const Rectangle& rect)
 {
-    for(auto& enemy : enemies)
+    for (auto& enemy : enemies)
     {
-        if(CheckCollisionRecs(enemy->GetHitbox(), rect))
+        if (CheckCollisionRecs(enemy->GetHitbox(), rect))
         {
             return enemy.get();
         }

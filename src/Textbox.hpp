@@ -16,7 +16,7 @@
  */
 #pragma once
 #include "core/pch.hpp"
-
+class Resources;
 class Textbox : public Layer
 {
 public:
@@ -28,6 +28,7 @@ public:
     void        OnDraw() override;
     bool        waitingForConfirmation = false;
     std::string stringPrinted = "Hello world\nHello world\nHello world";
+    Resources*  resources;
 
 private:
     std::vector<std::string> printedLines;

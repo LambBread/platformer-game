@@ -36,7 +36,7 @@ public:
     bool               TouchingSolid(const Rectangle& rect);
     bool               Touching(const Rectangle& rect, char type);
     Tile*              LocateTouching(const Rectangle& rect, char type);
-    Enemy* LocateEnemyTouching(const Rectangle& rect);
+    Enemy*             LocateEnemyTouching(const Rectangle& rect);
     int                numCoins = 0;
     std::vector<std::unique_ptr<NPC>>   npcs;
     std::vector<std::unique_ptr<Enemy>> enemies;

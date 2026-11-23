@@ -27,20 +27,43 @@ public:
     void OnUpdate(float fDeltaTime) override;
     void OnDestroy() override;
 
-    Texture2D*   GetTexture(int idx);
-    Level&       GetLevel();
-    int&         CurrentLevel();
-    int&         GetCoins();
-    int          NumLevels();
-    int          NumCoins();
-    bool debugMode = true;
+    inline Texture2D* GetTexture(int idx)
+    {
+        return &(m_Texs.at(idx));
+    }
+    inline Sound* GetSound(int idx)
+    {
+        return &(m_Snds.at(idx));
+    }
+    inline Level& GetLevel()
+    {
+        return m_Lvls.at(level);
+    }
+    inline int& CurrentLevel()
+    {
+        return level;
+    }
+    inline int& GetCoins()
+    {
+        return coins.at(level);
+    }
+    inline int NumLevels()
+    {
+        return NUM_LEVELS;
+    }
+    inline int NumCoins()
+    {
+        return GetLevel().numCoins;
+    }
+    bool         debugMode = false;
     Player*      player;
     std::mt19937 gen;
 
 private:
-    static constexpr int   NUM_LEVELS = 14;
+    static constexpr int   NUM_LEVELS = 15;
     int                    level      = 0;
     std::vector<int>       coins;
     std::vector<Level>     m_Lvls;
     std::vector<Texture2D> m_Texs;
+    std::vector<Sound>     m_Snds;
 };

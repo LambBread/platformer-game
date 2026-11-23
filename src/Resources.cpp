@@ -21,6 +21,11 @@
 void Resources::OnCreate()
 {
     gen.seed(std::random_device{}());
+    InitAudioDevice();
+    m_Snds.push_back(LoadSound("res/snd/blip.wav"));
+    m_Snds.push_back(LoadSound("res/snd/coin.wav"));
+    m_Snds.push_back(LoadSound("res/snd/break.wav"));
+    m_Snds.push_back(LoadSound("res/snd/hurt.wav"));
     m_Texs.push_back(LoadTexture("res/spr/tile.png"));
     m_Texs.push_back(LoadTexture("res/spr/coin.png"));
     m_Texs.push_back(LoadTexture("res/spr/next.png"));
@@ -40,6 +45,7 @@ void Resources::OnCreate()
     m_Texs.push_back(LoadTexture("res/spr/mrcube.png"));
     m_Texs.push_back(LoadTexture("res/spr/mscube.png"));
     m_Texs.push_back(LoadTexture("res/spr/playerblink.png"));
+    m_Texs.push_back(LoadTexture("res/spr/enemy.png"));
 
     for (int i = 0; i < NUM_LEVELS; ++i)
     {
@@ -53,7 +59,7 @@ void Resources::OnCreate()
             enemy->resources = this;
             enemy->player    = player;
             enemy->OnCreate();
-            //enemy->RandomPosition(&m_Lvls.back());
+            // enemy->RandomPosition(&m_Lvls.back());
         }
         for (auto& npc : m_Lvls.back().npcs)
         {
@@ -139,45 +145,20 @@ void Resources::OnUpdate(float fDeltaTime)
             enemy->player    = player;
             enemy->resources = this;
             enemy->OnCreate();
-            //enemy->RandomPosition(&GetLevel());
+            // enemy->RandomPosition(&GetLevel());
         }
     }
 }
 
 void Resources::OnDestroy()
 {
+    for (auto& snd : m_Snds)
+    {
+        UnloadSound(snd);
+    }
     for (auto& tex : m_Texs)
     {
         UnloadTexture(tex);
     }
-}
-
-Level& Resources::GetLevel()
-{
-    return m_Lvls.at(level);
-}
-
-int& Resources::CurrentLevel()
-{
-    return level;
-}
-
-int& Resources::GetCoins()
-{
-    return coins.at(level);
-}
-
-int Resources::NumLevels()
-{
-    return m_Lvls.size();
-}
-
-int Resources::NumCoins()
-{
-    return GetLevel().numCoins;
-}
-
-Texture2D* Resources::GetTexture(int idx)
-{
-    return &(m_Texs.at(idx));
+    CloseAudioDevice();
 }

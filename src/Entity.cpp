@@ -15,6 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include "Entity.hpp"
+
 #include "Level.hpp"
 #include "Resources.hpp"
 #include "core/pch.hpp"

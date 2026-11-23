@@ -35,7 +35,8 @@ private:
     void                   SmashLogicVerti() override;
     void                   MovementControls(float fDeltaTime) override;
     void                   GoHome();
-    static constexpr float SMASH_SPEED = 100.0f;
-    static constexpr float JUMP_SPEED  = 400.0f;
-    static constexpr float SPEED       = 1000.0f;
+    static constexpr float SMASH_SPEED  = 100.0f;
+    static constexpr float JUMP_SPEED   = 400.0f;
+    static constexpr float SPEED_REWARD = 40.0f;
+    float                  speed        = 1000.0f;
 };

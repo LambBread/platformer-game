@@ -16,6 +16,7 @@
  */
 #include "Textbox.hpp"
 
+#include "Resources.hpp"
 #include "core/pch.hpp"
 
 Textbox::Textbox()
@@ -91,7 +92,12 @@ void Textbox::OnUpdate(float fDeltaTime)
         ++idx;
         if (idx < printedLines.at(lineIdx).size())
         {
-            displayed.push_back(printedLines.at(lineIdx).at(idx));
+            char printed = printedLines.at(lineIdx).at(idx);
+            displayed.push_back(printed);
+            if (printed != ' ' && printed != '\n')
+            {
+                PlaySound(*(resources->GetSound(0)));
+            }
         }
         else
         {

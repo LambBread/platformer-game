@@ -23,11 +23,3 @@ nix build
 # nix develop
 # make
 ```
-
-### CMake
-
-Install raylib, CMake, and `make` and type
-
-```
-make
-```

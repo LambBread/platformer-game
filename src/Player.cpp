@@ -54,7 +54,8 @@ void Player::OnUpdate(float fDeltaTime)
             e.timer += fDeltaTime;
         }
     }
-    if (IsKeyDown(KEY_R) || IsKeyDown(KEY_O) || CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
+    if (IsKeyDown(KEY_R) || IsKeyDown(KEY_O) ||
+        CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
         CD_GAMEPAD_IS_DOWN(GAMEPAD_BUTTON_MIDDLE_LEFT))
     {
         GoHome();
@@ -64,13 +65,19 @@ void Player::OnUpdate(float fDeltaTime)
 void Player::OnMaxSpeed()
 {
     GoHome();
+    PlaySound(*resources->GetSound(3));
 }
 
 void Player::SmashLogicHoriz()
 {
     if (velocity.x >= SMASH_SPEED || velocity.x <= -SMASH_SPEED)
     {
-        ClearTileTouching('!', [&](Tile&) { velocity.x = 0.0f; });
+        ClearTileTouching('!',
+                          [&](Tile&)
+                          {
+                              velocity.x = 0.0f;
+                              PlaySound(*resources->GetSound(2));
+                          });
         ClearTileTouching('k',
                           [&](Tile& tile)
                           {
@@ -81,11 +88,23 @@ void Player::SmashLogicHoriz()
     }
     if (velocity.x >= SMASH_SPEED)
     {
-        ClearTileTouching('>', [&](Tile&) { velocity.x = 0.0f; });
+        ClearTileTouching('>',
+                          [&](Tile&)
+                          {
+                              velocity.x = 0.0f;
+
+                              PlaySound(*resources->GetSound(2));
+                          });
     }
     if (velocity.x <= -SMASH_SPEED)
     {
-        ClearTileTouching('<', [&](Tile&) { velocity.x = 0.0f; });
+        ClearTileTouching('<',
+                          [&](Tile&)
+                          {
+                              velocity.x = 0.0f;
+
+                              PlaySound(*resources->GetSound(2));
+                          });
     }
 }
 
@@ -93,10 +112,17 @@ void Player::SmashLogicVerti()
 {
     if (velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)
     {
-        ClearTileTouching('!', [&](Tile&) { velocity.y = 0.0f; });
+        ClearTileTouching('!',
+                          [&](Tile&)
+                          {
+                              velocity.y = 0.0f;
+
+                              PlaySound(*resources->GetSound(2));
+                          });
         ClearTileTouching('k',
                           [&](Tile& tile)
                           {
+                              PlaySound(*resources->GetSound(2));
                               velocity.y = 0.0f;
                               tile.timer = 0.0f;
                               tile.type  = 'K';
@@ -104,11 +130,21 @@ void Player::SmashLogicVerti()
     }
     if (velocity.y >= SMASH_SPEED)
     {
-        ClearTileTouching('v', [&](Tile&) { velocity.y = 0.0f; });
+        ClearTileTouching('v',
+                          [&](Tile&)
+                          {
+                              velocity.y = 0.0f;
+                              PlaySound(*resources->GetSound(2));
+                          });
     }
     if (velocity.y <= -SMASH_SPEED)
     {
-        ClearTileTouching('^', [&](Tile&) { velocity.y = 0.0f; });
+        ClearTileTouching('^',
+                          [&](Tile&)
+                          {
+                              velocity.y = 0.0f;
+                              PlaySound(*resources->GetSound(2));
+                          });
     }
 }
 
@@ -116,11 +152,11 @@ void Player::MovementControls(float fDeltaTime)
 {
     if (GOING_LEFT)
     {
-        velocity.x += -SPEED * fDeltaTime;
+        velocity.x += -speed * fDeltaTime;
     }
     if (GOING_RIGHT)
     {
-        velocity.x += SPEED * fDeltaTime;
+        velocity.x += speed * fDeltaTime;
     }
 
     if (GOING_DOWN && resources->GetLevel().Touching(hitbox, 'l') &&
@@ -145,7 +181,9 @@ void Player::MovementControls(float fDeltaTime)
 
     // if colliding and there exists next level, and got enough coins or
     // returning from backtracking
-    if (((resources->GetLevel().Touching(hitbox, '@') && (resources->GetCoins() >= resources->NumCoins())) || (IsKeyPressed(KEY_KP_ADD) && resources->debugMode)) &&
+    if (((resources->GetLevel().Touching(hitbox, '@') &&
+          (resources->GetCoins() >= resources->NumCoins())) ||
+         (IsKeyPressed(KEY_KP_ADD) && resources->debugMode)) &&
         resources->CurrentLevel() < resources->NumLevels() - 1)
     {
         ++(resources->CurrentLevel());
@@ -164,16 +202,19 @@ void Player::MovementControls(float fDeltaTime)
         resources->CurrentLevel() -= 10;
         GoHome();
     }
-    if (((resources->GetLevel().Touching(hitbox, 'p') && CD_PRESSING_Z) || (IsKeyPressed(KEY_KP_SUBTRACT) && resources->debugMode)) &&
+    if (((resources->GetLevel().Touching(hitbox, 'p') && CD_PRESSING_Z) ||
+         (IsKeyPressed(KEY_KP_SUBTRACT) && resources->debugMode)) &&
         resources->CurrentLevel() > 0)
     {
         --(resources->CurrentLevel());
         GoHome();
     }
-    Enemy* touchingEnemy = resources->GetLevel().LocateEnemyTouching(hitbox); 
-    if(CD_PRESSING_Z && touchingEnemy != nullptr)
+    Enemy* touchingEnemy = resources->GetLevel().LocateEnemyTouching(hitbox);
+    if (CD_PRESSING_Z && touchingEnemy != nullptr)
     {
         touchingEnemy->OnMaxSpeed();
+        PlaySound(*resources->GetSound(3));
+        speed += SPEED_REWARD;
     }
     if (CD_PRESSING_Z && !textbox->waitingForConfirmation &&
         resources->GetLevel().Touching(hitbox, 'i'))
@@ -186,13 +227,22 @@ void Player::MovementControls(float fDeltaTime)
             textbox->Enable();
         }
     }
-    ClearTileTouching('c', [&](Tile&) { ++(resources->GetCoins()); });
+    ClearTileTouching('c',
+                      [&](Tile&)
+                      {
+                          ++(resources->GetCoins());
+                          PlaySound(*resources->GetSound(1));
+                      });
     ClearTileTouching(
             'L',
-            [&](Tile&) { hasLadderKey = true; },
+            [&](Tile&)
+            {
+                hasLadderKey = true;
+
+                PlaySound(*resources->GetSound(1));
+            },
             resources->GetCoins() >= resources->NumCoins());
 }
-
 
 void Player::GoHome()
 {

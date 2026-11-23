@@ -1,4 +1,6 @@
 These guys running around might
 feel cute, but beware:
 they are vicious monsters.
-Destroy them with the Z key.
+Destroy them with the Z key,
+and you will get a slight increase
+in speed.
