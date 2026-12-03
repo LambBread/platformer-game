@@ -37,7 +37,7 @@ static float ZoomFactor()
 
     return (width <= TYPICAL_WIDTH && height <= TYPICAL_HEIGHT)
                    ? 1.0f
-                   : (std::max(scaleX, scaleY) * 0.75f);
+                   : (std::min(scaleX, scaleY) * 1.0f);
 }
 
 // plan: multi-level platformer?
@@ -67,6 +67,7 @@ void MainApp::OnUpdate(float fDeltaTime)
         resources->OnUpdate(fDeltaTime);
         textbox->OnUpdate(fDeltaTime);
 
+        camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
         camera.target = {player->GetHitbox().x +
                                  player->GetHitbox().width / 2.0f,
                          player->GetHitbox().y +
@@ -132,6 +133,15 @@ int main(int argc, char** argv)
         fs::current_path(exeDir);
         // std::cout << "Executable Directory: " << exeDir << '\n';
     }
+#else
+// clang-format off
+    EM_ASM({
+        const srcLink = document.createElement("a");
+        srcLink.textContent = "See the source code!";
+        srcLink.setAttribute("href", "https://github.com/LambBread/platformer-game");
+        document.body.prepend(srcLink);
+    });
+// clang-format on
 #endif
     MainApp app;
     app.Run(TYPICAL_WIDTH, TYPICAL_HEIGHT, "Cube Dungeon");

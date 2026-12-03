@@ -1,3 +1,3 @@
-The TRIANGLES tried to keep us in,
-but these tiles are brittle as heck.
-Jump on them to destroy them.
+The TRIANGLES' trap. They kinda
+suck at making traps. Jump on 
+the tile to destroy it.

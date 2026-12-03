@@ -15,6 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include "Resources.hpp"
+#include "Player.hpp"
 
 #include "core/pch.hpp"
 
@@ -53,7 +54,6 @@ void Resources::OnCreate()
                                     ".txt",
                             std::string("res/text/level") + ToString(i) +
                                     ".txt");
-        coins.push_back(0);
         for (auto& enemy : m_Lvls.back().enemies)
         {
             enemy->resources = this;
@@ -130,11 +130,11 @@ void Resources::OnUpdate(float fDeltaTime)
     if ((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) ||
         CD_GAMEPAD_IS_PRESSED(GAMEPAD_BUTTON_MIDDLE_LEFT) || IsKeyDown(KEY_O))
     {
+        player->speed -= GetLevel().speedRewardAccumed;
         GetLevel() =
                 Level(std::string("res/levels/level") + ToString(level) +
                               ".txt",
                       std::string("res/text/level") + ToString(level) + ".txt");
-        GetCoins() = 0;
         for (auto& npc : GetLevel().npcs)
         {
             npc->resources = this;

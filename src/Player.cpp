@@ -195,6 +195,14 @@ void Player::MovementControls(float fDeltaTime)
         resources->CurrentLevel() += 10;
         GoHome();
     }
+    if(IsKeyPressed(KEY_KP_MULTIPLY))
+    {
+        resources->debugMode = !resources->debugMode;
+    }
+    if(IsKeyPressed(KEY_KP_DIVIDE) && resources->debugMode)
+    {
+        hasLadderKey = !hasLadderKey;
+    }
     if (resources->GetLevel().Touching(hitbox, '%') &&
         resources->CurrentLevel() >= 10 &&
         (resources->GetCoins() >= resources->NumCoins()))
@@ -215,6 +223,8 @@ void Player::MovementControls(float fDeltaTime)
         touchingEnemy->OnMaxSpeed();
         PlaySound(*resources->GetSound(3));
         speed += SPEED_REWARD;
+        resources->GetLevel().speedRewardAccumed += SPEED_REWARD;
+        //std::cout << resources->GetLevel().speedRewardAccumed << '\n';
     }
     if (CD_PRESSING_Z && !textbox->waitingForConfirmation &&
         resources->GetLevel().Touching(hitbox, 'i'))

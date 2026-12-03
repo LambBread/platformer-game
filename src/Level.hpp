@@ -37,7 +37,9 @@ public:
     bool               Touching(const Rectangle& rect, char type);
     Tile*              LocateTouching(const Rectangle& rect, char type);
     Enemy*             LocateEnemyTouching(const Rectangle& rect);
+    int currentCoins = 0;
     int                numCoins = 0;
+    float speedRewardAccumed = 0.0f;
     std::vector<std::unique_ptr<NPC>>   npcs;
     std::vector<std::unique_ptr<Enemy>> enemies;
     float                               minX = 9999.0f; // big number

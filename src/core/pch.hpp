@@ -36,6 +36,8 @@
 #    ifndef __linux__
 #        error Cube Dungeon currently only supports Linux and Emscripten.
 #    endif
+#else
+#   include <emscripten.h>
 #endif
 // #include <lipsum.hpp>
 #include <raylib.h>

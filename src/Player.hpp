@@ -28,6 +28,7 @@ public:
     void OnUpdate(float fDeltaTime) override;
 
     Textbox* textbox;
+    float                  speed        = 1000.0f;
 
 private:
     void                   OnMaxSpeed() override;
@@ -38,5 +39,4 @@ private:
     static constexpr float SMASH_SPEED  = 100.0f;
     static constexpr float JUMP_SPEED   = 400.0f;
     static constexpr float SPEED_REWARD = 40.0f;
-    float                  speed        = 1000.0f;
 };

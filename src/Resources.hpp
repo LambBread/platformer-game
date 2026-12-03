@@ -45,7 +45,7 @@ public:
     }
     inline int& GetCoins()
     {
-        return coins.at(level);
+        return GetLevel().currentCoins;
     }
     inline int NumLevels()
     {

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(CubeDungeon VERSION 0.2.0)
+project(CubeDungeon VERSION 0.2.1)
 option(CD_FORMAT "Add clang-format support" ON)
 if(EMSCRIPTEN)
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s USE_GLFW=3 -s ASSERTIONS=1 -s WASM=1 -s ASYNCIFY -s GL_ENABLE_GET_PROC_ADDRESS=1 --preload-file ${CMAKE_SOURCE_DIR}/share/CubeDungeon/res@/res -sNO_DISABLE_EXCEPTION_CATCHING")

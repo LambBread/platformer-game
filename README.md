@@ -1,20 +1,24 @@
 # Cube Dungeon
 
-A platformer game written in C++ using [raylib](https://github.com/raysan5/raylib).
+A platformer game written in C++ using [raylib](https://github.com/raysan5/raylib). Try to escape
+the maze.
 
 Controls:
 
 - `R` - go to start of level
-- `Ctrl+R` - reset level
+- `Ctrl+R`, `O` - reset level
 - `Z` - read dialogue
 - arrow keys, `WASD` - move, jump
 - space - jump
 
 ## Building
 
+*Note: Windows, macOS, \*BSD, and mobile operating systems are not yet supported. Currently, the only
+supported systems are Linux and Emscripten.*
+
 ### Nix (recommended)
 
-Install Nix with flake support enabled.
+Install Nix with flake support enabled. At the root of the project, run:
 
 ```bash
 nix build
@@ -23,3 +27,47 @@ nix build
 # nix develop
 # make
 ```
+
+To build for the web, run:
+```bash
+nix develop
+make em_build
+```
+
+### CMake
+
+Install CMake >= 3.16 (latest recommended), raylib (6.0 recommended), and clang-format (optional).
+At the root of the project, run:
+
+```bash
+cmake -S . -B build -GNinja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+For the web, install Emscripten and run:
+
+```bash
+emcmake cmake -S . -B build -GNinja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+## License
+
+```
+Copyright (c) 2026 LambBread
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+```
+
+See [`LICENSE`](./LICENSE) for details.
