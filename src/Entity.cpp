@@ -68,7 +68,7 @@ bool Entity::NearRightLedge()
 {
     Rectangle newHit = hitbox;
     newHit.y += DISTANCE_CHECK;
-    newHit.x -= DISTANCE_CHECK;
+    newHit.x += DISTANCE_CHECK;
     return (!resources->GetLevel().TouchingSolid(newHit)) && onGround;
 }
 

@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #pragma once
-
+#define _USE_MATH_DEFINES
 #include <algorithm>
 #include <any>
 #include <cmath>
@@ -41,6 +41,10 @@
 #endif
 // #include <lipsum.hpp>
 #include <raylib.h>
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+#define DEG_TO_RAD (M_PI / 180.0)
 // clang-format off
 #include "Layer.hpp"
 #include "App.hpp"
