@@ -15,31 +15,31 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #pragma once
-#include "Entity.hpp"
 #include "DialogueBox.hpp"
+#include "Entity.hpp"
 #include "core/pch.hpp"
 
 namespace cd
 {
-struct Tile;
-class Player : public Entity
-{
-public:
-    void OnDraw() override;
-    void OnCreate() override;
-    void OnUpdate(float fDeltaTime) override;
+    struct Tile;
+    class Player : public Entity
+    {
+    public:
+        void OnDraw() override;
+        void OnCreate() override;
+        void OnUpdate(float fDeltaTime) override;
 
-    DialogueBox* diabox;
-    float                  speed        = 1000.0f;
+        DialogueBox* diabox;
+        float        speed = 1000.0f;
 
-private:
-    void                   OnMaxSpeed() override;
-    void                   SmashLogicHoriz() override;
-    void                   SmashLogicVerti() override;
-    void                   MovementControls(float fDeltaTime) override;
-    void                   GoHome();
-    static constexpr float SMASH_SPEED  = 100.0f;
-    static constexpr float JUMP_SPEED   = 400.0f;
-    static constexpr float SPEED_REWARD = 40.0f;
-};
-}
+    private:
+        void                   OnMaxSpeed() override;
+        void                   SmashLogicHoriz() override;
+        void                   SmashLogicVerti() override;
+        void                   MovementControls(float fDeltaTime) override;
+        void                   GoHome();
+        static constexpr float SMASH_SPEED  = 100.0f;
+        static constexpr float JUMP_SPEED   = 400.0f;
+        static constexpr float SPEED_REWARD = 40.0f;
+    };
+} // namespace cd

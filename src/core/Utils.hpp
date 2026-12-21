@@ -39,15 +39,18 @@
     (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S) ||                                \
      CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.2))
 
+inline constexpr int TYPICAL_WIDTH  = 667;
+inline constexpr int TYPICAL_HEIGHT = 500;
+
 namespace cd
 {
-template <typename T> std::string ToString(const T& x)
-{
-    std::stringstream ss;
-    ss << x;
-    return ss.str();
-}
-}
+    template <typename T> std::string ToString(const T& x)
+    {
+        std::stringstream ss;
+        ss << x;
+        return ss.str();
+    }
+} // namespace cd
 
 // bool IsCollidingRecVec(Rectangle                x,
 //                        const std::vector<Tile>& rects,

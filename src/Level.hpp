@@ -21,37 +21,37 @@
 
 namespace cd
 {
-struct Tile
-{
-    char      type;
-    Rectangle rect;
-    int       status = -1;
-    float     timer  = 0.0f;
-};
+    struct Tile
+    {
+        char      type;
+        Rectangle rect;
+        int       status = -1;
+        float     timer  = 0.0f;
+    };
 
-class Level
-{
-public:
-    Level(const std::string& path, const std::string& dialogPath = "");
-    std::vector<Tile>& GetMap();
-    std::string        GetDialog(int idx);
-    bool               TouchingSolid(const Rectangle& rect);
-    bool               Touching(const Rectangle& rect, char type);
-    Tile*              LocateTouching(const Rectangle& rect, char type);
-    Enemy*             LocateEnemyTouching(const Rectangle& rect);
-    int currentCoins = 0;
-    int                numCoins = 0;
-    float speedRewardAccumed = 0.0f;
-    std::vector<std::unique_ptr<NPC>>   npcs;
-    std::vector<std::unique_ptr<Enemy>> enemies;
-    float                               minX = 9999.0f; // big number
-    float                               maxX = 0.0f;
-    float                               minY = 9999.0f;
-    float                               maxY = 0.0f;
+    class Level
+    {
+    public:
+        Level(const std::string& path, const std::string& dialogPath = "");
+        std::vector<Tile>& GetMap();
+        std::string        GetDialog(int idx);
+        bool               TouchingSolid(const Rectangle& rect);
+        bool               Touching(const Rectangle& rect, char type);
+        Tile*              LocateTouching(const Rectangle& rect, char type);
+        Enemy*             LocateEnemyTouching(const Rectangle& rect);
+        int                currentCoins       = 0;
+        int                numCoins           = 0;
+        float              speedRewardAccumed = 0.0f;
+        std::vector<std::unique_ptr<NPC>>   npcs;
+        std::vector<std::unique_ptr<Enemy>> enemies;
+        float                               minX = 9999.0f; // big number
+        float                               maxX = 0.0f;
+        float                               minY = 9999.0f;
+        float                               maxY = 0.0f;
 
-private:
-    std::vector<std::string> dialog;
-    std::vector<Tile>        map;
-    static constexpr int     CELL_SIZE = 50;
-};
-}
+    private:
+        std::vector<std::string> dialog;
+        std::vector<Tile>        map;
+        static constexpr int     CELL_SIZE = 50;
+    };
+} // namespace cd

@@ -18,9 +18,6 @@
 
 #include "core/pch.hpp"
 
-constexpr int TYPICAL_WIDTH  = 667;
-constexpr int TYPICAL_HEIGHT = 500;
-
 static float ZoomFactor()
 {
     int width  = GetScreenWidth();
@@ -42,85 +39,90 @@ static float ZoomFactor()
 namespace cd
 {
 
-// plan: multi-level platformer?
-
-void MainApp::OnCreate()
-{
-
-    camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
-    camera.target   = {player->GetHitbox().x + player->GetHitbox().width / 2.0f,
-                       player->GetHitbox().y + player->GetHitbox().height / 2.0f};
-    camera.rotation = 0.0f;
-    camera.zoom     = 2.0f;
-    resources->player = player.get();
-    resources->OnCreate();
-    player->resources  = resources.get();
-    player->diabox    = diabox.get();
-    diabox->resources = resources.get();
-    player->OnCreate();
-    mainMenu->OnCreate();
-    SetTargetFPS(120);
-}
-void MainApp::OnUpdate(float fDeltaTime)
-{
-    if (!mainMenu->inMainMenu)
+    void MainApp::OnCreate()
     {
-        player->OnUpdate(fDeltaTime);
-        resources->OnUpdate(fDeltaTime);
-        diabox->OnUpdate(fDeltaTime);
 
-        camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
-        camera.target = {player->GetHitbox().x +
-                                 player->GetHitbox().width / 2.0f,
-                         player->GetHitbox().y +
-                                 player->GetHitbox().height / 2.0f};
+        camera.offset     = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
+        camera.target     = {player->GetHitbox().x +
+                                     player->GetHitbox().width / 2.0f,
+                             player->GetHitbox().y +
+                                     player->GetHitbox().height / 2.0f};
+        camera.rotation   = 0.0f;
+        camera.zoom       = 2.0f;
+        resources->player = player.get();
+        resources->OnCreate();
+        player->resources = resources.get();
+        player->diabox    = diabox.get();
+        diabox->resources = resources.get();
+        player->OnCreate();
+        mainMenu->OnCreate();
+        SetTargetFPS(120);
     }
-    else
+    void MainApp::OnUpdate(float fDeltaTime)
     {
-        mainMenu->OnUpdate(fDeltaTime);
-    }
-}
-void MainApp::OnDraw()
-{
-    ClearBackground(DARKGRAY);
-    if (!mainMenu->inMainMenu)
-    {
-        camera.zoom = 2.0f * ZoomFactor();
-        BeginMode2D(camera);
-        player->OnDraw();
-        resources->OnDraw();
-        EndMode2D();
-        diabox->OnDraw();
-        DrawText((ToString(resources->GetCoins()) + std::string("/") +
-                  ToString(resources->NumCoins()) + " coins")
-                         .c_str(),
-                 0,
-                 40,
-                 30,
-                 BLACK);
-        DrawText((std::string("Level ") +
-                  ToString(resources->CurrentLevel() + 1))
-                         .c_str(),
-                 0,
-                 70,
-                 30,
-                 BLACK);
-        if (resources->debugMode)
+        if (!mainMenu->inMainMenu)
         {
-            DrawText("Debug Mode", 0, 100, 30, BLACK);
+            player->OnUpdate(fDeltaTime);
+            resources->OnUpdate(fDeltaTime);
+            diabox->OnUpdate(fDeltaTime);
+
+            // if(IsWindowResized())
+            //{
+            // camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight()
+            // / 2.0f};
+            // }
+            camera.target = {player->GetHitbox().x +
+                                     player->GetHitbox().width / 2.0f,
+                             player->GetHitbox().y +
+                                     player->GetHitbox().height / 2.0f};
+        }
+        else
+        {
+            mainMenu->virtMouse = virtMouse;
+            mainMenu->OnUpdate(fDeltaTime);
         }
     }
-    else
+    void MainApp::OnDraw()
     {
-        mainMenu->OnDraw();
+        ClearBackground(DARKGRAY);
+        if (!mainMenu->inMainMenu)
+        {
+            // camera.zoom = 2.0f * ZoomFactor();
+            BeginMode2D(camera);
+            player->OnDraw();
+            resources->OnDraw();
+            EndMode2D();
+            diabox->OnDraw();
+            DrawText((ToString(resources->GetCoins()) + std::string("/") +
+                      ToString(resources->NumCoins()) + " coins")
+                             .c_str(),
+                     0,
+                     40,
+                     30,
+                     BLACK);
+            DrawText((std::string("Level ") +
+                      ToString(resources->CurrentLevel() + 1))
+                             .c_str(),
+                     0,
+                     70,
+                     30,
+                     BLACK);
+            if (resources->debugMode)
+            {
+                DrawText("Debug Mode", 0, 100, 30, BLACK);
+            }
+        }
+        else
+        {
+            mainMenu->OnDraw();
+        }
+        DrawFPS(0, 0);
     }
-    DrawFPS(0, 0);
-}
-void MainApp::OnDestroy()
-{
-    resources->OnDestroy();
-}
-}
+    void MainApp::OnDestroy()
+    {
+        resources->OnDestroy();
+    }
+} // namespace cd
 
 namespace fs = std::filesystem;
 
@@ -136,16 +138,17 @@ int main(int argc, char** argv)
         fs::current_path(exeDir);
         // std::cout << "Executable Directory: " << exeDir << '\n';
     }
-#else
-// clang-format off
-    EM_ASM({
-    // very temp
-        const srcLink = document.createElement("a");
-        srcLink.textContent = "See the source code!";
-        srcLink.setAttribute("href", "https://github.com/LambBread/platformer-game");
-        document.body.prepend(srcLink);
-    });
-// clang-format on
+// #else
+//// clang-format off
+//    EM_ASM({
+//    // very temp
+//        const srcLink = document.createElement("a");
+//        srcLink.textContent = "See the source code!";
+//        srcLink.setAttribute("href",
+//        "https://github.com/LambBread/platformer-game");
+//        document.body.prepend(srcLink);
+//    });
+//// clang-format on
 #endif
     cd::MainApp app;
     app.Run(TYPICAL_WIDTH, TYPICAL_HEIGHT, "Cube Dungeon");

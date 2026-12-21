@@ -15,27 +15,27 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #pragma once
+#include "DialogueBox.hpp"
 #include "Level.hpp"
 #include "MainMenu.hpp"
 #include "Player.hpp"
 #include "Resources.hpp"
-#include "DialogueBox.hpp"
 #include "core/pch.hpp"
 namespace cd
 {
-class MainApp : public App
-{
-public:
-    void OnCreate() override;
-    void OnUpdate(float fDeltaTime) override;
-    void OnDraw() override;
-    void OnDestroy() override;
+    class MainApp : public App
+    {
+    public:
+        void OnCreate() override;
+        void OnUpdate(float fDeltaTime) override;
+        void OnDraw() override;
+        void OnDestroy() override;
 
-private:
-    std::unique_ptr<MainMenu>  mainMenu  = std::make_unique<MainMenu>();
-    std::unique_ptr<Resources> resources = std::make_unique<Resources>();
-    std::unique_ptr<DialogueBox>   diabox   = std::make_unique<DialogueBox>();
-    std::unique_ptr<Player>    player    = std::make_unique<Player>();
-    Camera2D                   camera    = {0};
-};
-}
+    private:
+        std::unique_ptr<MainMenu>    mainMenu  = std::make_unique<MainMenu>();
+        std::unique_ptr<Resources>   resources = std::make_unique<Resources>();
+        std::unique_ptr<DialogueBox> diabox = std::make_unique<DialogueBox>();
+        std::unique_ptr<Player>      player = std::make_unique<Player>();
+        Camera2D                     camera = {0};
+    };
+} // namespace cd

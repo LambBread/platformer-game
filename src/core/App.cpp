@@ -17,20 +17,50 @@
 #include "pch.hpp"
 namespace cd
 {
-void App::Run(int width, int height, const std::string& title)
-{
-    OnBeforeCreate();
-    InitWindow(width, height, title.c_str());
-    OnCreate();
-    while (!WindowShouldClose())
+    void App::Run(int width, int height, const std::string& title)
     {
-        OnUpdate(GetFrameTime());
-        BeginDrawing();
-        OnDraw();
-        EndDrawing();
+        OnBeforeCreate();
+        InitWindow(width, height, title.c_str());
+        OnCreate();
+        RenderTexture2D target = LoadRenderTexture(width, height);
+        while (!WindowShouldClose())
+        {
+            int winWidth  = GetScreenWidth();
+            int winHeight = GetScreenHeight();
+
+            float   scale      = fminf(static_cast<float>(winWidth) /
+                                        static_cast<float>(width),
+                                static_cast<float>(winHeight) /
+                                        static_cast<float>(height));
+            float   destWidth  = static_cast<float>(width) * scale;
+            float   destHeight = static_cast<float>(height) * scale;
+            float   destX = (static_cast<float>(winWidth) - destWidth) * 0.5f;
+            float   destY = (static_cast<float>(winHeight) - destHeight) * 0.5f;
+            Vector2 mouse = GetMousePosition();
+            virtMouse = {(mouse.x - destX) / scale, (mouse.y - destY) / scale};
+
+            OnUpdate(GetFrameTime());
+            BeginTextureMode(target);
+            OnDraw();
+            EndTextureMode();
+            BeginDrawing();
+            ClearBackground(BLACK);
+            Rectangle source = {0.0f,
+                                0.0f,
+                                static_cast<float>(target.texture.width),
+                                -static_cast<float>(target.texture.height)};
+            Rectangle dest   = {destX, destY, destWidth, destHeight};
+            DrawTexturePro(target.texture,
+                           source,
+                           dest,
+                           {0.0f, 0.0f},
+                           0.0f,
+                           WHITE);
+            EndDrawing();
+        }
+        OnDestroy();
+        UnloadRenderTexture(target);
+        CloseWindow();
+        OnAfterDestroy();
     }
-    OnDestroy();
-    CloseWindow();
-    OnAfterDestroy();
-}
-}
+} // namespace cd

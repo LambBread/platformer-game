@@ -20,106 +20,106 @@
 #include "core/pch.hpp"
 namespace cd
 {
-DialogueBox::DialogueBox()
-{
-    m_Enabled = false;
-}
-
-void DialogueBox::OnEnable()
-{
-    timer                  = 0.0f;
-    idx                    = -1;
-    displayed              = "";
-    waitingForConfirmation = false;
-    printedLines.clear();
-    int         numNewlines = 0;
-    std::string line;
-
-    for (const auto& letter : stringPrinted)
+    DialogueBox::DialogueBox()
     {
-        line.push_back(letter);
-        if (letter == '\n')
-        {
-            ++numNewlines;
-        }
-        if (numNewlines >= 3)
-        {
-            printedLines.push_back(line);
-            line.clear();
-            numNewlines = 0;
-        }
+        m_Enabled = false;
     }
-    printedLines.push_back(line);
-}
-void DialogueBox::OnDisable()
-{
-    waitingForConfirmation = false;
-}
-void DialogueBox::OnCreate()
-{
-}
 
-void DialogueBox::OnUpdate(float fDeltaTime)
-{
-    if (!m_Enabled && waitingForConfirmation)
+    void DialogueBox::OnEnable()
+    {
+        timer                  = 0.0f;
+        idx                    = -1;
+        displayed              = "";
+        waitingForConfirmation = false;
+        printedLines.clear();
+        int         numNewlines = 0;
+        std::string line;
+
+        for (const auto& letter : stringPrinted)
+        {
+            line.push_back(letter);
+            if (letter == '\n')
+            {
+                ++numNewlines;
+            }
+            if (numNewlines >= 3)
+            {
+                printedLines.push_back(line);
+                line.clear();
+                numNewlines = 0;
+            }
+        }
+        printedLines.push_back(line);
+    }
+    void DialogueBox::OnDisable()
     {
         waitingForConfirmation = false;
     }
-    if (!m_Enabled)
+    void DialogueBox::OnCreate()
     {
-        return;
     }
 
-    if (CD_PRESSING_Z && waitingForConfirmation)
+    void DialogueBox::OnUpdate(float fDeltaTime)
     {
-        if (lineIdx + 1 < printedLines.size())
+        if (!m_Enabled && waitingForConfirmation)
         {
-            ++lineIdx;
             waitingForConfirmation = false;
-            idx                    = -1;
-            displayed              = "";
         }
-        else
+        if (!m_Enabled)
         {
-            Disable();
-            lineIdx = 0;
+            return;
         }
-    }
 
-    timer += fDeltaTime;
-    if (timer >= INTERVAL)
-    {
-        timer = 0.0f;
-        ++idx;
-        if (idx < printedLines.at(lineIdx).size())
+        if (CD_PRESSING_Z && waitingForConfirmation)
         {
-            char printed = printedLines.at(lineIdx).at(idx);
-            displayed.push_back(printed);
-            if (printed != ' ' && printed != '\n')
+            if (lineIdx + 1 < printedLines.size())
             {
-                PlaySound(*(resources->GetSound(0)));
+                ++lineIdx;
+                waitingForConfirmation = false;
+                idx                    = -1;
+                displayed              = "";
+            }
+            else
+            {
+                Disable();
+                lineIdx = 0;
             }
         }
-        else
-        {
-            // m_Enabled = false;
-            waitingForConfirmation = true;
-        }
-        // else
-        //{
-        //     idx = -1;
-        //     displayed = "";
-        // }
-    }
-}
 
-void DialogueBox::OnDraw()
-{
-    if (!m_Enabled)
-    {
-        return;
+        timer += fDeltaTime;
+        if (timer >= INTERVAL)
+        {
+            timer = 0.0f;
+            ++idx;
+            if (idx < printedLines.at(lineIdx).size())
+            {
+                char printed = printedLines.at(lineIdx).at(idx);
+                displayed.push_back(printed);
+                if (printed != ' ' && printed != '\n')
+                {
+                    PlaySound(*(resources->GetSound(0)));
+                }
+            }
+            else
+            {
+                // m_Enabled = false;
+                waitingForConfirmation = true;
+            }
+            // else
+            //{
+            //     idx = -1;
+            //     displayed = "";
+            // }
+        }
     }
-    DrawRectangle(0, GetScreenHeight() - 150, GetScreenWidth(), 150, BLACK);
-    DrawText(displayed.c_str(), 30, GetScreenHeight() - 120, 30, WHITE);
-}
-}
+
+    void DialogueBox::OnDraw()
+    {
+        if (!m_Enabled)
+        {
+            return;
+        }
+        DrawRectangle(0, TYPICAL_HEIGHT - 150, TYPICAL_WIDTH, 150, BLACK);
+        DrawText(displayed.c_str(), 30, TYPICAL_HEIGHT - 120, 30, WHITE);
+    }
+} // namespace cd

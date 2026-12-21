@@ -16,18 +16,19 @@
  */
 #pragma once
 #include "pch.hpp"
-namespace cd {
-
-class App : public Layer
+namespace cd
 {
-public:
-    virtual ~App() override = default;
-    void Run(int width, int height, const std::string& title);
 
-protected:
-    App() = default;
-};
-}
+    class App : public Layer
+    {
+    public:
+        virtual ~App() override = default;
+        void Run(int width, int height, const std::string& title);
+
+    protected:
+        App() = default;
+    };
+} // namespace cd
 #define RAYAPP_MAIN(mainapp, width, height, title)                             \
     int main(int argc, char** argv)                                            \
     {                                                                          \

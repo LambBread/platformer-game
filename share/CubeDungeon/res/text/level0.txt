@@ -3,6 +3,10 @@ It must be somewhere in LEVEL 10.
 Now I can't go back to my house!
 I don't know how to climb ladders...
 
+Be careful of these tiles, 
+they send you back to the start
+of the level.
+
 I think I saw a coin near that ladder.
 I think you just have to try to get
 to the level of the ladder.

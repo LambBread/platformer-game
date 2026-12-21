@@ -20,163 +20,164 @@
 
 namespace cd
 {
-Level::Level(const std::string& path, const std::string& dialogPath)
-{
-    std::ifstream file(path);
-    if (!file.is_open())
+    Level::Level(const std::string& path, const std::string& dialogPath)
     {
-        std::cerr << "Unable to open file " << path << '\n';
-        return;
-    }
-
-    if (!dialogPath.empty())
-    {
-        std::ifstream dialogFile(dialogPath);
-        if (!dialogFile.is_open())
+        std::ifstream file(path);
+        if (!file.is_open())
         {
-            std::cerr << "Unable to open file " << dialogPath << '\n';
-            goto loadlev;
+            std::cerr << "Unable to open file " << path << '\n';
+            return;
         }
-        std::ostringstream ss;
-        ss << dialogFile.rdbuf();
-        std::string content = ss.str();
 
-        constexpr std::string_view DELIMITER = "\n\n";
-
-        auto splitView = std::views::split(content, DELIMITER);
-
-        for (auto&& part : splitView)
+        if (!dialogPath.empty())
         {
-            dialog.emplace_back(part.begin(), part.end());
-        }
-    }
+            std::ifstream dialogFile(dialogPath);
+            if (!dialogFile.is_open())
+            {
+                std::cerr << "Unable to open file " << dialogPath << '\n';
+                goto loadlev;
+            }
+            std::ostringstream ss;
+            ss << dialogFile.rdbuf();
+            std::string content = ss.str();
 
-    // evil goto
+            constexpr std::string_view DELIMITER = "\n\n";
+
+            auto splitView = std::views::split(content, DELIMITER);
+
+            for (auto&& part : splitView)
+            {
+                dialog.emplace_back(part.begin(), part.end());
+            }
+        }
+
+        // evil goto
 
 loadlev:
-    std::string line;
-    int         row            = 0;
-    int         numInteractive = -1;
-    // for (int i = 0; i < 5; ++i)
-    //{
-    //     enemies.push_back(std::make_unique<Enemy>());
-    // }
-    while (std::getline(file, line))
-    {
-        for (size_t col = 0; col < line.length(); ++col)
+        std::string line;
+        int         row            = 0;
+        int         numInteractive = -1;
+        // for (int i = 0; i < 5; ++i)
+        //{
+        //     enemies.push_back(std::make_unique<Enemy>());
+        // }
+        while (std::getline(file, line))
         {
-            char block = line.at(col);
-            if (block != ' ')
+            for (size_t col = 0; col < line.length(); ++col)
             {
-                Rectangle rect;
-                rect.x      = static_cast<float>(col * CELL_SIZE);
-                rect.y      = static_cast<float>(row * CELL_SIZE);
-                rect.width  = static_cast<float>(CELL_SIZE);
-                rect.height = static_cast<float>(CELL_SIZE);
-                if (rect.x <= minX)
+                char block = line.at(col);
+                if (block != ' ')
                 {
-                    minX = rect.x;
+                    Rectangle rect;
+                    rect.x      = static_cast<float>(col * CELL_SIZE);
+                    rect.y      = static_cast<float>(row * CELL_SIZE);
+                    rect.width  = static_cast<float>(CELL_SIZE);
+                    rect.height = static_cast<float>(CELL_SIZE);
+                    if (rect.x <= minX)
+                    {
+                        minX = rect.x;
+                    }
+                    if (rect.x >= maxX)
+                    {
+                        maxX = rect.x;
+                    }
+                    if (rect.y <= minY)
+                    {
+                        minY = rect.y;
+                    }
+                    if (rect.y >= maxY)
+                    {
+                        maxY = rect.y;
+                    }
+                    map.push_back(Tile{block, rect});
                 }
-                if (rect.x >= maxX)
+                if (block == 'c')
                 {
-                    maxX = rect.x;
+                    ++numCoins;
                 }
-                if (rect.y <= minY)
+                if (block == 'i')
                 {
-                    minY = rect.y;
+                    ++numInteractive;
+                    map.back().status = numInteractive;
+                    npcs.push_back(std::make_unique<NPC>());
+                    npcs.back()->GetHitbox().x = map.back().rect.x;
+                    npcs.back()->GetHitbox().y = map.back().rect.y;
                 }
-                if (rect.y >= maxY)
+                if (block == 'e')
                 {
-                    maxY = rect.y;
+                    enemies.push_back(std::make_unique<Enemy>());
+                    enemies.back()->GetHitbox().x = map.back().rect.x;
+                    enemies.back()->GetHitbox().y = map.back().rect.y;
                 }
-                map.push_back(Tile{block, rect});
             }
-            if (block == 'c')
+            ++row;
+        }
+        // std::cout << minX << " " << maxX << "\n";
+        // std::cout << minY << " " << maxY << "\n\n";
+    }
+
+    bool Level::TouchingSolid(const Rectangle& rect)
+    {
+        for (const auto& e : map)
+        {
+            if (CheckCollisionRecs(rect, e.rect) &&
+                (e.type == '#' || e.type == '!' || e.type == '<' ||
+                 e.type == '>' || e.type == '^' || e.type == 'v' ||
+                 e.type == 'k'))
             {
-                ++numCoins;
+                return true;
             }
-            if (block == 'i')
+        }
+        return false;
+    }
+    bool Level::Touching(const Rectangle& rect, char type)
+    {
+        for (const auto& e : map)
+        {
+            if (CheckCollisionRecs(rect, e.rect) && (e.type == type))
             {
-                ++numInteractive;
-                map.back().status = numInteractive;
-                npcs.push_back(std::make_unique<NPC>());
-                npcs.back()->GetHitbox().x = map.back().rect.x;
-                npcs.back()->GetHitbox().y = map.back().rect.y;
+                return true;
             }
-            if (block == 'e')
+        }
+        return false;
+    }
+
+    Tile* Level::LocateTouching(const Rectangle& rect, char type)
+    {
+        for (auto& tile : map)
+        {
+            if (CheckCollisionRecs(rect, tile.rect) && (tile.type == type))
             {
-                enemies.push_back(std::make_unique<Enemy>());
-                enemies.back()->GetHitbox().x = map.back().rect.x;
-                enemies.back()->GetHitbox().y = map.back().rect.y;
+                return &tile;
             }
         }
-        ++row;
+        // NOTE: null pointer!
+        return nullptr;
     }
-    // std::cout << minX << " " << maxX << "\n";
-    // std::cout << minY << " " << maxY << "\n\n";
-}
 
-bool Level::TouchingSolid(const Rectangle& rect)
-{
-    for (const auto& e : map)
+    Enemy* Level::LocateEnemyTouching(const Rectangle& rect)
     {
-        if (CheckCollisionRecs(rect, e.rect) &&
-            (e.type == '#' || e.type == '!' || e.type == '<' || e.type == '>' ||
-             e.type == '^' || e.type == 'v' || e.type == 'k'))
+        for (auto& enemy : enemies)
         {
-            return true;
+            if (CheckCollisionRecs(enemy->GetHitbox(), rect))
+            {
+                return enemy.get();
+            }
         }
+        return nullptr;
     }
-    return false;
-}
-bool Level::Touching(const Rectangle& rect, char type)
-{
-    for (const auto& e : map)
+
+    std::vector<Tile>& Level::GetMap()
     {
-        if (CheckCollisionRecs(rect, e.rect) && (e.type == type))
+        return map;
+    }
+
+    std::string Level::GetDialog(int idx)
+    {
+        if (idx >= dialog.size())
         {
-            return true;
+            return "";
         }
+        return dialog.at(idx);
     }
-    return false;
-}
-
-Tile* Level::LocateTouching(const Rectangle& rect, char type)
-{
-    for (auto& tile : map)
-    {
-        if (CheckCollisionRecs(rect, tile.rect) && (tile.type == type))
-        {
-            return &tile;
-        }
-    }
-    // NOTE: null pointer!
-    return nullptr;
-}
-
-Enemy* Level::LocateEnemyTouching(const Rectangle& rect)
-{
-    for (auto& enemy : enemies)
-    {
-        if (CheckCollisionRecs(enemy->GetHitbox(), rect))
-        {
-            return enemy.get();
-        }
-    }
-    return nullptr;
-}
-
-std::vector<Tile>& Level::GetMap()
-{
-    return map;
-}
-
-std::string Level::GetDialog(int idx)
-{
-    if (idx >= dialog.size())
-    {
-        return "";
-    }
-    return dialog.at(idx);
-}
-}
+} // namespace cd

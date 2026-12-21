@@ -20,53 +20,53 @@
 
 namespace cd
 {
-class Resources;
-struct Tile;
-class Entity : public Layer
-{
-public:
-    virtual ~Entity() = default;
-    virtual void      OnCreate() override;
-    virtual void      OnUpdate(float fDeltaTime) override;
-    virtual void      OnDraw() override;
-    virtual void      OnMaxSpeed() = 0;
-    inline Rectangle& GetHitbox()
+    class Resources;
+    struct Tile;
+    class Entity : public Layer
     {
-        return hitbox;
-    }
-    Resources* resources;
+    public:
+        virtual ~Entity() = default;
+        virtual void      OnCreate() override;
+        virtual void      OnUpdate(float fDeltaTime) override;
+        virtual void      OnDraw() override;
+        virtual void      OnMaxSpeed() = 0;
+        inline Rectangle& GetHitbox()
+        {
+            return hitbox;
+        }
+        Resources* resources;
 
-protected:
-    Entity()                                                  = default;
-    virtual void           SmashLogicHoriz()                  = 0;
-    virtual void           SmashLogicVerti()                  = 0;
-    virtual void           MovementControls(float fDeltaTime) = 0;
-    void                   Movement(float fDeltaTime);
-    void                   MoveAngle(float angle, float px);
-    bool                   NearWall();
-    bool                   NearLedge();
-    bool                   AboveFloor();
-    void                   ClearTileTouching(char                              tile,
-                                             const std::function<void(Tile&)>& func,
-                                             bool                              condition = true);
-    bool                   NearLeftWall();
-    bool                   NearRightWall();
-    bool                   NearLeftLedge();
-    bool                   NearRightLedge();
-    Rectangle              hitbox       = {100, 700, 40, 40};
-    Vector2                velocity     = {0};
-    bool                   hasLadderKey = false;
-    bool                   onGround     = false;
-    bool                   canWallJump  = true;
-    bool                   isBlinking   = false;
-    static constexpr float GRAVITY      = 700.0f;
-    static constexpr float FRICTION     = 6.0f;
-    static constexpr float VELOCITY_MAX = 2000.0f;
+    protected:
+        Entity()                                                  = default;
+        virtual void           SmashLogicHoriz()                  = 0;
+        virtual void           SmashLogicVerti()                  = 0;
+        virtual void           MovementControls(float fDeltaTime) = 0;
+        void                   Movement(float fDeltaTime);
+        void                   MoveAngle(float angle, float px);
+        bool                   NearWall();
+        bool                   NearLedge();
+        bool                   AboveFloor();
+        void                   ClearTileTouching(char                              tile,
+                                                 const std::function<void(Tile&)>& func,
+                                                 bool condition = true);
+        bool                   NearLeftWall();
+        bool                   NearRightWall();
+        bool                   NearLeftLedge();
+        bool                   NearRightLedge();
+        Rectangle              hitbox       = {100, 700, 40, 40};
+        Vector2                velocity     = {0};
+        bool                   hasLadderKey = false;
+        bool                   onGround     = false;
+        bool                   canWallJump  = true;
+        bool                   isBlinking   = false;
+        static constexpr float GRAVITY      = 700.0f;
+        static constexpr float FRICTION     = 6.0f;
+        static constexpr float VELOCITY_MAX = 2000.0f;
 
-private:
-    static constexpr float DISTANCE_CHECK = 5.0f;
-    static constexpr float BLINK_WAIT     = 5.0f;
-    static constexpr float BLINK_TIME     = 0.08f;
-    float                  blinkTimer     = 0.0f;
-};
-}
+    private:
+        static constexpr float DISTANCE_CHECK = 5.0f;
+        static constexpr float BLINK_WAIT     = 5.0f;
+        static constexpr float BLINK_TIME     = 0.08f;
+        float                  blinkTimer     = 0.0f;
+    };
+} // namespace cd

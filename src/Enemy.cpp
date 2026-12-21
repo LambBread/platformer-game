@@ -22,171 +22,174 @@
 
 namespace cd
 {
-void Enemy::OnCreate()
-{
-    Entity::OnCreate();
-    std::uniform_real_distribution<float> dist(800.0f, 1200.0f);
-    speed = dist(resources->gen);
-}
-
-void Enemy::RandomPosition(Level* lev)
-{
-    std::uniform_real_distribution<float> distX(lev->minX, lev->maxX);
-    std::uniform_real_distribution<float> distY(lev->minY, lev->maxY);
-    do
+    void Enemy::OnCreate()
     {
-        hitbox.x = distX(resources->gen);
-        hitbox.y = distY(resources->gen);
-    } while (lev->TouchingSolid(hitbox) || !AboveFloor());
-    // std::cout << "HEWWO " << hitbox.x << " " << hitbox.y << "\n";
-}
-
-void Enemy::SmashLogicVerti()
-{
-    if (velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)
-    {
-        ClearTileTouching('!', [&](Tile&) { velocity.y = 0.0f; });
-        ClearTileTouching('k',
-                          [&](Tile& tile)
-                          {
-                              velocity.y = 0.0f;
-                              tile.timer = 0.0f;
-                              tile.type  = 'K';
-                          });
-    }
-    if (velocity.y >= SMASH_SPEED)
-    {
-        ClearTileTouching('v', [&](Tile&) { velocity.y = 0.0f; });
-    }
-    if (velocity.y <= -SMASH_SPEED)
-    {
-        ClearTileTouching('^', [&](Tile&) { velocity.y = 0.0f; });
-    }
-}
-
-void Enemy::SmashLogicHoriz()
-{
-    if (velocity.x >= SMASH_SPEED || velocity.x <= -SMASH_SPEED)
-    {
-        ClearTileTouching('!', [&](Tile&) { velocity.x = 0.0f; });
-        ClearTileTouching('k',
-                          [&](Tile& tile)
-                          {
-                              velocity.x = 0.0f;
-                              tile.timer = 0.0f;
-                              tile.type  = 'K';
-                          });
-    }
-    if (velocity.x >= SMASH_SPEED)
-    {
-        ClearTileTouching('>', [&](Tile&) { velocity.x = 0.0f; });
-    }
-    if (velocity.x <= -SMASH_SPEED)
-    {
-        ClearTileTouching('<', [&](Tile&) { velocity.x = 0.0f; });
-    }
-}
-
-EnemyChoice Enemy::GetChoice()
-{
-    constexpr float DETECTION_RANGE = 110.0f;
-    constexpr float JUMP_DISTANCE   = 60.0f;
-    float           distanceX       = player->GetHitbox().x - hitbox.x;
-    float           absDistanceX    = std::abs(distanceX);
-
-    if (absDistanceX > DETECTION_RANGE)
-    {
-        return EnemyChoice::Idle;
+        Entity::OnCreate();
+        std::uniform_real_distribution<float> dist(800.0f, 1200.0f);
+        speed = dist(resources->gen);
     }
 
-    bool playerIsRight = (distanceX > 0);
-    bool isClosePlayer = (absDistanceX < JUMP_DISTANCE);
-
-    bool blockedLeft  = NearLeftWall() || NearLeftLedge();
-    bool blockedRight = NearRightWall() || NearRightLedge();
-
-    bool wantLeft = playerIsRight;
-    if (blockedLeft && blockedRight)
+    void Enemy::RandomPosition(Level* lev)
     {
-        return EnemyChoice::Jump;
-    }
-    if (wantLeft && blockedLeft && !blockedRight)
-    {
-        wantLeft = false;
-    }
-    else if (!wantLeft && blockedRight && !blockedLeft)
-    {
-        wantLeft = true;
-    }
-
-    bool shouldJump = isClosePlayer || (wantLeft ? blockedLeft : blockedRight);
-
-    if (shouldJump)
-    {
-        return playerIsRight ? EnemyChoice::JumpLeft
-                             : EnemyChoice::JumpRight; // jump away from player
-    }
-    return playerIsRight ? EnemyChoice::Left : EnemyChoice::Right; // run away
-}
-
-void Enemy::OnUpdate(float fDeltaTime)
-{
-    Entity::OnUpdate(fDeltaTime);
-
-    // std::uniform_int_distribution<int> dist(0, 5);
-    std::uniform_real_distribution<float> dist2(0.1f, 0.2f);
-    // if((player->GetHitbox().x - hitbox.x) > 40.0f)
-    //{
-    //     tempChoice = 1;
-    // }
-    // else if((player->GetHitbox().x - hitbox.x) < -40.0f)
-    //{
-    //     tempChoice = 2;
-    // }
-    if (dying)
-    {
-        deathTimer += fDeltaTime;
-        if (deathTimer >= DEATH_TIME)
+        std::uniform_real_distribution<float> distX(lev->minX, lev->maxX);
+        std::uniform_real_distribution<float> distY(lev->minY, lev->maxY);
+        do
         {
-            Disable();
+            hitbox.x = distX(resources->gen);
+            hitbox.y = distY(resources->gen);
+        } while (lev->TouchingSolid(hitbox) || !AboveFloor());
+        // std::cout << "HEWWO " << hitbox.x << " " << hitbox.y << "\n";
+    }
+
+    void Enemy::SmashLogicVerti()
+    {
+        if (velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)
+        {
+            ClearTileTouching('!', [&](Tile&) { velocity.y = 0.0f; });
+            ClearTileTouching('k',
+                              [&](Tile& tile)
+                              {
+                                  velocity.y = 0.0f;
+                                  tile.timer = 0.0f;
+                                  tile.type  = 'K';
+                              });
+        }
+        if (velocity.y >= SMASH_SPEED)
+        {
+            ClearTileTouching('v', [&](Tile&) { velocity.y = 0.0f; });
+        }
+        if (velocity.y <= -SMASH_SPEED)
+        {
+            ClearTileTouching('^', [&](Tile&) { velocity.y = 0.0f; });
         }
     }
-    timer += fDeltaTime;
-    if (timer >= waitTime)
-    {
-        timer         = 0.0f;
-        currentChoice = GetChoice();
-        // currentChoice = dist(resources->gen);
-        waitTime = dist2(resources->gen);
-    }
-}
 
-void Enemy::OnDraw()
-{
-    DrawTextureV(*resources->GetTexture(19),
-                 {hitbox.x, hitbox.y},
-                 ColorAlpha(WHITE, 1.0f - (deathTimer / DEATH_TIME)));
-}
+    void Enemy::SmashLogicHoriz()
+    {
+        if (velocity.x >= SMASH_SPEED || velocity.x <= -SMASH_SPEED)
+        {
+            ClearTileTouching('!', [&](Tile&) { velocity.x = 0.0f; });
+            ClearTileTouching('k',
+                              [&](Tile& tile)
+                              {
+                                  velocity.x = 0.0f;
+                                  tile.timer = 0.0f;
+                                  tile.type  = 'K';
+                              });
+        }
+        if (velocity.x >= SMASH_SPEED)
+        {
+            ClearTileTouching('>', [&](Tile&) { velocity.x = 0.0f; });
+        }
+        if (velocity.x <= -SMASH_SPEED)
+        {
+            ClearTileTouching('<', [&](Tile&) { velocity.x = 0.0f; });
+        }
+    }
 
-void Enemy::MovementControls(float fDeltaTime)
-{
-    if (currentChoice == EnemyChoice::Left ||
-        currentChoice == EnemyChoice::JumpLeft)
+    EnemyChoice Enemy::GetChoice()
     {
-        velocity.x += -speed * fDeltaTime;
+        constexpr float DETECTION_RANGE = 110.0f;
+        constexpr float JUMP_DISTANCE   = 60.0f;
+        float           distanceX       = player->GetHitbox().x - hitbox.x;
+        float           absDistanceX    = std::abs(distanceX);
+
+        if (absDistanceX > DETECTION_RANGE)
+        {
+            return EnemyChoice::Idle;
+        }
+
+        bool playerIsRight = (distanceX > 0);
+        bool isClosePlayer = (absDistanceX < JUMP_DISTANCE);
+
+        bool blockedLeft  = NearLeftWall() || NearLeftLedge();
+        bool blockedRight = NearRightWall() || NearRightLedge();
+
+        bool wantLeft = playerIsRight;
+        if (blockedLeft && blockedRight)
+        {
+            return EnemyChoice::Jump;
+        }
+        if (wantLeft && blockedLeft && !blockedRight)
+        {
+            wantLeft = false;
+        }
+        else if (!wantLeft && blockedRight && !blockedLeft)
+        {
+            wantLeft = true;
+        }
+
+        bool shouldJump =
+                isClosePlayer || (wantLeft ? blockedLeft : blockedRight);
+
+        if (shouldJump)
+        {
+            return playerIsRight
+                           ? EnemyChoice::JumpLeft
+                           : EnemyChoice::JumpRight; // jump away from player
+        }
+        return playerIsRight ? EnemyChoice::Left
+                             : EnemyChoice::Right; // run away
     }
-    if (currentChoice == EnemyChoice::Right ||
-        currentChoice == EnemyChoice::JumpRight)
+
+    void Enemy::OnUpdate(float fDeltaTime)
     {
-        velocity.x += speed * fDeltaTime;
+        Entity::OnUpdate(fDeltaTime);
+
+        // std::uniform_int_distribution<int> dist(0, 5);
+        std::uniform_real_distribution<float> dist2(0.1f, 0.2f);
+        // if((player->GetHitbox().x - hitbox.x) > 40.0f)
+        //{
+        //     tempChoice = 1;
+        // }
+        // else if((player->GetHitbox().x - hitbox.x) < -40.0f)
+        //{
+        //     tempChoice = 2;
+        // }
+        if (dying)
+        {
+            deathTimer += fDeltaTime;
+            if (deathTimer >= DEATH_TIME)
+            {
+                Disable();
+            }
+        }
+        timer += fDeltaTime;
+        if (timer >= waitTime)
+        {
+            timer         = 0.0f;
+            currentChoice = GetChoice();
+            // currentChoice = dist(resources->gen);
+            waitTime = dist2(resources->gen);
+        }
     }
-    if ((currentChoice == EnemyChoice::Jump ||
-         currentChoice == EnemyChoice::JumpLeft ||
-         currentChoice == EnemyChoice::JumpRight) &&
-        onGround)
+
+    void Enemy::OnDraw()
     {
-        velocity.y = -JUMP_SPEED;
-        onGround   = false;
+        DrawTextureV(*resources->GetTexture(19),
+                     {hitbox.x, hitbox.y},
+                     ColorAlpha(WHITE, 1.0f - (deathTimer / DEATH_TIME)));
     }
-}
-}
+
+    void Enemy::MovementControls(float fDeltaTime)
+    {
+        if (currentChoice == EnemyChoice::Left ||
+            currentChoice == EnemyChoice::JumpLeft)
+        {
+            velocity.x += -speed * fDeltaTime;
+        }
+        if (currentChoice == EnemyChoice::Right ||
+            currentChoice == EnemyChoice::JumpRight)
+        {
+            velocity.x += speed * fDeltaTime;
+        }
+        if ((currentChoice == EnemyChoice::Jump ||
+             currentChoice == EnemyChoice::JumpLeft ||
+             currentChoice == EnemyChoice::JumpRight) &&
+            onGround)
+        {
+            velocity.y = -JUMP_SPEED;
+            onGround   = false;
+        }
+    }
+} // namespace cd

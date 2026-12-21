@@ -18,26 +18,26 @@
 #include "core/pch.hpp"
 namespace cd
 {
-class Resources;
-class DialogueBox : public Layer
-{
-public:
-    DialogueBox();
-    void        OnEnable() override;
-    void        OnDisable() override;
-    void        OnCreate() override;
-    void        OnUpdate(float fDeltaTime) override;
-    void        OnDraw() override;
-    bool        waitingForConfirmation = false;
-    std::string stringPrinted = "Hello world\nHello world\nHello world";
-    Resources*  resources;
+    class Resources;
+    class DialogueBox : public Layer
+    {
+    public:
+        DialogueBox();
+        void        OnEnable() override;
+        void        OnDisable() override;
+        void        OnCreate() override;
+        void        OnUpdate(float fDeltaTime) override;
+        void        OnDraw() override;
+        bool        waitingForConfirmation = false;
+        std::string stringPrinted = "Hello world\nHello world\nHello world";
+        Resources*  resources;
 
-private:
-    std::vector<std::string> printedLines;
-    float                    timer = 0.0f;
-    std::string              displayed;
-    int                      idx      = -1;
-    int                      lineIdx  = 0;
-    static constexpr float   INTERVAL = 0.055f;
-};
-}
+    private:
+        std::vector<std::string> printedLines;
+        float                    timer = 0.0f;
+        std::string              displayed;
+        int                      idx      = -1;
+        int                      lineIdx  = 0;
+        static constexpr float   INTERVAL = 0.055f;
+    };
+} // namespace cd

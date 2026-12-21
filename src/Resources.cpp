@@ -15,153 +15,154 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include "Resources.hpp"
-#include "Player.hpp"
 
+#include "Player.hpp"
 #include "core/pch.hpp"
 
 namespace cd
 {
-void Resources::OnCreate()
-{
-    gen.seed(std::random_device{}());
-    InitAudioDevice();
-    m_Snds.push_back(LoadSound("res/snd/blip.wav"));
-    m_Snds.push_back(LoadSound("res/snd/coin.wav"));
-    m_Snds.push_back(LoadSound("res/snd/break.wav"));
-    m_Snds.push_back(LoadSound("res/snd/hurt.wav"));
-    m_Texs.push_back(LoadTexture("res/spr/tile.png"));
-    m_Texs.push_back(LoadTexture("res/spr/coin.png"));
-    m_Texs.push_back(LoadTexture("res/spr/next.png"));
-    m_Texs.push_back(LoadTexture("res/spr/prev.png"));
-    m_Texs.push_back(LoadTexture("res/spr/home.png"));
-    m_Texs.push_back(LoadTexture("res/spr/tile_cracked.png"));
-    m_Texs.push_back(LoadTexture("res/spr/tile_left.png"));
-    m_Texs.push_back(LoadTexture("res/spr/tile_right.png"));
-    m_Texs.push_back(LoadTexture("res/spr/shock.png"));
-    m_Texs.push_back(LoadTexture("res/spr/tile_down.png"));
-    m_Texs.push_back(LoadTexture("res/spr/tile_up.png"));
-    m_Texs.push_back(LoadTexture("res/spr/ladder.png"));
-    m_Texs.push_back(LoadTexture("res/spr/key_ladder.png"));
-    m_Texs.push_back(LoadTexture("res/spr/next_area.png"));
-    m_Texs.push_back(LoadTexture("res/spr/prev_area.png"));
-    m_Texs.push_back(LoadTexture("res/spr/player.png"));
-    m_Texs.push_back(LoadTexture("res/spr/mrcube.png"));
-    m_Texs.push_back(LoadTexture("res/spr/mscube.png"));
-    m_Texs.push_back(LoadTexture("res/spr/playerblink.png"));
-    m_Texs.push_back(LoadTexture("res/spr/enemy.png"));
+    void Resources::OnCreate()
+    {
+        gen.seed(std::random_device{}());
+        InitAudioDevice();
+        m_Snds.push_back(LoadSound("res/snd/blip.wav"));
+        m_Snds.push_back(LoadSound("res/snd/coin.wav"));
+        m_Snds.push_back(LoadSound("res/snd/break.wav"));
+        m_Snds.push_back(LoadSound("res/snd/hurt.wav"));
+        m_Texs.push_back(LoadTexture("res/spr/tile.png"));
+        m_Texs.push_back(LoadTexture("res/spr/coin.png"));
+        m_Texs.push_back(LoadTexture("res/spr/next.png"));
+        m_Texs.push_back(LoadTexture("res/spr/prev.png"));
+        m_Texs.push_back(LoadTexture("res/spr/home.png"));
+        m_Texs.push_back(LoadTexture("res/spr/tile_cracked.png"));
+        m_Texs.push_back(LoadTexture("res/spr/tile_left.png"));
+        m_Texs.push_back(LoadTexture("res/spr/tile_right.png"));
+        m_Texs.push_back(LoadTexture("res/spr/shock.png"));
+        m_Texs.push_back(LoadTexture("res/spr/tile_down.png"));
+        m_Texs.push_back(LoadTexture("res/spr/tile_up.png"));
+        m_Texs.push_back(LoadTexture("res/spr/ladder.png"));
+        m_Texs.push_back(LoadTexture("res/spr/key_ladder.png"));
+        m_Texs.push_back(LoadTexture("res/spr/next_area.png"));
+        m_Texs.push_back(LoadTexture("res/spr/prev_area.png"));
+        m_Texs.push_back(LoadTexture("res/spr/player.png"));
+        m_Texs.push_back(LoadTexture("res/spr/mrcube.png"));
+        m_Texs.push_back(LoadTexture("res/spr/mscube.png"));
+        m_Texs.push_back(LoadTexture("res/spr/playerblink.png"));
+        m_Texs.push_back(LoadTexture("res/spr/enemy.png"));
 
-    for (int i = 0; i < NUM_LEVELS; ++i)
-    {
-        m_Lvls.emplace_back(std::string("res/levels/level") + ToString(i) +
-                                    ".txt",
-                            std::string("res/text/level") + ToString(i) +
-                                    ".txt");
-        for (auto& enemy : m_Lvls.back().enemies)
+        for (int i = 0; i < NUM_LEVELS; ++i)
         {
-            enemy->resources = this;
-            enemy->player    = player;
-            enemy->OnCreate();
-            // enemy->RandomPosition(&m_Lvls.back());
-        }
-        for (auto& npc : m_Lvls.back().npcs)
-        {
-            npc->resources = this;
-            npc->OnCreate();
-        }
-    }
-}
-
-void Resources::OnDraw()
-{
-    for (auto& npc : GetLevel().npcs)
-    {
-        npc->OnDraw();
-    }
-    for (auto& enemy : GetLevel().enemies)
-    {
-        if (enemy->IsEnabled())
-        {
-            enemy->OnDraw();
-        }
-    }
-    std::unordered_map<char, int> tileMap = {{'#', 0},
-                                             {'c', 1},
-                                             {'@', 2},
-                                             {'p', 3},
-                                             {'!', 5},
-                                             {'<', 6},
-                                             {'>', 7},
-                                             {'x', 8},
-                                             {'v', 9},
-                                             {'^', 10},
-                                             {'l', 11},
-                                             {'L', 12},
-                                             {'$', 13},
-                                             {'%', 14},
-                                             {'k', 5}};
-    for (const auto& e : m_Lvls.at(level).GetMap())
-    {
-        for (const auto& [key, value] : tileMap)
-        {
-            if (e.type == key)
+            m_Lvls.emplace_back(std::string("res/levels/level") + ToString(i) +
+                                        ".txt",
+                                std::string("res/text/level") + ToString(i) +
+                                        ".txt");
+            for (auto& enemy : m_Lvls.back().enemies)
             {
-                DrawTextureV(m_Texs.at(value), {e.rect.x, e.rect.y}, WHITE);
+                enemy->resources = this;
+                enemy->player    = player;
+                enemy->OnCreate();
+                // enemy->RandomPosition(&m_Lvls.back());
             }
-            // if(e.type == 'i')
-            //{
-            //     DrawRectangleRec(e.rect, WHITE);
-            // }
+            for (auto& npc : m_Lvls.back().npcs)
+            {
+                npc->resources = this;
+                npc->OnCreate();
+            }
         }
     }
-}
 
-void Resources::OnUpdate(float fDeltaTime)
-{
-    for (auto& npc : GetLevel().npcs)
+    void Resources::OnDraw()
     {
-        npc->OnUpdate(fDeltaTime);
-    }
-    for (auto& enemy : GetLevel().enemies)
-    {
-        if (enemy->IsEnabled())
-        {
-            enemy->OnUpdate(fDeltaTime);
-        }
-    }
-    // ctrl+r or "Select" button
-    if ((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) ||
-        CD_GAMEPAD_IS_PRESSED(GAMEPAD_BUTTON_MIDDLE_LEFT) || IsKeyDown(KEY_O))
-    {
-        player->speed -= GetLevel().speedRewardAccumed;
-        GetLevel() =
-                Level(std::string("res/levels/level") + ToString(level) +
-                              ".txt",
-                      std::string("res/text/level") + ToString(level) + ".txt");
         for (auto& npc : GetLevel().npcs)
         {
-            npc->resources = this;
-            npc->OnCreate();
+            npc->OnDraw();
         }
         for (auto& enemy : GetLevel().enemies)
         {
-            enemy->player    = player;
-            enemy->resources = this;
-            enemy->OnCreate();
-            // enemy->RandomPosition(&GetLevel());
+            if (enemy->IsEnabled())
+            {
+                enemy->OnDraw();
+            }
+        }
+        std::unordered_map<char, int> tileMap = {{'#', 0},
+                                                 {'c', 1},
+                                                 {'@', 2},
+                                                 {'p', 3},
+                                                 {'!', 5},
+                                                 {'<', 6},
+                                                 {'>', 7},
+                                                 {'x', 8},
+                                                 {'v', 9},
+                                                 {'^', 10},
+                                                 {'l', 11},
+                                                 {'L', 12},
+                                                 {'$', 13},
+                                                 {'%', 14},
+                                                 {'k', 5}};
+        for (const auto& e : m_Lvls.at(level).GetMap())
+        {
+            for (const auto& [key, value] : tileMap)
+            {
+                if (e.type == key)
+                {
+                    DrawTextureV(m_Texs.at(value), {e.rect.x, e.rect.y}, WHITE);
+                }
+                // if(e.type == 'i')
+                //{
+                //     DrawRectangleRec(e.rect, WHITE);
+                // }
+            }
         }
     }
-}
 
-void Resources::OnDestroy()
-{
-    for (auto& snd : m_Snds)
+    void Resources::OnUpdate(float fDeltaTime)
     {
-        UnloadSound(snd);
+        for (auto& npc : GetLevel().npcs)
+        {
+            npc->OnUpdate(fDeltaTime);
+        }
+        for (auto& enemy : GetLevel().enemies)
+        {
+            if (enemy->IsEnabled())
+            {
+                enemy->OnUpdate(fDeltaTime);
+            }
+        }
+        // ctrl+r or "Select" button
+        if ((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) ||
+            CD_GAMEPAD_IS_PRESSED(GAMEPAD_BUTTON_MIDDLE_LEFT) ||
+            IsKeyDown(KEY_O))
+        {
+            player->speed -= GetLevel().speedRewardAccumed;
+            GetLevel() = Level(std::string("res/levels/level") +
+                                       ToString(level) + ".txt",
+                               std::string("res/text/level") + ToString(level) +
+                                       ".txt");
+            for (auto& npc : GetLevel().npcs)
+            {
+                npc->resources = this;
+                npc->OnCreate();
+            }
+            for (auto& enemy : GetLevel().enemies)
+            {
+                enemy->player    = player;
+                enemy->resources = this;
+                enemy->OnCreate();
+                // enemy->RandomPosition(&GetLevel());
+            }
+        }
     }
-    for (auto& tex : m_Texs)
+
+    void Resources::OnDestroy()
     {
-        UnloadTexture(tex);
+        for (auto& snd : m_Snds)
+        {
+            UnloadSound(snd);
+        }
+        for (auto& tex : m_Texs)
+        {
+            UnloadTexture(tex);
+        }
+        CloseAudioDevice();
     }
-    CloseAudioDevice();
-}
-}
+} // namespace cd
