@@ -14,17 +14,17 @@
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-#include "Textbox.hpp"
+#include "DialogueBox.hpp"
 
 #include "Resources.hpp"
 #include "core/pch.hpp"
 
-Textbox::Textbox()
+DialogueBox::DialogueBox()
 {
     m_Enabled = false;
 }
 
-void Textbox::OnEnable()
+void DialogueBox::OnEnable()
 {
     timer                  = 0.0f;
     idx                    = -1;
@@ -50,15 +50,15 @@ void Textbox::OnEnable()
     }
     printedLines.push_back(line);
 }
-void Textbox::OnDisable()
+void DialogueBox::OnDisable()
 {
     waitingForConfirmation = false;
 }
-void Textbox::OnCreate()
+void DialogueBox::OnCreate()
 {
 }
 
-void Textbox::OnUpdate(float fDeltaTime)
+void DialogueBox::OnUpdate(float fDeltaTime)
 {
     if (!m_Enabled && waitingForConfirmation)
     {
@@ -112,7 +112,7 @@ void Textbox::OnUpdate(float fDeltaTime)
     }
 }
 
-void Textbox::OnDraw()
+void DialogueBox::OnDraw()
 {
     if (!m_Enabled)
     {

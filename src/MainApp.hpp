@@ -19,7 +19,7 @@
 #include "MainMenu.hpp"
 #include "Player.hpp"
 #include "Resources.hpp"
-#include "Textbox.hpp"
+#include "DialogueBox.hpp"
 #include "core/pch.hpp"
 
 class MainApp : public App
@@ -33,7 +33,7 @@ public:
 private:
     std::unique_ptr<MainMenu>  mainMenu  = std::make_unique<MainMenu>();
     std::unique_ptr<Resources> resources = std::make_unique<Resources>();
-    std::unique_ptr<Textbox>   textbox   = std::make_unique<Textbox>();
+    std::unique_ptr<DialogueBox>   diabox   = std::make_unique<DialogueBox>();
     std::unique_ptr<Player>    player    = std::make_unique<Player>();
     Camera2D                   camera    = {0};
 };

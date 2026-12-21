@@ -53,8 +53,8 @@ void MainApp::OnCreate()
     resources->player = player.get();
     resources->OnCreate();
     player->resources  = resources.get();
-    player->textbox    = textbox.get();
-    textbox->resources = resources.get();
+    player->diabox    = diabox.get();
+    diabox->resources = resources.get();
     player->OnCreate();
     mainMenu->OnCreate();
     SetTargetFPS(120);
@@ -65,7 +65,7 @@ void MainApp::OnUpdate(float fDeltaTime)
     {
         player->OnUpdate(fDeltaTime);
         resources->OnUpdate(fDeltaTime);
-        textbox->OnUpdate(fDeltaTime);
+        diabox->OnUpdate(fDeltaTime);
 
         camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
         camera.target = {player->GetHitbox().x +
@@ -88,7 +88,7 @@ void MainApp::OnDraw()
         player->OnDraw();
         resources->OnDraw();
         EndMode2D();
-        textbox->OnDraw();
+        diabox->OnDraw();
         DrawText((ToString(resources->GetCoins()) + std::string("/") +
                   ToString(resources->NumCoins()) + " coins")
                          .c_str(),

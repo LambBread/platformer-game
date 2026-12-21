@@ -17,10 +17,10 @@
 #pragma once
 #include "core/pch.hpp"
 class Resources;
-class Textbox : public Layer
+class DialogueBox : public Layer
 {
 public:
-    Textbox();
+    DialogueBox();
     void        OnEnable() override;
     void        OnDisable() override;
     void        OnCreate() override;

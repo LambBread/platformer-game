@@ -6,13 +6,18 @@ I don't know how to climb ladders...
 I think I saw a coin near that ladder.
 I think you just have to try to get
 to the level of the ladder.
-
-Press Z to interact with people!
-Wait, you already know that.
+Try jumping into the ledge near it!
 
 If you get stuck, press R!
 If you want to completely retry,
 press Ctrl+R or O.
 
+Press Z to interact with people!
+Wait, you already know that.
+Press Z to exit and continue dialogue.
+Like this!
+
 To reach the next level, you must have
 all the coins in the level.
+Jump into the red circle with the arrow
+when you have all the coins.

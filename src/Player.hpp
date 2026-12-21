@@ -16,7 +16,7 @@
  */
 #pragma once
 #include "Entity.hpp"
-#include "Textbox.hpp"
+#include "DialogueBox.hpp"
 #include "core/pch.hpp"
 
 struct Tile;
@@ -27,7 +27,7 @@ public:
     void OnCreate() override;
     void OnUpdate(float fDeltaTime) override;
 
-    Textbox* textbox;
+    DialogueBox* diabox;
     float                  speed        = 1000.0f;
 
 private:

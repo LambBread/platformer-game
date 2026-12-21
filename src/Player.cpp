@@ -226,15 +226,15 @@ void Player::MovementControls(float fDeltaTime)
         resources->GetLevel().speedRewardAccumed += SPEED_REWARD;
         //std::cout << resources->GetLevel().speedRewardAccumed << '\n';
     }
-    if (CD_PRESSING_Z && !textbox->waitingForConfirmation &&
+    if (CD_PRESSING_Z && !diabox->waitingForConfirmation &&
         resources->GetLevel().Touching(hitbox, 'i'))
     {
         auto* ptr = resources->GetLevel().LocateTouching(hitbox, 'i');
         if (ptr != nullptr)
         {
-            textbox->stringPrinted =
+            diabox->stringPrinted =
                     resources->GetLevel().GetDialog(ptr->status);
-            textbox->Enable();
+            diabox->Enable();
         }
     }
     ClearTileTouching('c',
