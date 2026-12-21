@@ -19,6 +19,7 @@ namespace cd
 {
     void App::Run(int width, int height, const std::string& title)
     {
+        SetConfigFlags(FLAG_WINDOW_RESIZABLE);
         OnBeforeCreate();
         InitWindow(width, height, title.c_str());
         OnCreate();

@@ -18,31 +18,31 @@
 
 #include "core/pch.hpp"
 
-static float ZoomFactor()
-{
-    int width  = GetScreenWidth();
-    int height = GetScreenHeight();
-    if (width <= 0 || height <= 0)
-    {
-        return 1.0f;
-    }
-
-    double scaleX =
-            static_cast<float>(width) / static_cast<float>(TYPICAL_WIDTH);
-    double scaleY =
-            static_cast<float>(height) / static_cast<float>(TYPICAL_HEIGHT);
-
-    return (width <= TYPICAL_WIDTH && height <= TYPICAL_HEIGHT)
-                   ? 1.0f
-                   : (std::min(scaleX, scaleY) * 1.0f);
-}
+//static float ZoomFactor()
+//{
+//    int width  = GetScreenWidth();
+//    int height = GetScreenHeight();
+//    if (width <= 0 || height <= 0)
+//    {
+//        return 1.0f;
+//    }
+//
+//    double scaleX =
+//            static_cast<float>(width) / static_cast<float>(TYPICAL_WIDTH);
+//    double scaleY =
+//            static_cast<float>(height) / static_cast<float>(TYPICAL_HEIGHT);
+//
+//    return (width <= TYPICAL_WIDTH && height <= TYPICAL_HEIGHT)
+//                   ? 1.0f
+//                   : (std::min(scaleX, scaleY) * 1.0f);
+//}
 namespace cd
 {
 
     void MainApp::OnCreate()
     {
 
-        camera.offset     = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
+        camera.offset     = {TYPICAL_WIDTH / 2.0f, TYPICAL_HEIGHT / 2.0f};
         camera.target     = {player->GetHitbox().x +
                                      player->GetHitbox().width / 2.0f,
                              player->GetHitbox().y +
@@ -68,7 +68,7 @@ namespace cd
 
             // if(IsWindowResized())
             //{
-            // camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight()
+            //camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight()
             // / 2.0f};
             // }
             camera.target = {player->GetHitbox().x +
