@@ -18,7 +18,8 @@
 
 #include "Resources.hpp"
 #include "core/pch.hpp"
-
+namespace cd
+{
 void NPC::OnCreate()
 {
     std::uniform_int_distribution dist(15, 17);
@@ -28,4 +29,5 @@ void NPC::OnCreate()
 void NPC::OnDraw()
 {
     DrawTextureV(*(resources->GetTexture(type)), {hitbox.x, hitbox.y}, WHITE);
+}
 }

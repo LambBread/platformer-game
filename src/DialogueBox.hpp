@@ -16,6 +16,8 @@
  */
 #pragma once
 #include "core/pch.hpp"
+namespace cd
+{
 class Resources;
 class DialogueBox : public Layer
 {
@@ -38,3 +40,4 @@ private:
     int                      lineIdx  = 0;
     static constexpr float   INTERVAL = 0.055f;
 };
+}

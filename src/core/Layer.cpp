@@ -15,6 +15,8 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include "pch.hpp"
+namespace cd
+{
 void Layer::OnBeforeCreate()
 {
 }
@@ -51,4 +53,5 @@ void Layer::Disable()
 {
     OnDisable();
     m_Enabled = false;
+}
 }

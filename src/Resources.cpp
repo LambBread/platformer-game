@@ -19,6 +19,8 @@
 
 #include "core/pch.hpp"
 
+namespace cd
+{
 void Resources::OnCreate()
 {
     gen.seed(std::random_device{}());
@@ -161,4 +163,5 @@ void Resources::OnDestroy()
         UnloadTexture(tex);
     }
     CloseAudioDevice();
+}
 }

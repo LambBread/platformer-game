@@ -18,6 +18,8 @@
 
 #include "core/pch.hpp"
 
+namespace cd
+{
 Level::Level(const std::string& path, const std::string& dialogPath)
 {
     std::ifstream file(path);
@@ -176,4 +178,5 @@ std::string Level::GetDialog(int idx)
         return "";
     }
     return dialog.at(idx);
+}
 }

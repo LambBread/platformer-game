@@ -16,6 +16,8 @@
  */
 #pragma once
 #include "pch.hpp"
+namespace cd {
+
 class App : public Layer
 {
 public:
@@ -25,6 +27,7 @@ public:
 protected:
     App() = default;
 };
+}
 #define RAYAPP_MAIN(mainapp, width, height, title)                             \
     int main(int argc, char** argv)                                            \
     {                                                                          \

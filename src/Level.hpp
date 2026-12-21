@@ -19,6 +19,8 @@
 #include "NPC.hpp"
 #include "core/pch.hpp"
 
+namespace cd
+{
 struct Tile
 {
     char      type;
@@ -52,3 +54,4 @@ private:
     std::vector<Tile>        map;
     static constexpr int     CELL_SIZE = 50;
 };
+}

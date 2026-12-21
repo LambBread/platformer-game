@@ -15,6 +15,8 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include "pch.hpp"
+namespace cd
+{
 void App::Run(int width, int height, const std::string& title)
 {
     OnBeforeCreate();
@@ -30,4 +32,5 @@ void App::Run(int width, int height, const std::string& title)
     OnDestroy();
     CloseWindow();
     OnAfterDestroy();
+}
 }

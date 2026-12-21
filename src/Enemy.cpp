@@ -20,6 +20,8 @@
 #include "Player.hpp"
 #include "Resources.hpp"
 
+namespace cd
+{
 void Enemy::OnCreate()
 {
     Entity::OnCreate();
@@ -186,4 +188,5 @@ void Enemy::MovementControls(float fDeltaTime)
         velocity.y = -JUMP_SPEED;
         onGround   = false;
     }
+}
 }

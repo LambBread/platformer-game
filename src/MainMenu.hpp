@@ -17,6 +17,8 @@
 #pragma once
 #include "core/pch.hpp"
 
+namespace cd
+{
 class MainMenu : public Layer
 {
 public:
@@ -51,3 +53,4 @@ private:
      * -----------
      */
 };
+}

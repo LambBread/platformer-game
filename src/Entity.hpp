@@ -18,6 +18,8 @@
 // #include "Resources.hpp"
 #include "core/pch.hpp"
 
+namespace cd
+{
 class Resources;
 struct Tile;
 class Entity : public Layer
@@ -67,3 +69,4 @@ private:
     static constexpr float BLINK_TIME     = 0.08f;
     float                  blinkTimer     = 0.0f;
 };
+}

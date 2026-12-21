@@ -39,11 +39,14 @@
     (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S) ||                                \
      CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.2))
 
+namespace cd
+{
 template <typename T> std::string ToString(const T& x)
 {
     std::stringstream ss;
     ss << x;
     return ss.str();
+}
 }
 
 // bool IsCollidingRecVec(Rectangle                x,

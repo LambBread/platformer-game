@@ -21,7 +21,8 @@
 #include "Resources.hpp"
 #include "DialogueBox.hpp"
 #include "core/pch.hpp"
-
+namespace cd
+{
 class MainApp : public App
 {
 public:
@@ -37,3 +38,4 @@ private:
     std::unique_ptr<Player>    player    = std::make_unique<Player>();
     Camera2D                   camera    = {0};
 };
+}

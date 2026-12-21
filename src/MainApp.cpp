@@ -39,6 +39,8 @@ static float ZoomFactor()
                    ? 1.0f
                    : (std::min(scaleX, scaleY) * 1.0f);
 }
+namespace cd
+{
 
 // plan: multi-level platformer?
 
@@ -118,6 +120,7 @@ void MainApp::OnDestroy()
 {
     resources->OnDestroy();
 }
+}
 
 namespace fs = std::filesystem;
 
@@ -136,6 +139,7 @@ int main(int argc, char** argv)
 #else
 // clang-format off
     EM_ASM({
+    // very temp
         const srcLink = document.createElement("a");
         srcLink.textContent = "See the source code!";
         srcLink.setAttribute("href", "https://github.com/LambBread/platformer-game");
@@ -143,7 +147,7 @@ int main(int argc, char** argv)
     });
 // clang-format on
 #endif
-    MainApp app;
+    cd::MainApp app;
     app.Run(TYPICAL_WIDTH, TYPICAL_HEIGHT, "Cube Dungeon");
     return 0;
 }

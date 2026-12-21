@@ -18,6 +18,8 @@
 
 #include "core/pch.hpp"
 
+namespace cd
+{
 void MainMenu::OnCreate()
 {
     constexpr float X_TILES = 11.0f;
@@ -248,4 +250,5 @@ Mouse/Left joystick/Arrow keys
                 BLACK);
         EndMode2D();
     }
+}
 }

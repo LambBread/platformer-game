@@ -17,7 +17,8 @@
 #pragma once
 #include "Entity.hpp"
 #include "core/pch.hpp"
-
+namespace cd
+{
 class Player;
 class Level;
 enum class EnemyChoice
@@ -58,3 +59,4 @@ private:
     static constexpr float DEATH_TIME    = 0.3f;
     float                  speed         = 1000.0f;
 };
+}

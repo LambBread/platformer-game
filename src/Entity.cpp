@@ -19,7 +19,8 @@
 #include "Level.hpp"
 #include "Resources.hpp"
 #include "core/pch.hpp"
-
+namespace cd
+{
 void Entity::OnCreate()
 {
 }
@@ -173,4 +174,5 @@ void Entity::MoveAngle(float angle, float px)
         }
         velocity.y = 0.0f;
     }
+}
 }

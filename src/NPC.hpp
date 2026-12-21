@@ -18,6 +18,8 @@
 #include "Entity.hpp"
 #include "core/pch.hpp"
 
+namespace cd
+{
 class NPC : public Entity
 {
 public:
@@ -40,3 +42,4 @@ private:
     {
     }
 };
+}

@@ -19,6 +19,8 @@
 #include "Resources.hpp"
 #include "core/pch.hpp"
 
+namespace cd
+{
 void Player::OnCreate()
 {
     GoHome();
@@ -267,4 +269,5 @@ void Player::GoHome()
             // std::cout << hitbox.x << " " << hitbox.y << '\n';
         }
     }
+}
 }

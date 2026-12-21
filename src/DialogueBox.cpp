@@ -18,7 +18,8 @@
 
 #include "Resources.hpp"
 #include "core/pch.hpp"
-
+namespace cd
+{
 DialogueBox::DialogueBox()
 {
     m_Enabled = false;
@@ -120,4 +121,5 @@ void DialogueBox::OnDraw()
     }
     DrawRectangle(0, GetScreenHeight() - 150, GetScreenWidth(), 150, BLACK);
     DrawText(displayed.c_str(), 30, GetScreenHeight() - 120, 30, WHITE);
+}
 }

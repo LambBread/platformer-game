@@ -19,6 +19,8 @@
 #include "DialogueBox.hpp"
 #include "core/pch.hpp"
 
+namespace cd
+{
 struct Tile;
 class Player : public Entity
 {
@@ -40,3 +42,4 @@ private:
     static constexpr float JUMP_SPEED   = 400.0f;
     static constexpr float SPEED_REWARD = 40.0f;
 };
+}

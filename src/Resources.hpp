@@ -19,6 +19,9 @@
 #include "Level.hpp"
 #include "core/pch.hpp"
 
+namespace cd
+{
+
 class Resources : public Layer
 {
 public:
@@ -67,3 +70,4 @@ private:
     std::vector<Texture2D> m_Texs;
     std::vector<Sound>     m_Snds;
 };
+}
