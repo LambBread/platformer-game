@@ -33,12 +33,37 @@
 #include <vector>
 #ifndef __EMSCRIPTEN__
 #    include <filesystem>
-#    ifndef __linux__
-#        error Cube Dungeon currently only supports Linux and Emscripten.
+#    if !defined(__linux__) && !defined(_WIN32)
+#        error Cube Dungeon currently only supports Linux, Emscripten, and Windows.
 #    endif
 #else
 #    include <emscripten.h>
 #endif
+#ifdef _WIN32
+#    ifndef WIN32_LEAN_AND_MEAN
+#        define WIN32_LEAN_AND_MEAN
+#    endif
+#    ifndef NOGDI
+#        define NOGDI
+#    endif
+#    ifndef NOUSER
+#        define NOUSER
+#    endif
+#    ifndef NOSOUND
+#        define NOSOUND
+#    endif
+#    ifndef NOMINMAX
+#        define NOMIXMAX
+#    endif
+#    include <windows.h>
+#    ifdef near
+#        undef near
+#    endif
+#    ifdef far
+#        undef far
+#    endif
+#endif
+
 // #include <lipsum.hpp>
 #include <raylib.h>
 #ifndef M_PI

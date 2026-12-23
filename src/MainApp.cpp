@@ -18,24 +18,24 @@
 
 #include "core/pch.hpp"
 
-//static float ZoomFactor()
+// static float ZoomFactor()
 //{
-//    int width  = GetScreenWidth();
-//    int height = GetScreenHeight();
-//    if (width <= 0 || height <= 0)
-//    {
-//        return 1.0f;
-//    }
+//     int width  = GetScreenWidth();
+//     int height = GetScreenHeight();
+//     if (width <= 0 || height <= 0)
+//     {
+//         return 1.0f;
+//     }
 //
-//    double scaleX =
-//            static_cast<float>(width) / static_cast<float>(TYPICAL_WIDTH);
-//    double scaleY =
-//            static_cast<float>(height) / static_cast<float>(TYPICAL_HEIGHT);
+//     double scaleX =
+//             static_cast<float>(width) / static_cast<float>(TYPICAL_WIDTH);
+//     double scaleY =
+//             static_cast<float>(height) / static_cast<float>(TYPICAL_HEIGHT);
 //
-//    return (width <= TYPICAL_WIDTH && height <= TYPICAL_HEIGHT)
-//                   ? 1.0f
-//                   : (std::min(scaleX, scaleY) * 1.0f);
-//}
+//     return (width <= TYPICAL_WIDTH && height <= TYPICAL_HEIGHT)
+//                    ? 1.0f
+//                    : (std::min(scaleX, scaleY) * 1.0f);
+// }
 namespace cd
 {
 
@@ -68,7 +68,7 @@ namespace cd
 
             // if(IsWindowResized())
             //{
-            //camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight()
+            // camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight()
             // / 2.0f};
             // }
             camera.target = {player->GetHitbox().x +
@@ -128,27 +128,39 @@ namespace fs = std::filesystem;
 
 int main(int argc, char** argv)
 {
-// TODO: Windows, macOS, BSD support
+// TODO: macOS, BSD support
 #ifndef __EMSCRIPTEN__
     if (argc > 0)
     {
-        fs::path exePath = fs::canonical("/proc/self/exe");
-        fs::path exeDir  = exePath.parent_path();
+        fs::path exePath;
+#    ifdef __linux__
+        exePath = fs::canonical("/proc/self/exe");
+#    elif defined(_WIN32)
+        std::vector<wchar_t> buffer(MAX_PATH);
+        while (true)
+        {
+            DWORD length =
+                    GetModuleFileNameW(nullptr,
+                                       buffer.data(),
+                                       static_cast<DWORD>(buffer.size()));
+            if (length == 0)
+            {
+                throw std::runtime_error("GetModuleFileNameW failed");
+            }
+            if (length < buffer.size())
+            {
+                exePath = fs::canonical(
+                        fs::path(buffer.data(), buffer.data() + length));
+                break;
+            }
+            buffer.resize(buffer.size() * 2);
+        }
+#    endif
+        fs::path exeDir = exePath.parent_path();
         exeDir /= "../share/CubeDungeon";
         fs::current_path(exeDir);
         // std::cout << "Executable Directory: " << exeDir << '\n';
     }
-// #else
-//// clang-format off
-//    EM_ASM({
-//    // very temp
-//        const srcLink = document.createElement("a");
-//        srcLink.textContent = "See the source code!";
-//        srcLink.setAttribute("href",
-//        "https://github.com/LambBread/platformer-game");
-//        document.body.prepend(srcLink);
-//    });
-//// clang-format on
 #endif
     cd::MainApp app;
     app.Run(TYPICAL_WIDTH, TYPICAL_HEIGHT, "Cube Dungeon");

@@ -13,8 +13,9 @@ Controls:
 
 ## Building
 
-*Note: Windows, macOS, \*BSD, and mobile operating systems are not yet supported. Currently, the only
-supported systems are Linux and Emscripten.*
+*Note: macOS, \*BSD, and mobile operating systems are not yet supported. Currently, the only
+supported systems are Linux, Emscripten, and Windows. The only systems that have been tested
+are NixOS with gcc, Emscripten on NixOS, and Windows with MinGW.*
 
 ### Nix (recommended)
 
