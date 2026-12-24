@@ -54,7 +54,7 @@ namespace cd
         bool                   NearLeftLedge();
         bool                   NearRightLedge();
         Rectangle              hitbox       = {100, 700, 40, 40};
-        Vector2                velocity     = {0};
+        Vector2                velocity     = {0.0f, 0.0f};
         bool                   hasLadderKey = false;
         bool                   onGround     = false;
         bool                   canWallJump  = true;

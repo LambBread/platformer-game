@@ -41,7 +41,7 @@ namespace cd
             ss << dialogFile.rdbuf();
             std::string content = ss.str();
 
-            constexpr std::string_view DELIMITER = "\n\n";
+            constexpr std::string_view DELIMITER = "$\n\n";
 
             auto splitView = std::views::split(content, DELIMITER);
 
@@ -132,14 +132,15 @@ loadlev:
     }
     bool Level::Touching(const Rectangle& rect, char type)
     {
-        for (const auto& e : map)
-        {
-            if (CheckCollisionRecs(rect, e.rect) && (e.type == type))
-            {
-                return true;
-            }
-        }
-        return false;
+        // for (const auto& e : map)
+        //{
+        //     if (CheckCollisionRecs(rect, e.rect) && (e.type == type))
+        //     {
+        //         return true;
+        //     }
+        // }
+        // return false;
+        return (LocateTouching(rect, type) != nullptr);
     }
 
     Tile* Level::LocateTouching(const Rectangle& rect, char type)
@@ -151,7 +152,6 @@ loadlev:
                 return &tile;
             }
         }
-        // NOTE: null pointer!
         return nullptr;
     }
 
@@ -174,10 +174,10 @@ loadlev:
 
     std::string Level::GetDialog(int idx)
     {
-        if (idx >= dialog.size())
+        if (idx < 0 || static_cast<size_t>(idx) >= dialog.size())
         {
             return "";
         }
-        return dialog.at(idx);
+        return dialog.at(static_cast<size_t>(idx));
     }
 } // namespace cd

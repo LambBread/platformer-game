@@ -143,7 +143,14 @@ namespace cd
 
     void Entity::MoveAngle(float angle, float px)
     {
-        Vector2 lastPos = {hitbox.x, hitbox.y};
+        constexpr float STUCK_FIX = 300.0f;
+        Vector2         lastPos   = {hitbox.x, hitbox.y};
+        if (resources->GetLevel().TouchingSolid(hitbox))
+        {
+            // move up
+            hitbox.y -= STUCK_FIX * GetFrameTime();
+            return;
+        }
         hitbox.x += px * cosf(angle);
         if (resources->GetLevel().TouchingSolid(hitbox))
         {

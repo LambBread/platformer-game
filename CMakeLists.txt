@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(CubeDungeon VERSION 0.2.4)
+project(CubeDungeon VERSION 0.2.5)
 option(CD_FORMAT "Add clang-format support" ON)
 if(EMSCRIPTEN)
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s USE_GLFW=3 -s ASSERTIONS=1 -s WASM=1 -s ASYNCIFY -s GL_ENABLE_GET_PROC_ADDRESS=1 --preload-file ${CMAKE_SOURCE_DIR}/share/CubeDungeon/res@/res -sNO_DISABLE_EXCEPTION_CATCHING")
@@ -31,6 +31,29 @@ add_executable(CubeDungeon "${CD_SRCS}")
 target_link_libraries(CubeDungeon raylib)
 target_precompile_headers(CubeDungeon PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/core/pch.hpp")
 target_compile_definitions(CubeDungeon PRIVATE CD_VERSION="${CMAKE_PROJECT_VERSION}")
+
+set(PROJECT_WARNINGS_CXX
+  $<$<CXX_COMPILER_ID:MSVC>:/W4 /permissive->
+  $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:
+    -Wall -Wextra -Wpedantic
+    -Wshadow -Wconversion -Wsign-conversion
+    -Wnull-dereference -Wdouble-promotion -Wformat=2
+  >
+)
+
+set(PROJECT_WARNINGS_C
+  $<$<C_COMPILER_ID:MSVC>:/W4 /permissive->
+  $<$<NOT:$<C_COMPILER_ID:MSVC>>:
+    -Wall -Wextra -Wpedantic
+    -Wshadow -Wconversion -Wsign-conversion
+    -Wnull-dereference -Wdouble-promotion -Wformat=2
+  >
+)
+
+target_compile_options(CubeDungeon PRIVATE
+  $<$<COMPILE_LANGUAGE:CXX>:${PROJECT_WARNINGS_CXX}>
+  $<$<COMPILE_LANGUAGE:C>:${PROJECT_WARNINGS_C}>
+)
 
 install(TARGETS CubeDungeon
     RUNTIME DESTINATION bin

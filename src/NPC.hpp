@@ -23,7 +23,7 @@ namespace cd
     class NPC : public Entity
     {
     public:
-        NPC() = default;
+        NPC(int typeInp = -1);
         void OnCreate() override;
         void OnDraw() override;
 

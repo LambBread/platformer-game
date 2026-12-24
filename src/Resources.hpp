@@ -32,15 +32,15 @@ namespace cd
 
         inline Texture2D* GetTexture(int idx)
         {
-            return &(m_Texs.at(idx));
+            return &(m_Texs.at(static_cast<size_t>(idx)));
         }
         inline Sound* GetSound(int idx)
         {
-            return &(m_Snds.at(idx));
+            return &(m_Snds.at(static_cast<size_t>(idx)));
         }
         inline Level& GetLevel()
         {
-            return m_Lvls.at(level);
+            return m_Lvls.at(static_cast<size_t>(level));
         }
         inline int& CurrentLevel()
         {

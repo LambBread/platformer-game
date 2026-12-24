@@ -128,9 +128,8 @@ namespace cd
                 enemy->OnUpdate(fDeltaTime);
             }
         }
-        // ctrl+r or "Select" button
-        if ((IsKeyDown(KEY_R) && IsKeyDown(KEY_LEFT_CONTROL)) ||
-            CD_GAMEPAD_IS_PRESSED(GAMEPAD_BUTTON_MIDDLE_LEFT) ||
+        // o or "Select" button
+        if (CD_GAMEPAD_IS_PRESSED(GAMEPAD_BUTTON_MIDDLE_LEFT) ||
             IsKeyDown(KEY_O))
         {
             player->speed -= GetLevel().speedRewardAccumed;

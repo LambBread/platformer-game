@@ -1,25 +1,29 @@
 I seem to have lost my key...
 It must be somewhere in LEVEL 10.
 Now I can't go back to my house!
-I don't know how to climb ladders...
+I don't know how to climb ladders...$
 
 Be careful of these tiles, 
 they send you back to the start
-of the level.
+of the level.$
 
 I think I saw a coin near that ladder.
 I think you just have to try to get
 to the level of the ladder.
-Try jumping into the ledge near it!
+Try jumping into the ledge near it!$
 
 If you get stuck, press R!
 If you want to completely retry,
-press Ctrl+R or O.
+press O.
+If we ever reference keyboard
+input while you are using
+controller input, it can
+be found in the main menu.$
 
 Press Z to interact with people!
 Wait, you already know that.
 Press Z to exit and continue dialogue.
-Like this!
+Like this!$
 
 To reach the next level, you must have
 all the coins in the level.

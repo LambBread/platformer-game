@@ -1,6 +1,6 @@
 I guess these tiles are now
 an elevator. Try holding jump!
-"It's not a bug, it's a feature!"
+"It's not a bug, it's a feature!"$
 
 I have been trying for three hours to
 break this tile. Maybe breaking the 

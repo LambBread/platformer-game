@@ -6,20 +6,27 @@ the maze.
 Controls:
 
 - `R` - go to start of level
-- `Ctrl+R`, `O` - reset level
+- `O` - reset level
 - `Z` - read dialogue
 - arrow keys, `WASD` - move, jump
 - space - jump
 
+Controller input is also supported, as described in the main menu. 
+*Only PlayStation controllers have been tested.*
+
 ## Building
 
 *Note: macOS, \*BSD, and mobile operating systems are not yet supported. Currently, the only
-supported systems are Linux, Emscripten, and Windows. The only systems that have been tested
+supported platforms are Linux, Emscripten, and Windows. The only systems that have been tested
 are NixOS with gcc, Emscripten on NixOS, and Windows with MinGW.*
 
 ### Nix (recommended)
 
-Install Nix with flake support enabled. At the root of the project, run:
+Prerequisites:
+
+- Nix package manager, with flakes enabled
+
+At the root of the project, run:
 
 ```bash
 nix build
@@ -37,7 +44,15 @@ make em_build
 
 ### CMake
 
-Install CMake >= 3.16 (latest recommended), raylib (6.0 recommended), and clang-format (optional).
+Prerequisites:
+
+- A C++ compiler supporting C++20 or later
+- CMake >= 3.16, latest recommended
+- A build system, e.g. Ninja, Make
+- Linux-only: raylib 6.0+ recommended (older versions will likely work)
+- Emscripten (optional)
+- clang-format (optional)
+
 At the root of the project, run:
 
 ```bash
@@ -45,7 +60,7 @@ cmake -S . -B build -GNinja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
-For the web, install Emscripten and run:
+For the web, run:
 
 ```bash
 emcmake cmake -S . -B build -GNinja -DCMAKE_BUILD_TYPE=Release

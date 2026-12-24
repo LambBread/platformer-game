@@ -42,7 +42,7 @@ namespace cd
             {
                 ++numNewlines;
             }
-            if (numNewlines >= 3)
+            if (numNewlines >= NUM_LINES)
             {
                 printedLines.push_back(line);
                 line.clear();
@@ -119,7 +119,15 @@ namespace cd
         {
             return;
         }
-        DrawRectangle(0, TYPICAL_HEIGHT - 150, TYPICAL_WIDTH, 150, BLACK);
-        DrawText(displayed.c_str(), 30, TYPICAL_HEIGHT - 120, 30, WHITE);
+        DrawRectangle(0,
+                      TYPICAL_HEIGHT - ((NUM_LINES + 2) * 30),
+                      TYPICAL_WIDTH,
+                      ((NUM_LINES + 2) * 30),
+                      BLACK);
+        DrawText(displayed.c_str(),
+                 30,
+                 TYPICAL_HEIGHT - ((NUM_LINES + 1) * 30),
+                 30,
+                 WHITE);
     }
 } // namespace cd

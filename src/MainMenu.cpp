@@ -25,8 +25,10 @@ static void DrawTextCenteredRect(const char* text,
 {
     int textWidth = MeasureText(text, fontSize);
 
-    int textX = static_cast<int>(rect.x + (rect.width - textWidth) / 2.0f);
-    int textY = static_cast<int>(rect.y + (rect.height - fontSize) / 2.0f);
+    int textX = static_cast<int>(
+            rect.x + (rect.width - static_cast<float>(textWidth)) / 2.0f);
+    int textY = static_cast<int>(
+            rect.y + (rect.height - static_cast<float>(fontSize)) / 2.0f);
 
     DrawRectangleRec(rect, hovered ? LIGHTGRAY : GRAY);
     DrawText(text, textX, textY, fontSize, BLACK);
@@ -67,7 +69,7 @@ namespace cd
         //{
         //     OnCreate();
         // }
-        if ((CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.95) &&
+        if ((CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.95f) &&
              timer >= TIMER_INTERVAL) ||
             IsKeyPressed(KEY_DOWN))
         {
@@ -79,7 +81,7 @@ namespace cd
                 currentButtonHovered = 1;
             }
         }
-        if ((CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.95) &&
+        if ((CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.95f) &&
              timer >= TIMER_INTERVAL) ||
             IsKeyPressed(KEY_UP))
         {
@@ -144,11 +146,11 @@ namespace cd
         else
         {
             Vector2 scroll = GetMouseWheelMoveV();
-            if (CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.2))
+            if (CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.2f))
             {
                 scroll = {0.0f, -0.1f};
             }
-            if (CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.2))
+            if (CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.2f))
             {
                 scroll = {0.0f, 0.1f};
             }
@@ -187,7 +189,11 @@ namespace cd
                                  controlsButton,
                                  fontSize,
                                  currentButtonHovered == 2);
-            DrawText("Cube    Dungeon", title.x, title.y, 50, WHITE);
+            DrawText("Cube    Dungeon",
+                     static_cast<int>(title.x),
+                     static_cast<int>(title.y),
+                     50,
+                     WHITE);
         }
         else if (state == 1)
         {
@@ -254,7 +260,7 @@ Z/Circle - Interact
     - Talk with NPCs, go back a level, 
       destroy enemies
 R/Start - Go to beginning
-Ctrl+R/O/Select - Restart)",
+O/Select - Restart)",
                     20,
                     70,
                     30,

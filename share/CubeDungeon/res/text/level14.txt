@@ -6,8 +6,8 @@ There was originally planned to be
 decided to have 15 levels.
 This game will eventually feature
 saving/loading as well.
-Thank you for playing this game.
+Thank you for playing this game.$
 
-What is this ladder here for?
+What is this ladder here for?$
 
 Coin trap.

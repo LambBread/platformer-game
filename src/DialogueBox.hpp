@@ -29,15 +29,16 @@ namespace cd
         void        OnUpdate(float fDeltaTime) override;
         void        OnDraw() override;
         bool        waitingForConfirmation = false;
-        std::string stringPrinted = "Hello world\nHello world\nHello world";
+        std::string stringPrinted          = "";
         Resources*  resources;
 
     private:
         std::vector<std::string> printedLines;
         float                    timer = 0.0f;
         std::string              displayed;
-        int                      idx      = -1;
-        int                      lineIdx  = 0;
-        static constexpr float   INTERVAL = 0.055f;
+        int                      idx       = -1;
+        int                      lineIdx   = 0;
+        static constexpr float   INTERVAL  = 0.055f;
+        static constexpr int     NUM_LINES = 3;
     };
 } // namespace cd

@@ -36,6 +36,6 @@ namespace cd
         std::unique_ptr<Resources>   resources = std::make_unique<Resources>();
         std::unique_ptr<DialogueBox> diabox = std::make_unique<DialogueBox>();
         std::unique_ptr<Player>      player = std::make_unique<Player>();
-        Camera2D                     camera = {0};
+        Camera2D camera = {0.0f, 0.0f, {0.0f, 0.0f}, 0.0f, 0.0f};
     };
 } // namespace cd

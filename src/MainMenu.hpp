@@ -39,7 +39,7 @@ namespace cd
         bool     inMenu     = false;
         int      state      = 0;
         bool     usingMouse = true;
-        Camera2D camera     = {0};
+        Camera2D camera     = {0.0f, 0.0f, {0.0f, 0.0f}, 0.0f, 0.0f};
         Vector2  title;
 
         /*

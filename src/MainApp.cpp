@@ -128,6 +128,8 @@ namespace fs = std::filesystem;
 
 int main(int argc, char** argv)
 {
+    (void)argv;
+    (void)argc;
 // TODO: macOS, BSD support
 #ifndef __EMSCRIPTEN__
     if (argc > 0)

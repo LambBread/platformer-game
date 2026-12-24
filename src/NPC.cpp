@@ -20,10 +20,17 @@
 #include "core/pch.hpp"
 namespace cd
 {
+    NPC::NPC(int typeInp)
+    {
+        type = typeInp;
+    }
     void NPC::OnCreate()
     {
         std::uniform_int_distribution dist(15, 17);
-        type = dist(resources->gen);
+        if (type == -1)
+        {
+            type = dist(resources->gen);
+        }
     }
 
     void NPC::OnDraw()
