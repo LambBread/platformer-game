@@ -99,18 +99,16 @@ namespace cd
                                                  {'$', 13},
                                                  {'%', 14},
                                                  {'k', 5}};
-        for (const auto& e : m_Lvls.at(level).GetMap())
+        for (const auto& e : m_Lvls.at(static_cast<size_t>(level)).GetMap())
         {
             for (const auto& [key, value] : tileMap)
             {
                 if (e.type == key)
                 {
-                    DrawTextureV(m_Texs.at(value), {e.rect.x, e.rect.y}, WHITE);
+                    DrawTextureV(m_Texs.at(static_cast<size_t>(value)),
+                                 {e.rect.x, e.rect.y},
+                                 WHITE);
                 }
-                // if(e.type == 'i')
-                //{
-                //     DrawRectangleRec(e.rect, WHITE);
-                // }
             }
         }
     }
@@ -132,6 +130,9 @@ namespace cd
         if (CD_GAMEPAD_IS_PRESSED(GAMEPAD_BUTTON_MIDDLE_LEFT) ||
             IsKeyDown(KEY_O))
         {
+            // If one resets after getting the ladder key,
+            // it is intentional they keep it.
+            // GoHome() is automatically called elsewhere.
             player->speed -= GetLevel().speedRewardAccumed;
             GetLevel() = Level(std::string("res/levels/level") +
                                        ToString(level) + ".txt",
@@ -147,7 +148,6 @@ namespace cd
                 enemy->player    = player;
                 enemy->resources = this;
                 enemy->OnCreate();
-                // enemy->RandomPosition(&GetLevel());
             }
         }
     }

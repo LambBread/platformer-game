@@ -26,7 +26,7 @@ namespace cd
     }
     void NPC::OnCreate()
     {
-        std::uniform_int_distribution dist(15, 17);
+        std::uniform_int_distribution dist(MIN_SPRITE, MAX_SPRITE);
         if (type == -1)
         {
             type = dist(resources->gen);

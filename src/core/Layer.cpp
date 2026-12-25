@@ -40,10 +40,10 @@ namespace cd
     {
         return m_Enabled;
     }
-    std::any& Layer::GetData()
-    {
-        return m_Data;
-    }
+    // std::any& Layer::GetData()
+    //{
+    //     return m_Data;
+    // }
     void Layer::Enable()
     {
         OnEnable();

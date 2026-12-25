@@ -31,15 +31,15 @@ namespace cd
         virtual void OnDraw()                   = 0;
         bool         IsEnabled() const;
         int&         GetStatus();
-        std::any&    GetData();
-        void         Enable();
-        void         Disable();
-        Vector2      virtMouse = {0};
+        // std::any&    GetData();
+        void    Enable();
+        void    Disable();
+        Vector2 virtMouse = {0};
 
     protected:
-        bool     m_Enabled = true;
-        int      m_Status  = 0;
-        std::any m_Data;
+        bool m_Enabled = true;
+        int  m_Status  = 0;
+        // std::any m_Data; //probably unnecessary
         Layer() = default;
     };
 } // namespace cd

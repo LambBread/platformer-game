@@ -53,20 +53,23 @@ namespace cd
         bool                   NearRightWall();
         bool                   NearLeftLedge();
         bool                   NearRightLedge();
-        Rectangle              hitbox       = {100, 700, 40, 40};
-        Vector2                velocity     = {0.0f, 0.0f};
-        bool                   hasLadderKey = false;
-        bool                   onGround     = false;
-        bool                   canWallJump  = true;
-        bool                   isBlinking   = false;
-        static constexpr float GRAVITY      = 700.0f;
-        static constexpr float FRICTION     = 6.0f;
-        static constexpr float VELOCITY_MAX = 2000.0f;
+        Rectangle              hitbox        = {100, 700, 40, 40};
+        Vector2                velocity      = {0.0f, 0.0f};
+        bool                   hasLadderKey  = false;
+        bool                   onGround      = false;
+        bool                   canWallJump   = true;
+        bool                   isBlinking    = false;
+        static constexpr float GRAVITY       = 700.0f;
+        static constexpr float FRICTION      = 6.0f;
+        static constexpr float VELOCITY_MAX  = 2000.0f;
+        static constexpr float LADDER_SMOOTH = 5.0f;
 
     private:
+        static constexpr float STUCK_FIX      = 300.0f;
         static constexpr float DISTANCE_CHECK = 5.0f;
         static constexpr float BLINK_WAIT     = 5.0f;
         static constexpr float BLINK_TIME     = 0.08f;
+        static constexpr int   MAX_STEPS      = 30;
         float                  blinkTimer     = 0.0f;
     };
 } // namespace cd

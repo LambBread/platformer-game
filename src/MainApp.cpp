@@ -18,24 +18,6 @@
 
 #include "core/pch.hpp"
 
-// static float ZoomFactor()
-//{
-//     int width  = GetScreenWidth();
-//     int height = GetScreenHeight();
-//     if (width <= 0 || height <= 0)
-//     {
-//         return 1.0f;
-//     }
-//
-//     double scaleX =
-//             static_cast<float>(width) / static_cast<float>(TYPICAL_WIDTH);
-//     double scaleY =
-//             static_cast<float>(height) / static_cast<float>(TYPICAL_HEIGHT);
-//
-//     return (width <= TYPICAL_WIDTH && height <= TYPICAL_HEIGHT)
-//                    ? 1.0f
-//                    : (std::min(scaleX, scaleY) * 1.0f);
-// }
 namespace cd
 {
 
@@ -66,11 +48,6 @@ namespace cd
             resources->OnUpdate(fDeltaTime);
             diabox->OnUpdate(fDeltaTime);
 
-            // if(IsWindowResized())
-            //{
-            // camera.offset   = {GetScreenWidth() / 2.0f, GetScreenHeight()
-            // / 2.0f};
-            // }
             camera.target = {player->GetHitbox().x +
                                      player->GetHitbox().width / 2.0f,
                              player->GetHitbox().y +
@@ -84,10 +61,10 @@ namespace cd
     }
     void MainApp::OnDraw()
     {
+        static constexpr int fontSize = 30;
         ClearBackground(DARKGRAY);
         if (!mainMenu->inMainMenu)
         {
-            // camera.zoom = 2.0f * ZoomFactor();
             BeginMode2D(camera);
             player->OnDraw();
             resources->OnDraw();
@@ -98,18 +75,18 @@ namespace cd
                              .c_str(),
                      0,
                      40,
-                     30,
+                     fontSize,
                      BLACK);
             DrawText((std::string("Level ") +
                       ToString(resources->CurrentLevel() + 1))
                              .c_str(),
                      0,
-                     70,
-                     30,
+                     40 + fontSize,
+                     fontSize,
                      BLACK);
             if (resources->debugMode)
             {
-                DrawText("Debug Mode", 0, 100, 30, BLACK);
+                DrawText("Debug Mode", 0, 40 + (2 * fontSize), fontSize, BLACK);
             }
         }
         else
@@ -131,6 +108,7 @@ int main(int argc, char** argv)
     (void)argv;
     (void)argc;
 // TODO: macOS, BSD support
+// could move to utils?
 #ifndef __EMSCRIPTEN__
     if (argc > 0)
     {
@@ -161,11 +139,9 @@ int main(int argc, char** argv)
         fs::path exeDir = exePath.parent_path();
         exeDir /= "../share/CubeDungeon";
         fs::current_path(exeDir);
-        // std::cout << "Executable Directory: " << exeDir << '\n';
     }
 #endif
     cd::MainApp app;
-    app.Run(TYPICAL_WIDTH, TYPICAL_HEIGHT, "Cube Dungeon");
+    app.Run(cd::TYPICAL_WIDTH, cd::TYPICAL_HEIGHT, "Cube Dungeon");
     return 0;
 }
-// RAYAPP_MAIN(MainApp, TYPICAL_WIDTH, TYPICAL_HEIGHT, "Game")

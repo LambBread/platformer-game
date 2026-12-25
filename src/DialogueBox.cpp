@@ -29,6 +29,7 @@ namespace cd
     {
         timer                  = 0.0f;
         idx                    = -1;
+        lineIdx                = 0;
         displayed              = "";
         waitingForConfirmation = false;
         printedLines.clear();
@@ -72,7 +73,7 @@ namespace cd
 
         if (CD_PRESSING_Z && waitingForConfirmation)
         {
-            if (lineIdx + 1 < printedLines.size())
+            if (static_cast<size_t>(lineIdx + 1) < printedLines.size())
             {
                 ++lineIdx;
                 waitingForConfirmation = false;
@@ -91,9 +92,11 @@ namespace cd
         {
             timer = 0.0f;
             ++idx;
-            if (idx < printedLines.at(lineIdx).size())
+            if (static_cast<size_t>(idx) <
+                printedLines.at(static_cast<size_t>(lineIdx)).size())
             {
-                char printed = printedLines.at(lineIdx).at(idx);
+                char printed = printedLines.at(static_cast<size_t>(lineIdx))
+                                       .at(static_cast<size_t>(idx));
                 displayed.push_back(printed);
                 if (printed != ' ' && printed != '\n')
                 {

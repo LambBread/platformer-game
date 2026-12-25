@@ -29,10 +29,15 @@ namespace cd
             int winWidth  = GetScreenWidth();
             int winHeight = GetScreenHeight();
 
-            float   scale      = fminf(static_cast<float>(winWidth) /
-                                        static_cast<float>(width),
-                                static_cast<float>(winHeight) /
-                                        static_cast<float>(height));
+            float scale;
+            if (width == 0 || height == 0)
+            {
+                scale = 1.0f; // fallback
+            }
+            scale              = fminf(static_cast<float>(winWidth) /
+                                  static_cast<float>(width),
+                          static_cast<float>(winHeight) /
+                                  static_cast<float>(height));
             float   destWidth  = static_cast<float>(width) * scale;
             float   destHeight = static_cast<float>(height) * scale;
             float   destX = (static_cast<float>(winWidth) - destWidth) * 0.5f;

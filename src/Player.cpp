@@ -44,9 +44,7 @@ namespace cd
 
     void Player::OnUpdate(float fDeltaTime)
     {
-        constexpr float SEMILADDER_TIME = 5.0f;
         Entity::OnUpdate(fDeltaTime);
-        // std::cout << NearLedge() << " " << NearWall() << "\n";
         for (auto& e : resources->GetLevel().GetMap())
         {
             if (e.type == 'K')
@@ -172,7 +170,8 @@ namespace cd
         }
 
         if ((GOING_UP ||
-             CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.2)) &&
+             CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y,
+                                     < -CONTROLLER_DOWN_THRESHOLD)) &&
             resources->GetLevel().Touching(hitbox, 'l') && hasLadderKey)
         {
             velocity.y = -JUMP_SPEED;
@@ -224,16 +223,19 @@ namespace cd
             --(resources->CurrentLevel());
             GoHome();
         }
+
         Enemy* touchingEnemy =
                 resources->GetLevel().LocateEnemyTouching(hitbox);
         if (CD_PRESSING_Z && touchingEnemy != nullptr)
         {
             touchingEnemy->OnMaxSpeed();
             PlaySound(*resources->GetSound(3));
+
             speed += SPEED_REWARD;
             resources->GetLevel().speedRewardAccumed += SPEED_REWARD;
             // std::cout << resources->GetLevel().speedRewardAccumed << '\n';
         }
+
         if (CD_PRESSING_Z && !diabox->waitingForConfirmation &&
             resources->GetLevel().Touching(hitbox, 'i'))
         {

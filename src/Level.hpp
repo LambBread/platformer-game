@@ -44,14 +44,15 @@ namespace cd
         float              speedRewardAccumed = 0.0f;
         std::vector<std::unique_ptr<NPC>>   npcs;
         std::vector<std::unique_ptr<Enemy>> enemies;
-        float                               minX = 9999.0f; // big number
+        float                               minX = HUGE_NUMBER;
         float                               maxX = 0.0f;
-        float                               minY = 9999.0f;
+        float                               minY = HUGE_NUMBER;
         float                               maxY = 0.0f;
 
     private:
-        std::vector<std::string> dialog;
-        std::vector<Tile>        map;
-        static constexpr int     CELL_SIZE = 50;
+        std::vector<std::string>          dialog;
+        std::vector<Tile>                 map;
+        static constexpr int              CELL_SIZE = 50;
+        static constexpr std::string_view DELIMITER = "$\n\n";
     };
 } // namespace cd

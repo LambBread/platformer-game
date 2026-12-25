@@ -38,8 +38,10 @@ namespace cd
         void                   SmashLogicVerti() override;
         void                   MovementControls(float fDeltaTime) override;
         void                   GoHome();
-        static constexpr float SMASH_SPEED  = 100.0f;
-        static constexpr float JUMP_SPEED   = 400.0f;
-        static constexpr float SPEED_REWARD = 40.0f;
+        static constexpr float SMASH_SPEED               = 100.0f;
+        static constexpr float JUMP_SPEED                = 400.0f;
+        static constexpr float SPEED_REWARD              = 40.0f;
+        static constexpr float SEMILADDER_TIME           = 5.0f;
+        static constexpr float CONTROLLER_DOWN_THRESHOLD = 0.2f;
     };
 } // namespace cd

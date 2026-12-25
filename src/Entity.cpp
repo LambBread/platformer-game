@@ -80,9 +80,8 @@ namespace cd
 
     bool Entity::AboveFloor()
     {
-        Rectangle     newHit    = hitbox;
-        constexpr int MAX_STEPS = 30;
-        int           i         = 0;
+        Rectangle newHit = hitbox;
+        int       i      = 0;
         while (!resources->GetLevel().TouchingSolid(newHit) && i <= MAX_STEPS)
         {
             newHit.y += DISTANCE_CHECK;
@@ -125,7 +124,7 @@ namespace cd
         if (resources->GetLevel().Touching(hitbox, 'l') && hasLadderKey)
         {
             onGround = true;
-            velocity.y *= (1 - 5 * fDeltaTime);
+            velocity.y *= (1.0f - LADDER_SMOOTH * fDeltaTime);
         }
         else
         {
@@ -137,14 +136,17 @@ namespace cd
             OnMaxSpeed();
         }
         velocity.x *= (1 - FRICTION * fDeltaTime);
-        MoveAngle(M_PI * 1.5f, velocity.y * fDeltaTime);
-        MoveAngle(0, velocity.x * fDeltaTime);
+        // 3pi/2 rad = 270 deg = down
+        //+y = down
+        MoveAngle(static_cast<float>(M_PI) * 1.5f, velocity.y * fDeltaTime);
+        // 0 rad = right
+        //+x = right
+        MoveAngle(0.0f, velocity.x * fDeltaTime);
     }
 
     void Entity::MoveAngle(float angle, float px)
     {
-        constexpr float STUCK_FIX = 300.0f;
-        Vector2         lastPos   = {hitbox.x, hitbox.y};
+        Vector2 lastPos = {hitbox.x, hitbox.y};
         if (resources->GetLevel().TouchingSolid(hitbox))
         {
             // move up

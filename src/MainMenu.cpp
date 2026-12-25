@@ -18,6 +18,7 @@
 
 #include "core/pch.hpp"
 
+// could move to utils?
 static void DrawTextCenteredRect(const char* text,
                                  Rectangle   rect,
                                  int         fontSize,
@@ -38,60 +39,58 @@ namespace cd
 {
     void MainMenu::OnCreate()
     {
-        constexpr float X_TILES = 11.0f;
-        constexpr float Y_TILES = 9.0f;
-        playButton              = {2.0f * (TYPICAL_WIDTH / X_TILES),
-                                   3.0f * (TYPICAL_HEIGHT / Y_TILES),
-                                   7.0f * (TYPICAL_WIDTH / X_TILES),
-                                   (TYPICAL_HEIGHT / Y_TILES)};
-        creditButton            = {2.0f * (TYPICAL_WIDTH / X_TILES),
-                                   7.0f * (TYPICAL_HEIGHT / Y_TILES),
-                                   7.0f * (TYPICAL_WIDTH / X_TILES),
-                                   (TYPICAL_HEIGHT / Y_TILES)};
+        // very hacky
+        // TODO: make less hard-coded
+
+        playButton   = {2.0f * (TYPICAL_WIDTH / X_TILES),
+                        3.0f * (TYPICAL_HEIGHT / Y_TILES),
+                        7.0f * (TYPICAL_WIDTH / X_TILES),
+                        (TYPICAL_HEIGHT / Y_TILES)};
+        creditButton = {2.0f * (TYPICAL_WIDTH / X_TILES),
+                        7.0f * (TYPICAL_HEIGHT / Y_TILES),
+                        7.0f * (TYPICAL_WIDTH / X_TILES),
+                        (TYPICAL_HEIGHT / Y_TILES)};
         title = {2.0f * (TYPICAL_WIDTH / X_TILES), (TYPICAL_HEIGHT / Y_TILES)};
         controlsButton = {2.0f * (TYPICAL_WIDTH / X_TILES),
                           5.0f * (TYPICAL_HEIGHT / Y_TILES),
                           7.0f * (TYPICAL_WIDTH / X_TILES),
                           (TYPICAL_HEIGHT / Y_TILES)};
-        // srcLink =
 
-        camera.offset   = {0, 0};
-        camera.target   = {0, 0};
-        camera.rotation = 0.0f;
-        camera.zoom     = 1.0f;
+        camera.offset               = {0.0f, 0.0f};
+        camera.target               = {0.0f, 0.0f};
+        camera.rotation             = 0.0f;
+        camera.zoom                 = 1.0f;
+        currentButtonHovered.status = ButtonHoveredEnum::PlayGame;
     }
 
     void MainMenu::OnUpdate(float fDeltaTime)
     {
-        constexpr float TIMER_INTERVAL = 0.25f;
         timer += fDeltaTime;
-        // if(IsWindowResized())
-        //{
-        //     OnCreate();
-        // }
-        if ((CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.95f) &&
+        if ((CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y,
+                                     > CONTROLLER_NEXTBUTTON_THRESHOLD) &&
              timer >= TIMER_INTERVAL) ||
             IsKeyPressed(KEY_DOWN))
         {
             timer      = 0.0f;
             usingMouse = false;
-            ++currentButtonHovered;
-            if (currentButtonHovered >= 4)
+            ++currentButtonHovered.id;
+            if (currentButtonHovered.id >= 4)
             {
-                currentButtonHovered = 1;
+                currentButtonHovered.id = 1; // main menu button
             }
         }
-        if ((CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.95f) &&
+        if ((CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y,
+                                     < -CONTROLLER_NEXTBUTTON_THRESHOLD) &&
              timer >= TIMER_INTERVAL) ||
             IsKeyPressed(KEY_UP))
         {
 
             timer = 0.0f;
-            --currentButtonHovered;
+            --currentButtonHovered.id;
             usingMouse = false;
-            if (currentButtonHovered <= 0)
+            if (currentButtonHovered.id <= 0)
             {
-                currentButtonHovered = 3;
+                currentButtonHovered.id = 3; // credits
             }
         }
 
@@ -99,10 +98,11 @@ namespace cd
         {
             if (CheckCollisionPointRec(virtMouse, playButton))
             {
-                currentButtonHovered = 1;
-                usingMouse           = true;
+                currentButtonHovered.status = ButtonHoveredEnum::PlayGame;
+                usingMouse                  = true;
             }
-            if ((currentButtonHovered == 1 && CD_PRESSING_Z) ||
+            if ((currentButtonHovered.status == ButtonHoveredEnum::PlayGame &&
+                 CD_PRESSING_Z) ||
                 (CheckCollisionPointRec(virtMouse, playButton) &&
                  IsMouseButtonDown(MOUSE_BUTTON_LEFT)))
             {
@@ -111,28 +111,32 @@ namespace cd
 
             if (CheckCollisionPointRec(virtMouse, creditButton))
             {
-                currentButtonHovered = 3;
-                usingMouse           = true;
+                currentButtonHovered.status = ButtonHoveredEnum::Credits;
+                usingMouse                  = true;
             }
-            if ((currentButtonHovered == 3 && CD_PRESSING_Z) ||
+            if ((currentButtonHovered.status == ButtonHoveredEnum::Credits &&
+                 CD_PRESSING_Z) ||
                 (CheckCollisionPointRec(virtMouse, creditButton) &&
                  IsMouseButtonDown(MOUSE_BUTTON_LEFT)))
             {
-                state  = 1;
-                inMenu = true;
+                state         = State::Credits;
+                inMenu        = true;
+                camera.target = {0.0f, 0.0f};
             }
 
             if (CheckCollisionPointRec(virtMouse, controlsButton))
             {
-                currentButtonHovered = 2;
-                usingMouse           = true;
+                currentButtonHovered.status = ButtonHoveredEnum::Controls;
+                usingMouse                  = true;
             }
-            if ((currentButtonHovered == 2 && CD_PRESSING_Z) ||
+            if ((currentButtonHovered.status == ButtonHoveredEnum::Controls &&
+                 CD_PRESSING_Z) ||
                 (CheckCollisionPointRec(virtMouse, controlsButton) &&
                  IsMouseButtonDown(MOUSE_BUTTON_LEFT)))
             {
-                state  = 2;
-                inMenu = true;
+                state         = State::Controls;
+                inMenu        = true;
+                camera.target = {0.0f, 0.0f};
             }
 
             if (!CheckCollisionPointRec(virtMouse, playButton) &&
@@ -140,25 +144,28 @@ namespace cd
                 !CheckCollisionPointRec(virtMouse, controlsButton) &&
                 usingMouse)
             {
-                currentButtonHovered = 0;
+                currentButtonHovered.status = ButtonHoveredEnum::None;
             }
         }
+        // in menu
         else
         {
             Vector2 scroll = GetMouseWheelMoveV();
-            if (CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.2f))
+            if (CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y,
+                                        > CONTROLLER_SCROLL_THRESHOLD))
             {
-                scroll = {0.0f, -0.1f};
+                scroll = {0.0f, -CONTROLLER_SCROLL};
             }
-            if (CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, < -0.2f))
+            if (CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y,
+                                        < -CONTROLLER_SCROLL_THRESHOLD))
             {
-                scroll = {0.0f, 0.1f};
+                scroll = {0.0f, CONTROLLER_SCROLL};
             }
-            camera.target.x += 3000.0f * scroll.x * fDeltaTime;
-            camera.target.y -= 3000.0f * scroll.y * fDeltaTime;
+            camera.target.x += SCROLL_SPEED * scroll.x * fDeltaTime;
+            camera.target.y -= SCROLL_SPEED * scroll.y * fDeltaTime;
             if (CD_PRESSING_Z)
             {
-                state  = 0;
+                state  = State::MainMenu;
                 inMenu = false;
             }
         }
@@ -166,58 +173,78 @@ namespace cd
 
     void MainMenu::OnDraw()
     {
-        constexpr int fontSize = 40;
-        std::string   creator  = "By LambBread";
-        std::string   cdName   = "Cube Dungeon ";
+        // TODO: make less hard-coded
+        constexpr int fontSize      = 40;
+        constexpr int itemsFontSize = 30;
+        constexpr int leftOffset    = 20;
+        constexpr int titleSize     = 50;
+
+        std::string creator = "By LambBread";
+        std::string cdName  = "Cube Dungeon ";
         cdName += CD_VERSION;
 #ifdef CD_CREATOR_REAL_NAME
         creator += " (";
         creator += CD_CREATOR_REAL_NAME;
         creator += ")";
 #endif
-        if (state == 0)
+        if (state == State::MainMenu)
         {
             DrawTextCenteredRect("Play Game",
                                  playButton,
                                  fontSize,
-                                 currentButtonHovered == 1);
+                                 currentButtonHovered.status ==
+                                         ButtonHoveredEnum::PlayGame);
             DrawTextCenteredRect("Credits",
                                  creditButton,
                                  fontSize,
-                                 currentButtonHovered == 3);
+                                 currentButtonHovered.status ==
+                                         ButtonHoveredEnum::Credits);
             DrawTextCenteredRect("Controls",
                                  controlsButton,
                                  fontSize,
-                                 currentButtonHovered == 2);
+                                 currentButtonHovered.status ==
+                                         ButtonHoveredEnum::Controls);
             DrawText("Cube    Dungeon",
                      static_cast<int>(title.x),
                      static_cast<int>(title.y),
-                     50,
+                     titleSize,
                      WHITE);
         }
-        else if (state == 1)
+        else if (state == State::Credits)
         {
             BeginMode2D(camera);
-            DrawText(cdName.c_str(), 20, 30, 30, BLACK);
-            DrawText(creator.c_str(), 20, 90, 30, BLACK);
+            DrawText(cdName.c_str(),
+                     leftOffset,
+                     itemsFontSize,
+                     itemsFontSize,
+                     BLACK);
+            // 30px gap
+            DrawText(creator.c_str(),
+                     leftOffset,
+                     itemsFontSize * 3,
+                     itemsFontSize,
+                     BLACK);
+            // 30px gap
             DrawText(
                     R"(Uses raylib by raysan5,
   under zlib license. 
 View its source code at
   https://github.com/raysan5/raylib.)",
-                    20,
-                    150,
-                    30,
+                    leftOffset,
+                    itemsFontSize * 5,
+                    itemsFontSize,
                     BLACK);
+            // 30px gap
             DrawText(R"(Cube Dungeon is free software
   under the GNU GPLv3 or later.
 View its source code at
   https://github.com/LambBread/
   platformer-game.)",
-                     20,
-                     300,
-                     30,
+                     leftOffset,
+                     itemsFontSize * 10,
+                     itemsFontSize,
                      BLACK);
+            // 30px gap
             DrawText(
                     R"(Copyright (c) 2026 LambBread
 
@@ -243,16 +270,18 @@ with this program.  If not, see
 <https://www.gnu.org/licenses/>.
 
 Press Z to close the menu.)",
-                    20,
-                    480,
-                    30,
+                    leftOffset,
+                    itemsFontSize * 16,
+                    itemsFontSize,
                     BLACK);
             EndMode2D();
         }
-        else if (state == 2)
+        else if (state == State::Controls)
         {
             BeginMode2D(camera);
-            DrawText("Gameplay:", 20, 0, 40, BLUE);
+            // 30px gap
+            DrawText("Gameplay:", leftOffset, itemsFontSize, fontSize, BLUE);
+            // 40px gap
             DrawText(
                     R"(WASD/Arrow keys/left joystick - Move
 Space/Cross - Jump
@@ -260,12 +289,24 @@ Z/Circle - Interact
     - Talk with NPCs, go back a level, 
       destroy enemies
 R/Start - Go to beginning
-O/Select - Restart)",
-                    20,
-                    70,
-                    30,
+O/Select - Restart
+
+Debug Mode:
+Keypad Multiply - Enable/disable
+Keypad Add - Next level
+Keypad Subtract - Previous level
+Keypad Divide - Toggle ladders)",
+                    leftOffset,
+                    itemsFontSize + (2 * fontSize),
+                    itemsFontSize,
                     BLACK);
-            DrawText("Main Menu:", 20, 320, 40, BLUE);
+            // 40px gap
+            DrawText("Main Menu:",
+                     leftOffset,
+                     (fontSize * 3) + (itemsFontSize * 14),
+                     fontSize,
+                     BLUE);
+            // 40px gap
             DrawText(
                     R"(Left-click/Z/Circle - Click
 Scroll wheel/Left joystick - Scroll
@@ -274,9 +315,9 @@ Mouse/Left joystick/Arrow keys
   - Select button
 
 Press Z to close this menu)",
-                    20,
-                    390,
-                    30,
+                    leftOffset,
+                    (fontSize * 5) + (itemsFontSize * 14),
+                    itemsFontSize,
                     BLACK);
             EndMode2D();
         }

@@ -41,8 +41,6 @@ namespace cd
             ss << dialogFile.rdbuf();
             std::string content = ss.str();
 
-            constexpr std::string_view DELIMITER = "$\n\n";
-
             auto splitView = std::views::split(content, DELIMITER);
 
             for (auto&& part : splitView)
@@ -51,16 +49,12 @@ namespace cd
             }
         }
 
-        // evil goto
+        // evil goto, TODO: rewrite
 
 loadlev:
         std::string line;
         int         row            = 0;
         int         numInteractive = -1;
-        // for (int i = 0; i < 5; ++i)
-        //{
-        //     enemies.push_back(std::make_unique<Enemy>());
-        // }
         while (std::getline(file, line))
         {
             for (size_t col = 0; col < line.length(); ++col)
@@ -73,6 +67,8 @@ loadlev:
                     rect.y      = static_cast<float>(row * CELL_SIZE);
                     rect.width  = static_cast<float>(CELL_SIZE);
                     rect.height = static_cast<float>(CELL_SIZE);
+
+                    // maybe unnecessary?
                     if (rect.x <= minX)
                     {
                         minX = rect.x;
@@ -89,6 +85,7 @@ loadlev:
                     {
                         maxY = rect.y;
                     }
+
                     map.push_back(Tile{block, rect});
                 }
                 if (block == 'c')
@@ -112,8 +109,6 @@ loadlev:
             }
             ++row;
         }
-        // std::cout << minX << " " << maxX << "\n";
-        // std::cout << minY << " " << maxY << "\n\n";
     }
 
     bool Level::TouchingSolid(const Rectangle& rect)
@@ -132,14 +127,6 @@ loadlev:
     }
     bool Level::Touching(const Rectangle& rect, char type)
     {
-        // for (const auto& e : map)
-        //{
-        //     if (CheckCollisionRecs(rect, e.rect) && (e.type == type))
-        //     {
-        //         return true;
-        //     }
-        // }
-        // return false;
         return (LocateTouching(rect, type) != nullptr);
     }
 

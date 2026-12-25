@@ -28,19 +28,44 @@ namespace cd
         bool inMainMenu = true;
 
     private:
-        Rectangle playButton;
-        Rectangle creditButton;
-        Rectangle controlsButton;
-        Rectangle srcLink;
-        int       currentButtonHovered = 1;
-        float     timer                = 0.0f;
+        enum class State
+        {
+            MainMenu = 0,
+            Credits  = 1,
+            Controls = 2
+        };
+        enum class ButtonHoveredEnum : int
+        {
+            None     = 0,
+            PlayGame = 1,
+            Controls = 2,
+            Credits  = 3
+        };
+        union ButtonHovered
+        {
+            ButtonHoveredEnum status;
+            int               id;
+        };
+        Rectangle     playButton;
+        Rectangle     creditButton;
+        Rectangle     controlsButton;
+        Rectangle     srcLink;
+        ButtonHovered currentButtonHovered;
+        float         timer = 0.0f;
         // bool playButtonHovered = false;
         // bool creditButtonHovered = false;
-        bool     inMenu     = false;
-        int      state      = 0;
-        bool     usingMouse = true;
-        Camera2D camera     = {0.0f, 0.0f, {0.0f, 0.0f}, 0.0f, 0.0f};
-        Vector2  title;
+        bool                   inMenu     = false;
+        State                  state      = State::MainMenu;
+        bool                   usingMouse = true;
+        Camera2D               camera = {0.0f, 0.0f, {0.0f, 0.0f}, 0.0f, 0.0f};
+        Vector2                title;
+        static constexpr float X_TILES                         = 11.0f;
+        static constexpr float Y_TILES                         = 9.0f;
+        static constexpr float TIMER_INTERVAL                  = 0.25f;
+        static constexpr float SCROLL_SPEED                    = 3000.0f;
+        static constexpr float CONTROLLER_SCROLL               = 0.1f;
+        static constexpr float CONTROLLER_SCROLL_THRESHOLD     = 0.2f;
+        static constexpr float CONTROLLER_NEXTBUTTON_THRESHOLD = 0.95f;
 
         /*
          * -----------

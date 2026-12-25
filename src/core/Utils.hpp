@@ -15,9 +15,14 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #pragma once
+#ifndef M_PI
+#    define M_PI 3.14159265358979323846
+#endif
+#define DEG_TO_RAD (M_PI / 180.0)
 #ifndef CD_VERSION
 #    define CD_VERSION "unknown"
 #endif
+#define CD_CONTROLLER_MOVEMENT_THRESHOLD 0.2f
 #define CD_GAMEPAD_IS_DOWN(x)                                                  \
     (IsGamepadAvailable(0) ? IsGamepadButtonDown(0, x) : false)
 #define CD_GAMEPAD_IS_PRESSED(x)                                               \
@@ -30,20 +35,23 @@
 
 #define GOING_RIGHT                                                            \
     (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D) ||                               \
-     CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_X, > 0.2))
+     CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_X,                              \
+                             > CD_CONTROLLER_MOVEMENT_THRESHOLD))
 #define GOING_LEFT                                                             \
     (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A) ||                                \
-     CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_X, < -0.2))
+     CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_X,                              \
+                             < -CD_CONTROLLER_MOVEMENT_THRESHOLD))
 #define GOING_UP (IsKeyDown(KEY_UP) || IsKeyDown(KEY_W))
 #define GOING_DOWN                                                             \
     (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S) ||                                \
-     CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y, > 0.2))
-
-inline constexpr int TYPICAL_WIDTH  = 667;
-inline constexpr int TYPICAL_HEIGHT = 500;
+     CD_GAMEPAD_GET_MOVEMENT(GAMEPAD_AXIS_LEFT_Y,                              \
+                             > CD_CONTROLLER_MOVEMENT_THRESHOLD))
 
 namespace cd
 {
+    inline constexpr int              TYPICAL_WIDTH  = 667;
+    inline constexpr int              TYPICAL_HEIGHT = 500;
+    inline constexpr float            HUGE_NUMBER    = 9999.0f;
     template <typename T> std::string ToString(const T& x)
     {
         std::stringstream ss;
@@ -51,7 +59,3 @@ namespace cd
         return ss.str();
     }
 } // namespace cd
-
-// bool IsCollidingRecVec(Rectangle                x,
-//                        const std::vector<Tile>& rects,
-//                        char                     expected);

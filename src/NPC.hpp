@@ -41,5 +41,7 @@ namespace cd
         inline void MovementControls(float) override
         {
         }
+        static constexpr int MIN_SPRITE = 15; // player
+        static constexpr int MAX_SPRITE = 17; // mscube
     };
 } // namespace cd

@@ -17,7 +17,7 @@
 #pragma once
 #define _USE_MATH_DEFINES
 #include <algorithm>
-#include <any>
+// #include <any>
 #include <cmath>
 #include <fstream>
 #include <functional>
@@ -53,7 +53,7 @@
 #        define NOSOUND
 #    endif
 #    ifndef NOMINMAX
-#        define NOMIXMAX
+#        define NOMINMAX
 #    endif
 #    include <windows.h>
 #    ifdef near
@@ -66,10 +66,6 @@
 
 // #include <lipsum.hpp>
 #include <raylib.h>
-#ifndef M_PI
-#    define M_PI 3.14159265358979323846
-#endif
-#define DEG_TO_RAD (M_PI / 180.0)
 // clang-format off
 #include "Layer.hpp"
 #include "App.hpp"

@@ -25,10 +25,11 @@ namespace cd
     void Enemy::OnCreate()
     {
         Entity::OnCreate();
-        std::uniform_real_distribution<float> dist(800.0f, 1200.0f);
+        std::uniform_real_distribution<float> dist(MIN_SPEED, MAX_SPEED);
         speed = dist(resources->gen);
     }
 
+    // can remove?
     void Enemy::RandomPosition(Level* lev)
     {
         std::uniform_real_distribution<float> distX(lev->minX, lev->maxX);
@@ -38,7 +39,6 @@ namespace cd
             hitbox.x = distX(resources->gen);
             hitbox.y = distY(resources->gen);
         } while (lev->TouchingSolid(hitbox) || !AboveFloor());
-        // std::cout << "HEWWO " << hitbox.x << " " << hitbox.y << "\n";
     }
 
     void Enemy::SmashLogicVerti()
@@ -89,10 +89,8 @@ namespace cd
 
     EnemyChoice Enemy::GetChoice()
     {
-        constexpr float DETECTION_RANGE = 110.0f;
-        constexpr float JUMP_DISTANCE   = 60.0f;
-        float           distanceX       = player->GetHitbox().x - hitbox.x;
-        float           absDistanceX    = std::abs(distanceX);
+        float distanceX    = player->GetHitbox().x - hitbox.x;
+        float absDistanceX = std::abs(distanceX);
 
         if (absDistanceX > DETECTION_RANGE)
         {
@@ -136,16 +134,8 @@ namespace cd
     {
         Entity::OnUpdate(fDeltaTime);
 
-        // std::uniform_int_distribution<int> dist(0, 5);
-        std::uniform_real_distribution<float> dist2(0.1f, 0.2f);
-        // if((player->GetHitbox().x - hitbox.x) > 40.0f)
-        //{
-        //     tempChoice = 1;
-        // }
-        // else if((player->GetHitbox().x - hitbox.x) < -40.0f)
-        //{
-        //     tempChoice = 2;
-        // }
+        std::uniform_real_distribution<float> dist2(MIN_DEATHTIME,
+                                                    MAX_DEATHTIME);
         if (dying)
         {
             deathTimer += fDeltaTime;
@@ -159,8 +149,7 @@ namespace cd
         {
             timer         = 0.0f;
             currentChoice = GetChoice();
-            // currentChoice = dist(resources->gen);
-            waitTime = dist2(resources->gen);
+            waitTime      = dist2(resources->gen);
         }
     }
 
@@ -169,6 +158,7 @@ namespace cd
         DrawTextureV(*resources->GetTexture(19),
                      {hitbox.x, hitbox.y},
                      ColorAlpha(WHITE, 1.0f - (deathTimer / DEATH_TIME)));
+        // fade over time
     }
 
     void Enemy::MovementControls(float fDeltaTime)
