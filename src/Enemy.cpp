@@ -29,18 +29,6 @@ namespace cd
         speed = dist(resources->gen);
     }
 
-    // can remove?
-    void Enemy::RandomPosition(Level* lev)
-    {
-        std::uniform_real_distribution<float> distX(lev->minX, lev->maxX);
-        std::uniform_real_distribution<float> distY(lev->minY, lev->maxY);
-        do
-        {
-            hitbox.x = distX(resources->gen);
-            hitbox.y = distY(resources->gen);
-        } while (lev->TouchingSolid(hitbox) || !AboveFloor());
-    }
-
     void Enemy::SmashLogicVerti()
     {
         if (velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)

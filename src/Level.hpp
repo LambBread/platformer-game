@@ -29,12 +29,21 @@ namespace cd
         float     timer  = 0.0f;
     };
 
+    struct DialogueItem
+    {
+        int line;
+        int sprite;
+    };
+
+    class Resources;
+    class Player;
+
     class Level
     {
     public:
-        Level(const std::string& path, const std::string& dialogPath = "");
+        Level(const std::string& path, Resources* resources, Player* player);
         std::vector<Tile>& GetMap();
-        std::string        GetDialog(int idx);
+        DialogueItem       GetDialogue(int idx);
         bool               TouchingSolid(const Rectangle& rect);
         bool               Touching(const Rectangle& rect, char type);
         Tile*              LocateTouching(const Rectangle& rect, char type);
@@ -44,15 +53,11 @@ namespace cd
         float              speedRewardAccumed = 0.0f;
         std::vector<std::unique_ptr<NPC>>   npcs;
         std::vector<std::unique_ptr<Enemy>> enemies;
-        float                               minX = HUGE_NUMBER;
-        float                               maxX = 0.0f;
-        float                               minY = HUGE_NUMBER;
-        float                               maxY = 0.0f;
 
     private:
-        std::vector<std::string>          dialog;
-        std::vector<Tile>                 map;
-        static constexpr int              CELL_SIZE = 50;
-        static constexpr std::string_view DELIMITER = "$\n\n";
+        void                      LoadLevel(const std::string& path);
+        std::vector<DialogueItem> m_Dialogue;
+        std::vector<Tile>         map;
+        static constexpr int      CELL_SIZE = 50;
     };
 } // namespace cd

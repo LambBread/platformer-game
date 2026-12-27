@@ -3,8 +3,6 @@
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
         flake-utils.url = "github:numtide/flake-utils";
-        # lipsum-cpp.url = "github:LambBread/lipsum-cpp";
-        # lipsum-cpp.inputs.nixpkgs.follows = "nixpkgs";
     };
 
     outputs =
@@ -19,7 +17,7 @@
                 pkgs = import nixpkgs { inherit system; };
                 cubeDungeon = pkgs.stdenv.mkDerivation {
                     pname = "cube-dungeon-platformer";
-                    version = "0.2.6";
+                    version = "0.2.7";
                     src = ./.;
                     nativeBuildInputs = with pkgs; [
                         cmake
@@ -40,11 +38,11 @@
                         libxi
                         libGL
                         raylib
-                        #lipsum-cpp.packages.${system}.default
+                        tomlplusplus
                     ];
 
                     meta = {
-                        description = "A platformer game written in raylib.";
+                        description = "A platformer game where you try to escape the maze.";
                         homepage = "https://github.com/LambBread/platformer-game";
                         license = pkgs.lib.licenses.gpl3Plus;
                         mainProgram = "CubeDungeon";
@@ -67,7 +65,7 @@
                         python3
                     ];
                     shellHook = ''
-                        echo "Raylib development environment loaded!"
+                        echo "Cube Dungeon development environment loaded!"
                         echo "Compiler: $(gcc --version | head -n 1)"
                     '';
                 };

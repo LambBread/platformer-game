@@ -1,3 +1,4 @@
+map = '''
    ############################
    #                          #
    #   h    p        e        #ccccc    @i
@@ -16,3 +17,13 @@
                            #cc#
                            #xx#
                            ####
+'''
+
+[[dialogue]]
+line = 27
+
+[[dialogue]]
+line = 28
+
+[[dialogue]]
+line = 29

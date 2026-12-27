@@ -1,3 +1,4 @@
+map = '''
             $
             l
             l
@@ -30,3 +31,22 @@
                   #           #####################             #
                   #                                             #
                   ###############################################
+'''
+
+[[dialogue]]
+line = 1
+
+[[dialogue]]
+line = 2
+
+[[dialogue]]
+line = 3
+
+[[dialogue]]
+line = 4
+
+[[dialogue]]
+line = 5
+
+[[dialogue]]
+line = 6

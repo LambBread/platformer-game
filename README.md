@@ -1,6 +1,6 @@
 # Cube Dungeon
 
-A platformer game written in C++ using [raylib](https://github.com/raysan5/raylib). Try to escape
+A platformer game written in C++. Try to escape
 the maze.
 
 Controls:
@@ -49,9 +49,12 @@ Prerequisites:
 - A C++ compiler supporting C++20 or later
 - CMake >= 3.16, latest recommended
 - A build system, e.g. Ninja, Make
-- Linux-only: raylib 6.0+ recommended (older versions will likely work)
 - Emscripten (optional)
 - clang-format (optional)
+- raylib installed via system package manager (default), or
+  set option `CD_USE_FETCHCONTENT` on (default on Emscripten and Windows)
+- tomlplusplus installed via system package manager (default), or
+  set option `CD_USE_FETCHCONTENT` on (default on Emscripten and Windows)
 
 At the root of the project, run:
 
@@ -69,21 +72,9 @@ cmake --build build
 
 ## License
 
-```
-Copyright (c) 2026 LambBread
+Cube Dungeon's source code is under the GPLv3-or-later and its assets are under CC-BY-SA-4.0.
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
+It uses [raylib](https://github.com/raysan5/raylib) by Ramon Santamaria (Zlib license), 
+and [tomlplusplus](https://github.com/marzer/tomlplusplus) by Mark Gillard (MIT license).
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
-```
-
-See [`LICENSE`](./LICENSE) for details.
+See [`LICENSE`](./LICENSE) and [`share/licenses`](./share/licenses) for details.

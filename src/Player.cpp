@@ -242,8 +242,8 @@ namespace cd
             auto* ptr = resources->GetLevel().LocateTouching(hitbox, 'i');
             if (ptr != nullptr)
             {
-                diabox->stringPrinted =
-                        resources->GetLevel().GetDialog(ptr->status);
+                diabox->stringPrinted = resources->GetDialogue(
+                        resources->GetLevel().GetDialogue(ptr->status).line);
                 diabox->Enable();
             }
         }

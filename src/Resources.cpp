@@ -53,21 +53,27 @@ namespace cd
         for (int i = 0; i < NUM_LEVELS; ++i)
         {
             m_Lvls.emplace_back(std::string("res/levels/level") + ToString(i) +
-                                        ".txt",
-                                std::string("res/text/level") + ToString(i) +
-                                        ".txt");
-            for (auto& enemy : m_Lvls.back().enemies)
-            {
-                enemy->resources = this;
-                enemy->player    = player;
-                enemy->OnCreate();
-                // enemy->RandomPosition(&m_Lvls.back());
-            }
-            for (auto& npc : m_Lvls.back().npcs)
-            {
-                npc->resources = this;
-                npc->OnCreate();
-            }
+                                        ".toml",
+                                this,
+                                player);
+        }
+
+        std::ifstream dialogueFile("res/dialogue.txt");
+        if (!dialogueFile.is_open())
+        {
+            std::cerr << "Unable to open dialogue file res/text/dialogue.txt"
+                      << '\n';
+            return;
+        }
+        std::ostringstream ss;
+        ss << dialogueFile.rdbuf();
+        std::string content = ss.str();
+
+        auto splitView = std::views::split(content, DELIMITER);
+
+        for (auto&& part : splitView)
+        {
+            m_Dialogue.emplace_back(part.begin(), part.end());
         }
     }
 
@@ -132,23 +138,12 @@ namespace cd
         {
             // If one resets after getting the ladder key,
             // it is intentional they keep it.
-            // GoHome() is automatically called elsewhere.
+            // GoHome() is handled in Player
             player->speed -= GetLevel().speedRewardAccumed;
             GetLevel() = Level(std::string("res/levels/level") +
-                                       ToString(level) + ".txt",
-                               std::string("res/text/level") + ToString(level) +
-                                       ".txt");
-            for (auto& npc : GetLevel().npcs)
-            {
-                npc->resources = this;
-                npc->OnCreate();
-            }
-            for (auto& enemy : GetLevel().enemies)
-            {
-                enemy->player    = player;
-                enemy->resources = this;
-                enemy->OnCreate();
-            }
+                                       ToString(level) + ".toml",
+                               this,
+                               player);
         }
     }
 

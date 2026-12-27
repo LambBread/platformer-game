@@ -34,10 +34,10 @@ namespace cd
     {
     public:
         Enemy() = default;
-        void        OnCreate() override;
-        void        OnUpdate(float fDeltaTime) override;
-        void        OnDraw() override;
-        void        RandomPosition(Level* lev);
+        void OnCreate() override;
+        void OnUpdate(float fDeltaTime) override;
+        void OnDraw() override;
+        // void        RandomPosition(Level* lev);
         Player*     player;
         inline void OnMaxSpeed() override
         {

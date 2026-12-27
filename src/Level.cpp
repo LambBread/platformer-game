@@ -20,42 +20,48 @@
 
 namespace cd
 {
-    Level::Level(const std::string& path, const std::string& dialogPath)
+
+    Level::Level(const std::string& path, Resources* resources, Player* player)
     {
-        std::ifstream file(path);
-        if (!file.is_open())
+        LoadLevel(path);
+        for (auto& enemy : enemies)
         {
-            std::cerr << "Unable to open file " << path << '\n';
-            return;
+            enemy->resources = resources;
+            enemy->player    = player;
+            enemy->OnCreate();
+        }
+        for (auto& npc : npcs)
+        {
+            npc->resources = resources;
+            npc->OnCreate();
+        }
+    }
+
+    void Level::LoadLevel(const std::string& path)
+    {
+        toml::table config = toml::parse_file(path);
+
+        std::stringstream mapStream;
+        mapStream << config["map"];
+        if (auto* dialogue = config["dialogue"].as_array())
+        {
+            for (auto& elem : *dialogue)
+            {
+                if (auto* tbl = elem.as_table())
+                {
+                    int64_t line   = (*tbl)["line"].value_or(0);
+                    int64_t sprite = (*tbl)["sprite"].value_or(-1);
+
+                    m_Dialogue.push_back(
+                            {static_cast<int>(line), static_cast<int>(sprite)});
+                }
+            }
         }
 
-        if (!dialogPath.empty())
-        {
-            std::ifstream dialogFile(dialogPath);
-            if (!dialogFile.is_open())
-            {
-                std::cerr << "Unable to open file " << dialogPath << '\n';
-                goto loadlev;
-            }
-            std::ostringstream ss;
-            ss << dialogFile.rdbuf();
-            std::string content = ss.str();
-
-            auto splitView = std::views::split(content, DELIMITER);
-
-            for (auto&& part : splitView)
-            {
-                dialog.emplace_back(part.begin(), part.end());
-            }
-        }
-
-        // evil goto, TODO: rewrite
-
-loadlev:
         std::string line;
         int         row            = 0;
         int         numInteractive = -1;
-        while (std::getline(file, line))
+        while (std::getline(mapStream, line))
         {
             for (size_t col = 0; col < line.length(); ++col)
             {
@@ -68,24 +74,6 @@ loadlev:
                     rect.width  = static_cast<float>(CELL_SIZE);
                     rect.height = static_cast<float>(CELL_SIZE);
 
-                    // maybe unnecessary?
-                    if (rect.x <= minX)
-                    {
-                        minX = rect.x;
-                    }
-                    if (rect.x >= maxX)
-                    {
-                        maxX = rect.x;
-                    }
-                    if (rect.y <= minY)
-                    {
-                        minY = rect.y;
-                    }
-                    if (rect.y >= maxY)
-                    {
-                        maxY = rect.y;
-                    }
-
                     map.push_back(Tile{block, rect});
                 }
                 if (block == 'c')
@@ -96,7 +84,9 @@ loadlev:
                 {
                     ++numInteractive;
                     map.back().status = numInteractive;
-                    npcs.push_back(std::make_unique<NPC>());
+                    npcs.push_back(std::make_unique<NPC>(
+                            m_Dialogue.at(static_cast<size_t>(numInteractive))
+                                    .sprite));
                     npcs.back()->GetHitbox().x = map.back().rect.x;
                     npcs.back()->GetHitbox().y = map.back().rect.y;
                 }
@@ -159,12 +149,12 @@ loadlev:
         return map;
     }
 
-    std::string Level::GetDialog(int idx)
+    DialogueItem Level::GetDialogue(int idx)
     {
-        if (idx < 0 || static_cast<size_t>(idx) >= dialog.size())
+        if (idx < 0 || static_cast<size_t>(idx) >= m_Dialogue.size())
         {
-            return "";
+            return {0, -1};
         }
-        return dialog.at(static_cast<size_t>(idx));
+        return m_Dialogue.at(static_cast<size_t>(idx));
     }
 } // namespace cd

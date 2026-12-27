@@ -226,7 +226,7 @@ namespace cd
                      BLACK);
             // 30px gap
             DrawText(
-                    R"(Uses raylib by raysan5,
+                    R"(Uses raylib by Raymon Santamaria,
   under zlib license. 
 View its source code at
   https://github.com/raysan5/raylib.)",
@@ -235,13 +235,25 @@ View its source code at
                     itemsFontSize,
                     BLACK);
             // 30px gap
+            DrawText(R"(Uses tomlplusplus by Mark Gillard,
+  under MIT license.
+View its source code at
+  https://github.com/marzer/
+  tomlplusplus.)",
+                     leftOffset,
+                     itemsFontSize * 10,
+                     itemsFontSize,
+                     BLACK);
+            // 30px gap
             DrawText(R"(Cube Dungeon is free software
   under the GNU GPLv3 or later.
+The game assets are under the
+  CC-BY-SA-4.0.
 View its source code at
   https://github.com/LambBread/
   platformer-game.)",
                      leftOffset,
-                     itemsFontSize * 10,
+                     itemsFontSize * 16,
                      itemsFontSize,
                      BLACK);
             // 30px gap
@@ -271,7 +283,7 @@ with this program.  If not, see
 
 Press Z to close the menu.)",
                     leftOffset,
-                    itemsFontSize * 16,
+                    itemsFontSize * 24,
                     itemsFontSize,
                     BLACK);
             EndMode2D();
