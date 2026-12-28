@@ -74,7 +74,9 @@ cmake --build build
 
 Cube Dungeon's source code is under the GPLv3-or-later and its assets are under CC-BY-SA-4.0.
 
-It uses [raylib](https://github.com/raysan5/raylib) by Ramon Santamaria (Zlib license), 
-and [tomlplusplus](https://github.com/marzer/tomlplusplus) by Mark Gillard (MIT license).
+Third Party Licenses:
 
-See [`LICENSE`](./LICENSE) and [`share/licenses`](./share/licenses) for details.
+- [raylib](https://github.com/raysan5/raylib) by Ramon Santamaria (Zlib license)
+- [tomlplusplus](https://github.com/marzer/tomlplusplus) by Mark Gillard (MIT license)
+
+See [`LICENSE`](./LICENSE) and [`share/res/licenses`](./share/res/licenses) for details.

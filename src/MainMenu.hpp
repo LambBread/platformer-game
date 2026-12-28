@@ -59,6 +59,7 @@ namespace cd
         bool                   usingMouse = true;
         Camera2D               camera = {0.0f, 0.0f, {0.0f, 0.0f}, 0.0f, 0.0f};
         Vector2                title;
+        std::string            creditText;
         static constexpr float X_TILES                         = 11.0f;
         static constexpr float Y_TILES                         = 9.0f;
         static constexpr float TIMER_INTERVAL                  = 0.25f;

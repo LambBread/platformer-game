@@ -35,6 +35,44 @@ static void DrawTextCenteredRect(const char* text,
     DrawText(text, textX, textY, fontSize, BLACK);
 }
 
+static std::string WrapText(const std::string& str, int fontSize, int maxWidth)
+{
+    std::istringstream paragraphs(str);
+    std::string        paragraph;
+    std::string        wrappedText;
+    bool               firstParagraph = true;
+
+    while (std::getline(paragraphs, paragraph))
+    {
+        if (!firstParagraph)
+        {
+            wrappedText += "\n";
+        }
+        firstParagraph = false;
+
+        std::istringstream words(paragraph);
+        std::string        word;
+        std::string        currentLine;
+        while (words >> word)
+        {
+            std::string testLine =
+                    currentLine.empty() ? word : currentLine + " " + word;
+            int lineWidth = MeasureText(testLine.c_str(), fontSize);
+            if (lineWidth > maxWidth && !currentLine.empty())
+            {
+                wrappedText += currentLine + "\n";
+                currentLine = word;
+            }
+            else
+            {
+                currentLine = testLine;
+            }
+        }
+        wrappedText += currentLine;
+    }
+    return wrappedText;
+}
+
 namespace cd
 {
     void MainMenu::OnCreate()
@@ -61,6 +99,57 @@ namespace cd
         camera.rotation             = 0.0f;
         camera.zoom                 = 1.0f;
         currentButtonHovered.status = ButtonHoveredEnum::PlayGame;
+
+        std::ifstream      zlibFile("res/licenses/raylib-Zlib.txt");
+        std::ifstream      mitFile("res/licenses/tomlplusplus-MIT.txt");
+        std::ifstream      gplFile("res/licenses/GPL-3.0-or-later.txt");
+        std::ifstream      ccbysaFile("res/licenses/CC-BY-SA-4.0.txt");
+        std::ostringstream ss;
+        std::string        creator = "By LambBread";
+        std::string        cdName  = "Cube Dungeon ";
+        cdName += CD_VERSION;
+#ifdef CD_CREATOR_REAL_NAME
+        creator += " (";
+        creator += CD_CREATOR_REAL_NAME;
+        creator += ")";
+#endif
+        creditText += creator + "\n\n";
+        creditText += cdName + "\n\n";
+        creditText += R"(Uses raylib, under zlib license. 
+View its source code at
+  https://github.com/raysan5/raylib.)";
+        creditText += "\n\n";
+        ss << zlibFile.rdbuf();
+        creditText += WrapText(ss.str(), 30, TYPICAL_WIDTH - 20);
+        ss.str("");
+        creditText += "\n\n";
+        creditText += R"(Uses tomlplusplus, under MIT license.
+View its source code at
+  https://github.com/marzer/
+  tomlplusplus.)";
+        creditText += "\n\n";
+        ss << mitFile.rdbuf();
+        creditText += WrapText(ss.str(), 30, TYPICAL_WIDTH - 20);
+        ss.str("");
+        creditText += "\n\n";
+        creditText += R"(Cube Dungeon is under the
+  GNU GPLv3 or later, with
+  the game assets under the
+  CC-BY-SA 4.0.
+View its source code at
+  https://github.com/LambBread/
+  platformer-game.
+
+Copyright (c) 2026 LambBread.)";
+        creditText += "\n\n";
+        ss << gplFile.rdbuf();
+        creditText += WrapText(ss.str(), 30, TYPICAL_WIDTH - 20);
+        ss.str("");
+        creditText += "\n\n";
+        ss << ccbysaFile.rdbuf();
+        creditText += WrapText(ss.str(), 30, TYPICAL_WIDTH - 20);
+        ss.str("");
+        creditText += "\n\nPress Z to exit.";
     }
 
     void MainMenu::OnUpdate(float fDeltaTime)
@@ -179,14 +268,6 @@ namespace cd
         constexpr int leftOffset    = 20;
         constexpr int titleSize     = 50;
 
-        std::string creator = "By LambBread";
-        std::string cdName  = "Cube Dungeon ";
-        cdName += CD_VERSION;
-#ifdef CD_CREATOR_REAL_NAME
-        creator += " (";
-        creator += CD_CREATOR_REAL_NAME;
-        creator += ")";
-#endif
         if (state == State::MainMenu)
         {
             DrawTextCenteredRect("Play Game",
@@ -213,79 +294,30 @@ namespace cd
         else if (state == State::Credits)
         {
             BeginMode2D(camera);
-            DrawText(cdName.c_str(),
+            DrawText(creditText.c_str(),
                      leftOffset,
                      itemsFontSize,
                      itemsFontSize,
                      BLACK);
             // 30px gap
-            DrawText(creator.c_str(),
-                     leftOffset,
-                     itemsFontSize * 3,
-                     itemsFontSize,
-                     BLACK);
-            // 30px gap
-            DrawText(
-                    R"(Uses raylib by Raymon Santamaria,
-  under zlib license. 
-View its source code at
-  https://github.com/raysan5/raylib.)",
-                    leftOffset,
-                    itemsFontSize * 5,
-                    itemsFontSize,
-                    BLACK);
-            // 30px gap
-            DrawText(R"(Uses tomlplusplus by Mark Gillard,
-  under MIT license.
-View its source code at
-  https://github.com/marzer/
-  tomlplusplus.)",
-                     leftOffset,
-                     itemsFontSize * 10,
-                     itemsFontSize,
-                     BLACK);
-            // 30px gap
-            DrawText(R"(Cube Dungeon is free software
-  under the GNU GPLv3 or later.
-The game assets are under the
-  CC-BY-SA-4.0.
-View its source code at
-  https://github.com/LambBread/
-  platformer-game.)",
-                     leftOffset,
-                     itemsFontSize * 16,
-                     itemsFontSize,
-                     BLACK);
-            // 30px gap
-            DrawText(
-                    R"(Copyright (c) 2026 LambBread
+            // DrawText(cdName.c_str(),
+            //         leftOffset,
+            //         itemsFontSize,
+            //         itemsFontSize,
+            //         BLACK);
+            //// 30px gap
+            // DrawText(creator.c_str(),
+            //          leftOffset,
+            //          itemsFontSize * 3,
+            //          itemsFontSize,
+            //          BLACK);
+            //// 30px gap
+            // DrawText(
 
-This program is free software: you can
-redistribute it and/or modify it
-under the terms of the GNU General
-Public License as published by the 
-Free Software Foundation, either 
-version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the 
-hope that it will be useful, but WITHOUT
-ANY WARRANTY; without even the implied
-warranty of MERCHANTABILITY or 
-FITNESS FOR A PARTICULAR PURPOSE. 
-See the GNU General Public License 
-for more details.
-
-You should have received a copy of the
-GNU General Public License along
-with this program.  If not, see 
-<https://www.gnu.org/licenses/>.
-
-Press Z to close the menu.)",
-                    leftOffset,
-                    itemsFontSize * 24,
-                    itemsFontSize,
-                    BLACK);
+            //        leftOffset,
+            //        itemsFontSize * 5,
+            //        itemsFontSize,
+            //        BLACK);
             EndMode2D();
         }
         else if (state == State::Controls)
