@@ -37,6 +37,7 @@ else()
     find_package(raylib REQUIRED)
     find_package(tomlplusplus CONFIG REQUIRED)
 endif()
+find_package(Threads REQUIRED)
 
 
 file(
@@ -50,7 +51,7 @@ if(WIN32)
 else()
     add_executable(${PROJECT_NAME} "${CD_SRCS}")
 endif()
-target_link_libraries(${PROJECT_NAME} raylib tomlplusplus::tomlplusplus)
+target_link_libraries(${PROJECT_NAME} raylib tomlplusplus::tomlplusplus Threads::Threads)
 target_precompile_headers(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/core/pch.hpp")
 target_compile_definitions(${PROJECT_NAME} PRIVATE CD_VERSION="${CMAKE_PROJECT_VERSION}")
 if(CD_ALLOW_UNSUPPORTED)
