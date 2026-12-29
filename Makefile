@@ -5,7 +5,7 @@ BUILD_TYPE ?= RelWithDebInfo
 all: build
 
 configure:
-	cmake -S . -B build -G "$(CMAKE_GENERATOR)" -DCMAKE_BUILD_TYPE=$(BUILD_TYPE)
+	cmake -S . -B build -G "$(CMAKE_GENERATOR)" -DCMAKE_BUILD_TYPE=$(BUILD_TYPE) $(CMAKE_OPTS)
 
 build: configure
 	cmake --build build

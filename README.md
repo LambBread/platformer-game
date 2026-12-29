@@ -1,7 +1,6 @@
 # Cube Dungeon
 
-A platformer game written in C++. Try to escape
-the maze.
+A platformer game written in C++. Try to escape the maze.
 
 Controls:
 
@@ -16,9 +15,18 @@ Controller input is also supported, as described in the main menu.
 
 ## Building
 
-*Note: macOS, \*BSD, and mobile operating systems are not yet supported. Currently, the only
-supported platforms are Linux, Emscripten, and Windows. The only systems that have been tested
-are NixOS with gcc, Emscripten on NixOS, and Windows with MinGW.*
+### Support
+
+macOS, \*BSD, and Android are not yet supported. Currently, the only
+supported platforms are Linux, Emscripten, and Windows. There are no
+plans to support iOS.
+
+The only systems that have been tested are:
+
+ - NixOS 27.05 with gcc 16.2
+ - Ubuntu 26.04 with gcc 15.2
+ - Windows 11 25H2 with MinGW gcc 16.2
+ - Emscripten
 
 ### Nix (recommended)
 
@@ -51,10 +59,10 @@ Prerequisites:
 - A build system, e.g. Ninja, Make
 - Emscripten (optional)
 - clang-format (optional)
-- raylib installed via system package manager (default), or
-  set option `CD_USE_FETCHCONTENT` on (default on Emscripten and Windows)
-- tomlplusplus installed via system package manager (default), or
-  set option `CD_USE_FETCHCONTENT` on (default on Emscripten and Windows)
+- raylib installed via system package manager if option 
+  `CD_USE_FETCHCONTENT` is off
+- tomlplusplus installed via system package manager if
+  option `CD_USE_FETCHCONTENT` is off
 
 At the root of the project, run:
 

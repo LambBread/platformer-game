@@ -115,7 +115,9 @@ namespace cd
 #endif
         creditText += creator + "\n\n";
         creditText += cdName + "\n\n";
-        creditText += R"(Uses raylib, under zlib license. 
+        creditText += R"(Uses raylib, under zlib license.
+Depending on your build, it may
+be a static or a shared library.
 View its source code at
   https://github.com/raysan5/raylib.)";
         creditText += "\n\n";
@@ -124,6 +126,8 @@ View its source code at
         ss.str("");
         creditText += "\n\n";
         creditText += R"(Uses tomlplusplus, under MIT license.
+Depending on your build, it may be a 
+header-only, static, or shared library.
 View its source code at
   https://github.com/marzer/
   tomlplusplus.)";

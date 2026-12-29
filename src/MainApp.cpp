@@ -103,43 +103,41 @@ namespace cd
 
 namespace fs = std::filesystem;
 
-int main(int argc, char** argv)
+#ifdef _WIN32
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
+#else
+int main()
+#endif
 {
-    (void)argv;
-    (void)argc;
 // TODO: macOS, BSD support
 // could move to utils?
 #ifndef __EMSCRIPTEN__
-    if (argc > 0)
-    {
-        fs::path exePath;
+    fs::path exePath;
 #    ifdef __linux__
-        exePath = fs::canonical("/proc/self/exe");
+    exePath = fs::canonical("/proc/self/exe");
 #    elif defined(_WIN32)
-        std::vector<wchar_t> buffer(MAX_PATH);
-        while (true)
+    std::vector<wchar_t> buffer(MAX_PATH);
+    while (true)
+    {
+        DWORD length = GetModuleFileNameW(nullptr,
+                                          buffer.data(),
+                                          static_cast<DWORD>(buffer.size()));
+        if (length == 0)
         {
-            DWORD length =
-                    GetModuleFileNameW(nullptr,
-                                       buffer.data(),
-                                       static_cast<DWORD>(buffer.size()));
-            if (length == 0)
-            {
-                throw std::runtime_error("GetModuleFileNameW failed");
-            }
-            if (length < buffer.size())
-            {
-                exePath = fs::canonical(
-                        fs::path(buffer.data(), buffer.data() + length));
-                break;
-            }
-            buffer.resize(buffer.size() * 2);
+            throw std::runtime_error("GetModuleFileNameW failed");
         }
-#    endif
-        fs::path exeDir = exePath.parent_path();
-        exeDir /= "../share/CubeDungeon";
-        fs::current_path(exeDir);
+        if (length < buffer.size())
+        {
+            exePath = fs::canonical(
+                    fs::path(buffer.data(), buffer.data() + length));
+            break;
+        }
+        buffer.resize(buffer.size() * 2);
     }
+#    endif
+    fs::path exeDir = exePath.parent_path();
+    exeDir /= "../share/CubeDungeon";
+    fs::current_path(exeDir);
 #endif
     cd::MainApp app;
     app.Run(cd::TYPICAL_WIDTH, cd::TYPICAL_HEIGHT, "Cube Dungeon");
