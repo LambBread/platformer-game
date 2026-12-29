@@ -16,29 +16,35 @@
  */
 #pragma once
 #define _USE_MATH_DEFINES
-#include <algorithm>
-// #include <any>
+#ifndef __cplusplus
+#    error "Cube Dungeon only supports C++!"
+#endif
+#if (defined(_MSVC_LANG) && _MSVC_LANG >= 202002L) ||                          \
+        (!defined(_MSVC_LANG) && __cplusplus >= 202002L)
+// C++20 or newer
+#else
+#    error "Cube Dungeon requires at least C++20 to compile."
+#endif
+
+#if !defined(__linux__) && !defined(__EMSCRIPTEN__) && !defined(_WIN32) &&     \
+        !defined(__APPLE__) && !defined(__FreeBSD__) &&                        \
+        !defined(CD_ALLOW_UNSUPPORTED_PLATFORM)
+#    error "Cube Dungeon currently only officially supports Linux, \
+Emscripten, Windows, macOS, and FreeBSD. Define CD_ALLOW_UNSUPPORTED_PLATFORM \
+if you know what you are doing."
+#endif
+// #include <algorithm>
 #include <cmath>
 #include <fstream>
 #include <functional>
 #include <iostream>
 #include <memory>
 #include <random>
-#include <ranges>
 #include <sstream>
 #include <string>
-#include <string_view>
-// #include <optional>
 #include <unordered_map>
 #include <vector>
-#ifndef __EMSCRIPTEN__
-#    include <filesystem>
-#    if !defined(__linux__) && !defined(_WIN32)
-#        error Cube Dungeon currently only supports Linux, Emscripten, and Windows.
-#    endif
-#else
-#    include <emscripten.h>
-#endif
+
 #ifdef _WIN32
 #    ifndef WIN32_LEAN_AND_MEAN
 #        define WIN32_LEAN_AND_MEAN
@@ -68,6 +74,5 @@
 #include <toml++/toml.hpp>
 // clang-format off
 #include "Layer.hpp"
-#include "App.hpp"
 #include "Utils.hpp"
 // clang-format on

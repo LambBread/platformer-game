@@ -67,13 +67,12 @@ namespace cd
         std::mt19937 gen;
 
     private:
-        static constexpr int              NUM_LEVELS = 15;
-        static constexpr std::string_view DELIMITER  = "$\n\n";
-        int                               level      = 0;
-        std::vector<int>                  coins;
-        std::vector<Level>                m_Lvls;
-        std::vector<Texture2D>            m_Texs;
-        std::vector<Sound>                m_Snds;
-        std::vector<std::string>          m_Dialogue;
+        static constexpr int     NUM_LEVELS = 15;
+        int                      level      = 0;
+        std::vector<int>         coins;
+        std::vector<Level>       m_Lvls;
+        std::vector<Texture2D>   m_Texs;
+        std::vector<Sound>       m_Snds;
+        std::vector<std::string> m_Dialogue;
     };
 } // namespace cd

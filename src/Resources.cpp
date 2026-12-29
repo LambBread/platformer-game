@@ -16,6 +16,9 @@
  */
 #include "Resources.hpp"
 
+#include <ranges>
+#include <string_view>
+
 #include "Player.hpp"
 #include "core/pch.hpp"
 
@@ -23,6 +26,7 @@ namespace cd
 {
     void Resources::OnCreate()
     {
+        constexpr std::string_view DELIMITER = "$\n\n";
         gen.seed(std::random_device{}());
         InitAudioDevice();
         m_Snds.push_back(LoadSound("res/snd/blip.wav"));

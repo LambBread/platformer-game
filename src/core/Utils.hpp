@@ -58,4 +58,12 @@ namespace cd
         ss << x;
         return ss.str();
     }
+
+    void        MoveToResDir();
+    void        DrawTextCenteredRect(const char* text,
+                                     Rectangle   rect,
+                                     int         fontSize,
+                                     bool        hovered);
+    std::string WrapText(const std::string& str, int fontSize, int maxWidth);
+
 } // namespace cd

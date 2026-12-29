@@ -20,6 +20,7 @@
 #include "MainMenu.hpp"
 #include "Player.hpp"
 #include "Resources.hpp"
+#include "core/App.hpp"
 #include "core/pch.hpp"
 namespace cd
 {

@@ -17,13 +17,13 @@ Controller input is also supported, as described in the main menu.
 
 ### Support
 
-macOS, \*BSD, and Android are not yet supported. Currently, the only
-supported platforms are Linux, Emscripten, and Windows. There are no
-plans to support iOS.
+Android and non-FreeBSD BSDs are not yet officially supported. Currently, the only
+officially supported platforms are Linux, Emscripten, Windows, macOS, and FreeBSD. There are no
+plans to support iOS since it does not support raylib.
 
 The only systems that have been tested are:
 
- - NixOS 27.05 with gcc 16.2
+ - NixOS 26.05/26.11/27.05 with gcc 16.2
  - Ubuntu 26.04 with gcc 15.2
  - Windows 11 25H2 with MinGW gcc 16.2
  - Emscripten

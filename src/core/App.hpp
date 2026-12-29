@@ -29,10 +29,3 @@ namespace cd
         App() = default;
     };
 } // namespace cd
-#define RAYAPP_MAIN(mainapp, width, height, title)                             \
-    int main(int argc, char** argv)                                            \
-    {                                                                          \
-        mainapp app;                                                           \
-        app.Run((width), (height), (title));                                   \
-        return 0;                                                              \
-    }

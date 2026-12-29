@@ -1,0 +1,111 @@
+name: Build
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  BUILD_TYPE: Release
+  BUILD_DIR: build
+
+jobs:
+  build-native:
+    name: Build (${{ matrix.os_label }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os_label: ubuntu-latest
+            runs_on: ubuntu-latest
+            artifact_name: build-linux-ubuntu
+            use_fetchcontent: ON
+          - os_label: windows-latest
+            runs_on: windows-latest
+            artifact_name: build-windows
+            use_fetchcontent: ON
+          - os_label: macos-latest
+            runs_on: macos-latest
+            artifact_name: build-macos
+            use_fetchcontent: ON
+
+    runs-on: ${{ matrix.runs_on }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update &&
+          sudo apt-get install -y \
+            libasound2-dev \
+            libx11-dev \
+            libxrandr-dev \
+            libxi-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev \
+            libxcursor-dev \
+            libxinerama-dev \
+            libwayland-dev \
+            libxkbcommon-dev
+        
+      - name: Install Windows dependencies
+        if: runner.os == 'Windows'
+        run: choco install -y nsis --no-progress
+
+      - name: Configure CMake
+        run: |
+          cmake -S . -B ${{ env.BUILD_DIR }} \
+            -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} \
+            -DCD_USE_FETCHCONTENT=${{ matrix.use_fetchcontent }}
+
+      - name: Build project
+        run: cmake --build ${{ env.BUILD_DIR }} --config ${{ env.BUILD_TYPE }} --parallel
+
+      - name: Package with CPack
+        run: cd ${{ env.BUILD_DIR }} && cpack -C ${{ env.BUILD_TYPE }}
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: |
+            ${{ env.BUILD_DIR }}/*.exe
+            ${{ env.BUILD_DIR }}/*.zip
+            ${{ env.BUILD_DIR }}/*.tar.gz
+          if-no-files-found: warn
+
+  build-freebsd:
+    name: Build (freebsd)
+    runs-on: ubuntu-latest
+    env:
+      ARTIFACT_STAGE: artifact-freebsd
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build on FreeBSD VM
+        uses: vmactions/freebsd-vm@v1
+        with:
+          prepare: |
+            pkg install -y cmake ninja raylib tomlplusplus pkgconf
+          run: |
+            cmake -S . -B "${BUILD_DIR}" -G Ninja \
+              -DCMAKE_BUILD_TYPE="${BUILD_TYPE}" \
+              -DCD_USE_FETCHCONTENT=OFF
+            cmake --build "${BUILD_DIR}" --parallel
+            cd build && cpack -C "${BUILD_TYPE}"
+
+            mkdir -p "${ARTIFACT_STAGE}"
+            cp -v "${BUILD_DIR}"/*.tar.gz "${ARTIFACT_STAGE}/"
+
+      - name: Upload FreeBSD artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-freebsd
+          path: ${{ env.ARTIFACT_STAGE }}/*
+          if-no-files-found: warn

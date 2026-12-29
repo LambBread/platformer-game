@@ -18,61 +18,6 @@
 
 #include "core/pch.hpp"
 
-// could move to utils?
-static void DrawTextCenteredRect(const char* text,
-                                 Rectangle   rect,
-                                 int         fontSize,
-                                 bool        hovered)
-{
-    int textWidth = MeasureText(text, fontSize);
-
-    int textX = static_cast<int>(
-            rect.x + (rect.width - static_cast<float>(textWidth)) / 2.0f);
-    int textY = static_cast<int>(
-            rect.y + (rect.height - static_cast<float>(fontSize)) / 2.0f);
-
-    DrawRectangleRec(rect, hovered ? LIGHTGRAY : GRAY);
-    DrawText(text, textX, textY, fontSize, BLACK);
-}
-
-static std::string WrapText(const std::string& str, int fontSize, int maxWidth)
-{
-    std::istringstream paragraphs(str);
-    std::string        paragraph;
-    std::string        wrappedText;
-    bool               firstParagraph = true;
-
-    while (std::getline(paragraphs, paragraph))
-    {
-        if (!firstParagraph)
-        {
-            wrappedText += "\n";
-        }
-        firstParagraph = false;
-
-        std::istringstream words(paragraph);
-        std::string        word;
-        std::string        currentLine;
-        while (words >> word)
-        {
-            std::string testLine =
-                    currentLine.empty() ? word : currentLine + " " + word;
-            int lineWidth = MeasureText(testLine.c_str(), fontSize);
-            if (lineWidth > maxWidth && !currentLine.empty())
-            {
-                wrappedText += currentLine + "\n";
-                currentLine = word;
-            }
-            else
-            {
-                currentLine = testLine;
-            }
-        }
-        wrappedText += currentLine;
-    }
-    return wrappedText;
-}
-
 namespace cd
 {
     void MainMenu::OnCreate()
@@ -298,30 +243,13 @@ Copyright (c) 2026 LambBread.)";
         else if (state == State::Credits)
         {
             BeginMode2D(camera);
+            // TODO: optimize credit printing
+            // maybe only print text that is visible?
             DrawText(creditText.c_str(),
                      leftOffset,
                      itemsFontSize,
                      itemsFontSize,
                      BLACK);
-            // 30px gap
-            // DrawText(cdName.c_str(),
-            //         leftOffset,
-            //         itemsFontSize,
-            //         itemsFontSize,
-            //         BLACK);
-            //// 30px gap
-            // DrawText(creator.c_str(),
-            //          leftOffset,
-            //          itemsFontSize * 3,
-            //          itemsFontSize,
-            //          BLACK);
-            //// 30px gap
-            // DrawText(
-
-            //        leftOffset,
-            //        itemsFontSize * 5,
-            //        itemsFontSize,
-            //        BLACK);
             EndMode2D();
         }
         else if (state == State::Controls)
