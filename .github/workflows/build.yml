@@ -95,11 +95,15 @@ jobs:
           prepare: |
             pkg install -y cmake ninja git raylib tomlplusplus pkgconf
           run: |
+            BUILD_DIR="${{ env.BUILD_DIR }}"
+            BUILD_TYPE="${{ env.BUILD_TYPE }}"
+            ARTIFACT_STAGE="${{ env.ARTIFACT_STAGE }}"
+
             cmake -S . -B "${BUILD_DIR}" -G Ninja \
               -DCMAKE_BUILD_TYPE="${BUILD_TYPE}" \
               -DCD_USE_FETCHCONTENT=OFF
             cmake --build "${BUILD_DIR}" --parallel
-            cd build && cpack -C "${BUILD_TYPE}"
+            cd build && cpack -C "${BUILD_TYPE}" && cd ..
 
             mkdir -p "${ARTIFACT_STAGE}"
             cp -v "${BUILD_DIR}"/*.tar.gz "${ARTIFACT_STAGE}/"
