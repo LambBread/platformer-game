@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.28)
 project(CubeDungeon 
     VERSION 0.2.8
     LANGUAGES C CXX
@@ -10,12 +10,15 @@ project(CubeDungeon
 #    set(CD_USE_FETCHCONTENT_VALUE OFF)
 #endif()
 
+# make raylib avoid building examples
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+
 option(CD_FORMAT "Add clang-format support" ON)
 option(CD_USE_FETCHCONTENT "Use FetchContent instead of find_package" ON)
 option(CD_ALLOW_UNSUPPORTED "Allow unsupported platforms" OFF)
 
 if(EMSCRIPTEN)
-    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s USE_GLFW=3 -s ASSERTIONS=1 -s WASM=1 -s ASYNCIFY -s GL_ENABLE_GET_PROC_ADDRESS=1 --preload-file ${CMAKE_SOURCE_DIR}/share/CubeDungeon/res@/res -sNO_DISABLE_EXCEPTION_CATCHING")
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s USE_GLFW=3 -s ASSERTIONS=1 -s WASM=1 -s ASYNCIFY -s GL_ENABLE_GET_PROC_ADDRESS=1 --preload-file ${CMAKE_CURRENT_SOURCE_DIR}/share/CubeDungeon/res@/res -sNO_DISABLE_EXCEPTION_CATCHING")
         set(CMAKE_EXECUTABLE_SUFFIX ".html")
 endif()
 
@@ -24,15 +27,20 @@ if(CD_USE_FETCHCONTENT)
     FetchContent_Declare(
     	raylib
     	GIT_REPOSITORY https://github.com/raysan5/raylib.git
-    	GIT_TAG 6.0
+    	GIT_TAG 6.2
+        EXCLUDE_FROM_ALL
+        SYSTEM
     )
     FetchContent_Declare(
         tomlplusplus
         GIT_REPOSITORY https://github.com/marzer/tomlplusplus.git
         GIT_TAG v3.5.2
+        EXCLUDE_FROM_ALL
+        SYSTEM
     )
-    FetchContent_MakeAvailable(raylib)
-    FetchContent_MakeAvailable(tomlplusplus)
+    # exclude from all to avoid cluttering built packages with raylib/tomlplusplus
+
+    FetchContent_MakeAvailable(raylib tomlplusplus)
 else()
     find_package(raylib REQUIRED)
     find_package(tomlplusplus CONFIG REQUIRED)
@@ -59,6 +67,8 @@ if(CD_ALLOW_UNSUPPORTED)
 endif()
 
 
+# extra warnings
+
 set(PROJECT_WARNINGS_CXX
   $<$<CXX_COMPILER_ID:MSVC>:/W4 /permissive->
   $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:
@@ -82,18 +92,19 @@ target_compile_options(${PROJECT_NAME} PRIVATE
   $<$<COMPILE_LANGUAGE:C>:${PROJECT_WARNINGS_C}>
 )
 
+
 install(TARGETS ${PROJECT_NAME}
     RUNTIME DESTINATION bin
     LIBRARY DESTINATION lib
     ARCHIVE DESTINATION lib
 )
-install(DIRECTORY "${CMAKE_SOURCE_DIR}/share/"
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/share/"
     DESTINATION share
 )
 set(CPACK_PACKAGE_NAME "cube-dungeon-platformer")
 set(CPACK_PACKAGE_VENDOR "LambBread")
 set(CPACK_PACKAGE_CONTACT "139511212+LambBread@users.noreply.github.com")
-set(CPACK_PACKAGE_DESCRIPTION_SUMMARY ${PROJECT_DESCRIPTION})
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "${PROJECT_DESCRIPTION}")
 set(CPACK_PACKAGE_INSTALL_DIRECTORY "${PROJECT_NAME}")
 set(CPACK_PROJECT_VERSION_MAJOR ${PROJECT_VERSION_MAJOR})
 set(CPACK_PROJECT_VERSION_MINOR ${PROJECT_VERSION_MINOR})
@@ -112,11 +123,16 @@ set(CPACK_FREEBSD_PACKAGE_WWW "https://github.com/LambBread/platformer-game")
 set(CPACK_FREEBSD_PACKAGE_LICENSE "GPLv3+")
 set(CPACK_FREEBSD_PACKAGE_ORIGIN "games/cube-dungeon-platformer")
 set(CPACK_FREEBSD_PACKAGE_CATEGORIES "games")
-set(CPACK_FREEBSD_PACKAGE_DEPS "devel/raylib" "devel/tomlplusplus")
+set(CPACK_FREEBSD_PACKAGE_DEPS 
+    "x11/libX11" "x11/libXrandr" 
+    "x11/libXinerama" "x11/libXcursor"
+    "x11/libXi" "graphics/mesa-libs")
 set(CPACK_RPM_PACKAGE_LICENSE "GPL-3.0-or-later")
 set(CPACK_RPM_PACKAGE_GROUP "Amusements/Games")
-set(CPACK_RPM_PACKAGE_AUTOREQ ON)
 set(CPACK_RPM_PACKAGE_REQUIRES "alsa-lib, mesa-libGL, libX11, libXrandr, libXi, libXcursor, libXinerama, libatomic")
+set(CPACK_DEBIAN_PACKAGE_MAINTAINER "LambBread <139511212+LambBread@users.noreply.github.com>")
+set(CPACK_DEBIAN_FILE_NAME "DEB-DEFAULT")
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "libasound2, libx11, libxrandr, libxi, libglu1-mesa, libxcursor, libwayland, libxkbcommon")
 
 set(CPACK_PACKAGE_EXECUTABLE "${PROJECT_NAME}" "${PROJECT_DESCRIPTION}")
 set(CPACK_CREATE_DESKTOP_LINKS "${PROJECT_NAME}")
@@ -133,17 +149,13 @@ if(WIN32)
 elseif(APPLE)
     set(CPACK_GENERATOR "TGZ;DragNDrop")
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    set(CPACK_GENERATOR "TGZ;RPM")
-    # TODO: DEB?
-    # maybe Arch? through manual PKGBUILD
+    set(CPACK_GENERATOR "TGZ;RPM;DEB")
 elseif(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
-    # TODO: Test on FreeBSD
     set(CPACK_GENERATOR "TGZ;FREEBSD")
 else()
     set(CPACK_GENERATOR "TGZ")
     # probably unix-like
 endif()
-
 
 include(CPack)
 
