@@ -26,6 +26,7 @@ The only systems that have been tested are:
  - NixOS 26.05/26.11/27.05 with gcc 16.2
  - Ubuntu 26.04 with gcc 15.2
  - Windows 11 25H2 with MinGW gcc 16.2
+ - Windows 11 25H2 with MSVC
  - Emscripten
 
 ### Nix (recommended)
@@ -87,4 +88,4 @@ Third Party Licenses:
 - [raylib](https://github.com/raysan5/raylib) by Ramon Santamaria (Zlib license)
 - [tomlplusplus](https://github.com/marzer/tomlplusplus) by Mark Gillard (MIT license)
 
-See [`LICENSE`](./LICENSE) and [`share/res/licenses`](./share/res/licenses) for details.
+See [`LICENSE`](./LICENSE) and [`share/CubeDungeon/res/licenses`](./share/CubeDungeon/res/licenses) for details.

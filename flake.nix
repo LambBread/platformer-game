@@ -63,6 +63,8 @@
                         gdb
                         emscripten
                         python3
+                        dpkg
+                        rpm
                     ];
                     shellHook = ''
                         echo "Cube Dungeon development environment loaded!"

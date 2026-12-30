@@ -41,6 +41,7 @@ jobs:
         run: |
           sudo apt-get update &&
           sudo apt-get install -y \
+            rpm \
             libasound2-dev \
             libx11-dev \
             libxrandr-dev \
@@ -77,6 +78,9 @@ jobs:
             ${{ env.BUILD_DIR }}/*.exe
             ${{ env.BUILD_DIR }}/*.zip
             ${{ env.BUILD_DIR }}/*.tar.gz
+            ${{ env.BUILD_DIR }}/*.dmg
+            ${{ env.BUILD_DIR }}/*.rpm
+            ${{ env.BUILD_DIR }}/*.deb
           if-no-files-found: warn
 
   build-freebsd:
@@ -107,6 +111,7 @@ jobs:
 
             mkdir -p "${ARTIFACT_STAGE}"
             cp -v "${BUILD_DIR}"/*.tar.gz "${ARTIFACT_STAGE}/"
+            cp -v "${BUILD_DIR}"/*.pkg "${ARTIFACT_STAGE}/"
 
       - name: Upload FreeBSD artifact
         uses: actions/upload-artifact@v7

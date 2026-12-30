@@ -38,6 +38,11 @@ namespace cd
         diabox->resources = resources.get();
         player->OnCreate();
         mainMenu->OnCreate();
+        Image icon = LoadImage("CubeDungeon.png");
+        ImageFormat(&icon, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
+        SetWindowIcon(icon);
+        UnloadImage(icon);
+
         SetTargetFPS(120);
     }
     void MainApp::OnUpdate(float fDeltaTime)

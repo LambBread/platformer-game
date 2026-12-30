@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Cube Dungeon
-Comment=A platformer game written in raylib.
+Comment=A platformer game written in C++ where you try to escape the maze.
 Exec=CubeDungeon
 Icon=CubeDungeon
 Terminal=false
