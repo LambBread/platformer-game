@@ -67,12 +67,29 @@ namespace cd
         std::mt19937 gen;
 
     private:
-        static constexpr int     NUM_LEVELS = 15;
-        int                      level      = 0;
-        std::vector<int>         coins;
-        std::vector<Level>       m_Lvls;
-        std::vector<Texture2D>   m_Texs;
-        std::vector<Sound>       m_Snds;
-        std::vector<std::string> m_Dialogue;
+        // TODO: auto detect level count
+        // std::filesystem? (or raylib functions?)
+        static constexpr int          NUM_LEVELS = 15;
+        int                           level      = 0;
+        std::vector<int>              coins;
+        std::vector<Level>            m_Lvls;
+        std::vector<Texture2D>        m_Texs;
+        std::vector<Sound>            m_Snds;
+        std::vector<std::string>      m_Dialogue;
+        std::unordered_map<char, int> tileMap = {{'#', 0},
+                                                 {'c', 1},
+                                                 {'@', 2},
+                                                 {'p', 3},
+                                                 {'!', 5},
+                                                 {'<', 6},
+                                                 {'>', 7},
+                                                 {'x', 8},
+                                                 {'v', 9},
+                                                 {'^', 10},
+                                                 {'l', 11},
+                                                 {'L', 12},
+                                                 {'$', 13},
+                                                 {'%', 14},
+                                                 {'k', 5}};
     };
 } // namespace cd

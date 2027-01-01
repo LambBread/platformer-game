@@ -33,6 +33,9 @@
 Emscripten, Windows, macOS, and FreeBSD. Define CD_ALLOW_UNSUPPORTED_PLATFORM \
 if you know what you are doing."
 #endif
+// raylib only supports GetApplicationDirectory() on
+// Windows/Linux/macOS/Emscripten/FreeBSD
+
 // #include <algorithm>
 #include <cmath>
 #include <fstream>

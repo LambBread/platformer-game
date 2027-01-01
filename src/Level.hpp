@@ -50,6 +50,7 @@ namespace cd
         Enemy*             LocateEnemyTouching(const Rectangle& rect);
         int                currentCoins       = 0;
         int                numCoins           = 0;
+        int                semiladdersLeft    = 0;
         float              speedRewardAccumed = 0.0f;
         std::vector<std::unique_ptr<NPC>>   npcs;
         std::vector<std::unique_ptr<Enemy>> enemies;

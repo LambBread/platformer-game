@@ -112,7 +112,12 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 int main()
 #endif
 {
-    cd::MoveToResDir();
+#ifndef __EMSCRIPTEN
+    // std::cout << GetApplicationDirectory();
+    ChangeDirectory(GetApplicationDirectory());
+    ChangeDirectory("../share/CubeDungeon");
+#endif
+    // cd::MoveToResDir();
     cd::MainApp app;
     app.Run(cd::TYPICAL_WIDTH, cd::TYPICAL_HEIGHT, "Cube Dungeon");
     return 0;

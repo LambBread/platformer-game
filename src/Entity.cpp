@@ -124,7 +124,8 @@ namespace cd
         if (resources->GetLevel().Touching(hitbox, 'l') && hasLadderKey)
         {
             onGround = true;
-            velocity.y *= (1.0f - LADDER_SMOOTH * fDeltaTime);
+            // velocity.y *= (1.0f - LADDER_SMOOTH * fDeltaTime);
+            velocity.y *= powf(LADDER_SMOOTH, fDeltaTime);
         }
         else
         {
@@ -135,25 +136,25 @@ namespace cd
         {
             OnMaxSpeed();
         }
-        velocity.x *= (1 - FRICTION * fDeltaTime);
-        // 3pi/2 rad = 270 deg = down
-        //+y = down
-        MoveAngle(static_cast<float>(M_PI) * 1.5f, velocity.y * fDeltaTime);
-        // 0 rad = right
-        //+x = right
-        MoveAngle(0.0f, velocity.x * fDeltaTime);
-    }
+        // velocity.x *= (1.0f - FRICTION * fDeltaTime);
+        velocity.x *= powf(FRICTION, fDeltaTime);
+        MoveAngle(1, velocity.y * fDeltaTime);
+        MoveAngle(0, velocity.x * fDeltaTime);
 
-    void Entity::MoveAngle(float angle, float px)
-    {
-        Vector2 lastPos = {hitbox.x, hitbox.y};
         if (resources->GetLevel().TouchingSolid(hitbox))
         {
             // move up
-            hitbox.y -= STUCK_FIX * GetFrameTime();
-            return;
+            hitbox.y -= STUCK_FIX * fDeltaTime;
         }
-        hitbox.x += px * cosf(angle);
+    }
+
+    void Entity::MoveAngle(int axis, float px)
+    {
+        // axis 1 = vertical
+        // 0 = horizontal
+
+        Vector2 lastPos = {hitbox.x, hitbox.y};
+        hitbox.x += (axis == 0) ? px : 0.0f;
         if (resources->GetLevel().TouchingSolid(hitbox))
         {
             // smashing logic
@@ -161,13 +162,14 @@ namespace cd
             SmashLogicHoriz();
 
             hitbox.x = lastPos.x;
+            velocity.x *= -X_BOUNCINESS;
             if (canWallJump && !onGround)
             {
                 onGround    = true;
                 canWallJump = false;
             }
         }
-        hitbox.y -= px * sinf(angle);
+        hitbox.y += (axis == 1) ? px : 0.0f;
         if (resources->GetLevel().TouchingSolid(hitbox))
         {
             // smashing logic
@@ -182,7 +184,8 @@ namespace cd
                 onGround    = true;
                 canWallJump = true;
             }
-            velocity.y = 0.0f;
+            velocity.y *= -Y_BOUNCINESS;
+            // velocity.y = 0.0f;
         }
     }
 } // namespace cd

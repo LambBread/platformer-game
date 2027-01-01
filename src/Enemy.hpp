@@ -64,5 +64,7 @@ namespace cd
         static constexpr float MIN_DEATHTIME   = 0.1f;
         static constexpr float MAX_DEATHTIME   = 0.2f;
         float                  speed           = 1000.0f;
+        std::uniform_real_distribution<float> deathTimeDist{MIN_DEATHTIME,
+                                                            MAX_DEATHTIME};
     };
 } // namespace cd

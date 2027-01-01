@@ -52,6 +52,10 @@ namespace cd
         std::ostringstream ss;
         std::string        creator = "By LambBread";
         std::string        cdName  = "Cube Dungeon ";
+        std::string        tomlppVersion;
+        tomlppVersion += ToString(TOML_LIB_MAJOR) + ".";
+        tomlppVersion += ToString(TOML_LIB_MINOR) + ".";
+        tomlppVersion += ToString(TOML_LIB_PATCH);
         cdName += CD_VERSION;
 #ifdef CD_CREATOR_REAL_NAME
         creator += " (";
@@ -60,7 +64,9 @@ namespace cd
 #endif
         creditText += creator + "\n\n";
         creditText += cdName + "\n\n";
-        creditText += R"(Uses raylib, under zlib license.
+        creditText += "Uses raylib ";
+        creditText += RAYLIB_VERSION;
+        creditText += R"(, under zlib license.
 Depending on your build, it may
 be a static or a shared library.
 View its source code at
@@ -70,7 +76,9 @@ View its source code at
         creditText += WrapText(ss.str(), 30, TYPICAL_WIDTH - 20);
         ss.str("");
         creditText += "\n\n";
-        creditText += R"(Uses tomlplusplus, under MIT license.
+        creditText += "Uses tomlplusplus v";
+        creditText += tomlppVersion + R"(, under MIT 
+license.
 Depending on your build, it may be a 
 header-only, static, or shared library.
 View its source code at

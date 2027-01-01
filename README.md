@@ -23,7 +23,7 @@ supporting raylib and tomlplusplus.
 
 The systems that have been tested are:
 
- - Windows 11 25H2 with MSVC
+ - Windows 11 25H2 with MSVC (VS 2026)
  - Windows 11 25H2 with MinGW gcc 16.2
  - Debian 13 with gcc 14.2
  - Ubuntu 26.04 with gcc 15.2
@@ -61,6 +61,7 @@ Prerequisites:
 - A C++ compiler supporting C++20 or later
 - CMake >= 3.28, latest recommended
 - A build system, e.g. Ninja, Make
+- Git, if `CD_USE_FETCHCONTENT` is on (default)
 - Emscripten (optional)
 - clang-format (optional)
 - raylib >= 5.5 installed via system package manager if option 

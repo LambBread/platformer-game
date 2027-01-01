@@ -105,10 +105,10 @@ namespace cd
     {
         for (const auto& e : map)
         {
-            if (CheckCollisionRecs(rect, e.rect) &&
-                (e.type == '#' || e.type == '!' || e.type == '<' ||
+            if ((e.type == '#' || e.type == '!' || e.type == '<' ||
                  e.type == '>' || e.type == '^' || e.type == 'v' ||
-                 e.type == 'k'))
+                 e.type == 'k') &&
+                CheckCollisionRecs(rect, e.rect))
             {
                 return true;
             }
@@ -124,7 +124,7 @@ namespace cd
     {
         for (auto& tile : map)
         {
-            if (CheckCollisionRecs(rect, tile.rect) && (tile.type == type))
+            if ((tile.type == type) && CheckCollisionRecs(rect, tile.rect))
             {
                 return &tile;
             }

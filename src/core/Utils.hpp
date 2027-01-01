@@ -22,6 +22,22 @@
 #ifndef CD_VERSION
 #    define CD_VERSION "unknown"
 #endif
+
+// for special dialogue
+#ifdef _WIN32
+#    define CD_CURRENT_PLATFORM 1
+#elif defined(__APPLE__)
+#    define CD_CURRENT_PLATFORM 2
+#elif defined(__linux__)
+#    define CD_CURRENT_PLATFORM 3
+#elif defined(__FreeBSD__)
+#    define CD_CURRENT_PLATFORM 4
+#elif defined(__EMSCRIPTEN__)
+#    define CD_CURRENT_PLATFORM 5
+#else
+#    define CD_CURRENT_PLATFORM 0
+#endif
+
 #define CD_CONTROLLER_MOVEMENT_THRESHOLD 0.2f
 #define CD_GAMEPAD_IS_DOWN(x)                                                  \
     (IsGamepadAvailable(0) ? IsGamepadButtonDown(0, x) : false)
@@ -59,7 +75,6 @@ namespace cd
         return ss.str();
     }
 
-    void        MoveToResDir();
     void        DrawTextCenteredRect(const char* text,
                                      Rectangle   rect,
                                      int         fontSize,

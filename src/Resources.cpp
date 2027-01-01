@@ -94,21 +94,6 @@ namespace cd
                 enemy->OnDraw();
             }
         }
-        std::unordered_map<char, int> tileMap = {{'#', 0},
-                                                 {'c', 1},
-                                                 {'@', 2},
-                                                 {'p', 3},
-                                                 {'!', 5},
-                                                 {'<', 6},
-                                                 {'>', 7},
-                                                 {'x', 8},
-                                                 {'v', 9},
-                                                 {'^', 10},
-                                                 {'l', 11},
-                                                 {'L', 12},
-                                                 {'$', 13},
-                                                 {'%', 14},
-                                                 {'k', 5}};
         for (const auto& e : m_Lvls.at(static_cast<size_t>(level)).GetMap())
         {
             for (const auto& [key, value] : tileMap)

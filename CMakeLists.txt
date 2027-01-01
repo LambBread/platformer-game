@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 project(CubeDungeon 
-    VERSION 0.2.8
+    VERSION 0.2.9
     LANGUAGES C CXX
     DESCRIPTION "A platformer written in C++ where you try to escape the maze.")
 
@@ -22,6 +22,12 @@ if(EMSCRIPTEN)
         set(CMAKE_EXECUTABLE_SUFFIX ".html")
 endif()
 
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/tomlpp_static.cxx" "
+#define TOML_IMPLEMENTATION
+#include <toml++/toml.hpp>
+")
+
+
 include(FetchContent)
 if(CD_USE_FETCHCONTENT)
     FetchContent_Declare(
@@ -41,6 +47,10 @@ if(CD_USE_FETCHCONTENT)
     # exclude from all to avoid cluttering built packages with raylib/tomlplusplus
 
     FetchContent_MakeAvailable(raylib tomlplusplus)
+
+    add_library(tomlplusplus_static STATIC "${CMAKE_CURRENT_BINARY_DIR}/tomlpp_static.cxx")
+    target_link_libraries(tomlplusplus_static PUBLIC tomlplusplus::tomlplusplus)
+    target_compile_definitions(tomlplusplus_static PUBLIC TOML_HEADER_ONLY=0)
 else()
     find_package(raylib REQUIRED)
     find_package(tomlplusplus CONFIG REQUIRED)
@@ -59,8 +69,13 @@ if(WIN32)
 else()
     add_executable(${PROJECT_NAME} "${CD_SRCS}")
 endif()
+if(NOT CD_USE_FETCHCONTENT)
 target_link_libraries(${PROJECT_NAME} raylib tomlplusplus::tomlplusplus Threads::Threads)
+else()
+target_link_libraries(${PROJECT_NAME} raylib tomlplusplus_static Threads::Threads)
+endif()
 target_precompile_headers(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/core/pch.hpp")
+
 target_compile_definitions(${PROJECT_NAME} PRIVATE CD_VERSION="${CMAKE_PROJECT_VERSION}")
 if(CD_ALLOW_UNSUPPORTED)
     target_compile_definitions(${PROJECT_NAME} PRIVATE CD_ALLOW_UNSUPPORTED_PLATFORM)

@@ -16,82 +16,8 @@
  */
 #include "pch.hpp"
 
-#ifndef __EMSCRIPTEN__
-#    include <filesystem>
-#endif
-
-#ifdef __APPLE__
-#    include <mach-o/dyld.h>
-#endif
-
-#ifdef __FreeBSD__
-#    include <sys/sysctl.h>
-#    include <sys/types.h>
-#endif
-
 namespace cd
 {
-
-    void MoveToResDir()
-    {
-#ifndef __EMSCRIPTEN__
-        namespace fs = std::filesystem;
-        fs::path exePath;
-#    ifdef __linux__
-        exePath = fs::canonical("/proc/self/exe");
-#    elif defined(_WIN32)
-        std::vector<wchar_t> buffer(MAX_PATH);
-        while (true)
-        {
-            DWORD length =
-                    GetModuleFileNameW(nullptr,
-                                       buffer.data(),
-                                       static_cast<DWORD>(buffer.size()));
-            if (length == 0)
-            {
-                throw std::runtime_error("GetModuleFileNameW failed");
-            }
-            if (length < buffer.size())
-            {
-                exePath = fs::canonical(
-                        fs::path(buffer.data(), buffer.data() + length));
-                break;
-            }
-            buffer.resize(buffer.size() * 2);
-        }
-#    elif defined(__APPLE__)
-        uint32_t size = 0;
-        _NSGetExecutablePath(nullptr, &size);
-        std::string buffer(size, '\0');
-        if (_NSGetExecutablePath(buffer.data(), &size) != 0)
-        {
-            throw std::runtime_error("_NSGetExecutablePath failed");
-        }
-        exePath = fs::canonical(buffer.c_str());
-#    elif defined(__FreeBSD__)
-        int    mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1};
-        size_t len    = 0;
-        if (sysctl(mib, 4, nullptr, &len, nullptr, 0) != 0)
-        {
-            throw std::runtime_error(
-                    "sysctl KERN_PROC_PATHNAME size query failed");
-        }
-        std::string buffer(len, '\0');
-        if (sysctl(mib, 4, buffer.data(), &len, nullptr, 0) != 0)
-        {
-            throw std::runtime_error("sysctl KERN_PROC_PATHNAME failed");
-        }
-        exePath = fs::canonical(buffer.c_str());
-#    else
-        // fallback
-        // e.g. Open/Net/Dragonfly BSD, Haiku, etc
-        exePath = fs::current_path();
-#    endif
-        fs::path exeDir = exePath.parent_path();
-        exeDir /= "../share/CubeDungeon";
-        fs::current_path(exeDir);
-#endif
-    }
 
     void DrawTextCenteredRect(const char* text,
                               Rectangle   rect,

@@ -45,17 +45,21 @@ namespace cd
     void Player::OnUpdate(float fDeltaTime)
     {
         Entity::OnUpdate(fDeltaTime);
-        for (auto& e : resources->GetLevel().GetMap())
+        if (resources->GetLevel().semiladdersLeft > 0)
         {
-            if (e.type == 'K')
+            for (auto& e : resources->GetLevel().GetMap())
             {
-                if (e.timer >= SEMILADDER_TIME)
+                if (e.type == 'K')
                 {
-                    e.timer = 0.0f;
-                    e.type  = 'l';
-                    continue;
+                    if (e.timer >= SEMILADDER_TIME)
+                    {
+                        e.timer = 0.0f;
+                        e.type  = 'l';
+                        --(resources->GetLevel().semiladdersLeft);
+                        continue;
+                    }
+                    e.timer += fDeltaTime;
                 }
-                e.timer += fDeltaTime;
             }
         }
         if (IsKeyDown(KEY_R) || IsKeyDown(KEY_O) ||
@@ -88,6 +92,7 @@ namespace cd
                                   velocity.x = 0.0f;
                                   tile.timer = 0.0f;
                                   tile.type  = 'K';
+                                  ++(resources->GetLevel().semiladdersLeft);
                               });
         }
         if (velocity.x >= SMASH_SPEED)
@@ -130,6 +135,7 @@ namespace cd
                                   velocity.y = 0.0f;
                                   tile.timer = 0.0f;
                                   tile.type  = 'K';
+                                  ++(resources->GetLevel().semiladdersLeft);
                               });
         }
         if (velocity.y >= SMASH_SPEED)
@@ -182,7 +188,14 @@ namespace cd
             onGround)
         {
             velocity.y = -JUMP_SPEED;
-            onGround   = false;
+            if (!canWallJump)
+            {
+                velocity.x *= -WALLJUMP_BUMP;
+                // TODO: double wall jumps?
+                // maybe normal wall jumps
+                // enabled after beating some level?
+            }
+            onGround = false;
         }
 
         // if colliding and there exists next level, and got enough coins or

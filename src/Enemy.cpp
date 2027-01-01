@@ -31,48 +31,10 @@ namespace cd
 
     void Enemy::SmashLogicVerti()
     {
-        if (velocity.y >= SMASH_SPEED || velocity.y <= -SMASH_SPEED)
-        {
-            ClearTileTouching('!', [&](Tile&) { velocity.y = 0.0f; });
-            ClearTileTouching('k',
-                              [&](Tile& tile)
-                              {
-                                  velocity.y = 0.0f;
-                                  tile.timer = 0.0f;
-                                  tile.type  = 'K';
-                              });
-        }
-        if (velocity.y >= SMASH_SPEED)
-        {
-            ClearTileTouching('v', [&](Tile&) { velocity.y = 0.0f; });
-        }
-        if (velocity.y <= -SMASH_SPEED)
-        {
-            ClearTileTouching('^', [&](Tile&) { velocity.y = 0.0f; });
-        }
     }
 
     void Enemy::SmashLogicHoriz()
     {
-        if (velocity.x >= SMASH_SPEED || velocity.x <= -SMASH_SPEED)
-        {
-            ClearTileTouching('!', [&](Tile&) { velocity.x = 0.0f; });
-            ClearTileTouching('k',
-                              [&](Tile& tile)
-                              {
-                                  velocity.x = 0.0f;
-                                  tile.timer = 0.0f;
-                                  tile.type  = 'K';
-                              });
-        }
-        if (velocity.x >= SMASH_SPEED)
-        {
-            ClearTileTouching('>', [&](Tile&) { velocity.x = 0.0f; });
-        }
-        if (velocity.x <= -SMASH_SPEED)
-        {
-            ClearTileTouching('<', [&](Tile&) { velocity.x = 0.0f; });
-        }
     }
 
     EnemyChoice Enemy::GetChoice()
@@ -122,8 +84,6 @@ namespace cd
     {
         Entity::OnUpdate(fDeltaTime);
 
-        std::uniform_real_distribution<float> dist2(MIN_DEATHTIME,
-                                                    MAX_DEATHTIME);
         if (dying)
         {
             deathTimer += fDeltaTime;
@@ -137,7 +97,7 @@ namespace cd
         {
             timer         = 0.0f;
             currentChoice = GetChoice();
-            waitTime      = dist2(resources->gen);
+            waitTime      = deathTimeDist(resources->gen);
         }
     }
 

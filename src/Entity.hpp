@@ -42,7 +42,7 @@ namespace cd
         virtual void           SmashLogicVerti()                  = 0;
         virtual void           MovementControls(float fDeltaTime) = 0;
         void                   Movement(float fDeltaTime);
-        void                   MoveAngle(float angle, float px);
+        void                   MoveAngle(int axis, float px);
         bool                   NearWall();
         bool                   NearLedge();
         bool                   AboveFloor();
@@ -53,16 +53,21 @@ namespace cd
         bool                   NearRightWall();
         bool                   NearLeftLedge();
         bool                   NearRightLedge();
-        Rectangle              hitbox        = {100, 700, 40, 40};
-        Vector2                velocity      = {0.0f, 0.0f};
-        bool                   hasLadderKey  = false;
-        bool                   onGround      = false;
-        bool                   canWallJump   = true;
-        bool                   isBlinking    = false;
-        static constexpr float GRAVITY       = 700.0f;
-        static constexpr float FRICTION      = 6.0f;
-        static constexpr float VELOCITY_MAX  = 2000.0f;
-        static constexpr float LADDER_SMOOTH = 5.0f;
+        Rectangle              hitbox       = {100, 700, 40, 40};
+        Vector2                velocity     = {0.0f, 0.0f};
+        bool                   hasLadderKey = false;
+        bool                   onGround     = false;
+        bool                   canWallJump  = true;
+        bool                   isBlinking   = false;
+        static constexpr float GRAVITY      = 700.0f;
+        // static constexpr float FRICTION      = 6.0f;
+        static constexpr float VELOCITY_MAX = 2000.0f;
+        // static constexpr float LADDER_SMOOTH = 15.0f;
+        static constexpr float LADDER_SMOOTH = 0.01f;
+        static constexpr float FRICTION      = 0.0035f;
+        static constexpr float WALLJUMP_BUMP = 4.0f;
+        static constexpr float X_BOUNCINESS  = 0.4f;
+        static constexpr float Y_BOUNCINESS  = 0.1f;
 
     private:
         static constexpr float STUCK_FIX      = 300.0f;
